@@ -1,0 +1,326 @@
+/* The living home (design/decisions.md; drawn by living.ts), after the site's own sheet and asked for by
+   that home alone. But for the last block everything here is for a screen: printed, the page is the site's, its first dish at the top. The rules that must win over the
+   site's begin with body:is(#v, .vivante), as a variant's do; a wish's variant is written after this and still wins.
+   `--arc`: how far the top of a block is bowed. `--fg`: the words on a ground, 4.5 to 1 or better (test/living.test.ts). */
+@media screen {
+.jaune { --c: #f5c653; --fg: #2b1810; --on: #fff5e3; }
+.orange { --c: #e27d4a; --fg: #2b1810; --on: #fff5e3; }
+.rouge { --c: #b5331f; --fg: #fff3df; --on: #8c2013; }
+.rose { --c: #f0aaa0; --fg: #2b1810; --on: #fff5e3; }
+.prune { --c: #74203f; --fg: #ffeede; --on: #651735; }
+.vivante { --arc: 34px; }
+.vivante, .pleine { --full: calc(50% - 50vw); }
+
+/* Pulled down at the top, a phone shows the ground of <body>, or <html>'s where it has none: no drawing of the page
+   reaches there. It is the colour the page begins with, `--haut` (living.ts): the home's orange, a dish's ground. The
+   site's own is drawn by the page itself, from side to side and under a short one; further down (`bas`, TOP_GROUND) it is <body>'s again, for
+   that is what is seen when the foot is pulled. */
+html:has(> :is(.vivante, .pleine)):not(.bas), html:not(.bas) > body:is(#v, .vivante, .pleine) { background: var(--haut); }
+body:is(#v, .vivante, .pleine) > .page { background: var(--bg); border: 0 solid; border-image: conic-gradient(var(--bg) 0 0) fill 0 / 0 / 0 100vw 100vh; }
+@media (min-width: 1100px) { html:has(> .pleine):not(.bas), html:not(.bas) > body:is(#v, .pleine) { background: var(--bg); } }
+
+/* the top: the band of today's home in a stronger orange, its lower edge gone under the first bowed block,
+   a taller cook, a box with a line round it, the title at its blackest */
+body:is(#v, .vivante, .pleine) { --band: #f9ae3d; }
+body:is(#v, .vivante) { --cat-h: 116px; --half: 30px; }
+body:is(#v, .vivante) .page:has(> .cat) > .titleline { min-height: calc(128px + var(--safe)); }
+body:is(#v, .vivante) .page:has(> .cat) > .titleline:has(+ .hfind:not([hidden])) { min-height: calc(152px + var(--safe)); }
+body:is(#v, .vivante) .page:has(> .cat) > .hfind { margin-top: -30px; }
+body:is(#v, .vivante) .hfind-box { min-height: 60px; border: 2px solid var(--ink); }
+body:is(#v, .vivante) .hfind-box:focus-within { box-shadow: 0 0 0 2px var(--ink); }
+body:is(#v, .vivante) .page:not(.finding) > .titleline { border-image-outset: 100vh 100vw var(--arc); }
+body:is(#v, .vivante) .titleline .large:not(.long) { max-width: 5.6em; font-size: min(calc(44px * var(--type, 1)), max(11.3vw, 36px)); line-height: 1.02; color: var(--ink); }
+body:is(#v, .vivante) :is(.titleline .large, .page .ghead), .nom, .vivante #hfind-said { font-family: var(--book); font-weight: 900; letter-spacing: -.025em; }
+/* the cook, a true element in the drawn one's place (site-top.css): cut at the box's edge, his paws alone over
+   it. A finger goes through him. The box touched, he goes down to his eyes; results, his hat; nothing found, gone. */
+body:is(#v, .vivante) .titleline::after { content: none; }
+body:is(#v, .vivante) .titleline > .chat {
+  position: absolute; z-index: 2; right: var(--cat-in); bottom: calc(var(--half) - var(--over)); width: var(--cat-w); height: var(--cat-h); pointer-events: none;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 61% 100%, 61% calc(100% - var(--over)), 37.3% calc(100% - var(--over)), 37.3% 100%, 0 100%);
+}
+.chat img { display: block; width: 100%; height: 100%; transform: rotate(var(--lean, 0deg)); transform-origin: 50% 100%; transition: transform .35s ease-out; }
+.page:has(#hfind-word:focus) .chat img { transform: translateY(43%); }
+body:is(#v, .vivante) .page.finding .chat img { transform: translateY(74%); }
+.page.finding:has(#hfind-none:not([hidden])) .chat img { transform: translateY(103%); }
+@media (min-width: 1000px) { body:is(#v, .vivante) .titleline > .chat { right: auto; left: calc(640px - var(--cat-in) - var(--cat-w)); } }
+
+/* nothing found: the orange, the sentence in a bubble and him at its right, the suggestions on cream under them.
+   No room for him (a narrow or low window, large letters): the sentence without him. */
+body:is(#v, .vivante):has(#hfind-none:not([hidden])) { --bg: var(--band); background: var(--band); }
+body:is(#v, .vivante) #hfind-none:not([hidden]) { display: grid; max-width: 640px; grid-template-columns: minmax(0, 1fr) auto; justify-items: center; align-items: center; isolation: isolate; margin-top: 14px; color: #2b1810; }
+#hfind-none::before { content: ""; grid-area: 2 / 1 / 5 / -1; place-self: stretch; z-index: -1; border-radius: 28px; background: #fff5e3; }
+#hfind-none::after { content: ""; grid-area: 1 / 2; width: 84px; height: 104px; margin-left: 8px; background: var(--cook) top / 84px no-repeat; }
+body:is(#v, .vivante) #hfind-said { grid-area: 1 / 1; justify-self: stretch; margin: 0 0 8px; padding: 14px 16px; border-radius: 26px; background: #fff5e3; font-size: 23px; line-height: 1.2; text-align: center; text-wrap: balance; }
+body:is(#v, .vivante) #hfind-how { grid-area: 2 / 1 / auto / -1; margin: 14px 12px 10px; color: inherit; }
+body:is(#v, .vivante) #hfind-words { grid-area: 3 / 1 / auto / -1; justify-content: center; margin: 4px 12px 14px; }
+body:is(#v, .vivante) .hfind-word { background: var(--band); }
+body:is(#v, .vivante) #hfind-all { grid-area: 4 / 1 / auto / -1; margin-bottom: 16px; border: 0; background: var(--ink); color: #fff5e3; }
+.size-grand #hfind-none::after, .size-tres-grand #hfind-none::after { content: none; }
+@media (max-width: 359px), (max-height: 699px) { #hfind-none::after { content: none; } }
+
+/* the box goes up with the page, whoever reads it and at every width; during a search alone it stays at the top
+   (site-top.css), under her « Menu », its half of the orange with it, the results going under both. `colle`, once it
+   stays (page/living.mjs): over the cook, whose paws are over it until then. */
+body:is(#v, .vivante) .page > .hfind.colle { z-index: 3; }
+/* what the keyboard or a voice reaches stops clear of what stays above it, never half under it */
+.vivante .page > :not(.hfind) a { scroll-margin-top: calc(var(--above) + var(--strip) + 16px); }
+.vivante .page.finding > .hfind-out a { scroll-margin-top: calc(var(--above) + var(--strip) + 84px); }
+/* room enough under the results, however few, for the box to stay where it is */
+body:is(#v, .vivante) .page.finding { min-height: calc(100vh + 160px); }
+
+/* the plates */
+.scene-v { position: relative; isolation: isolate; margin: 0 var(--full); }
+.fonds { position: absolute; z-index: -1; inset: -30px 0 calc(-1 * var(--arc)); overflow: hidden; border-radius: 50% 50% 0 0 / var(--arc) var(--arc) 0 0; background: var(--hers); }
+.titleline + .scene-v > .fonds { top: 0; border-radius: 0; }
+.nue > .fonds { background: var(--bg); }
+/* no recipe at all: what the site says of it, on the cream under the band */
+body:is(#v, .vivante) .page > .vide { --fg: #2b1810; --on: #fff5e3; padding: 44px 8px 60px; font-size: 20px; line-height: 1.45; text-align: center; text-wrap: balance; }
+.nue + .vide::before { content: none !important; }
+.vide > p:first-child { margin-bottom: 10px; font-family: var(--book); font-size: 30px; font-weight: 900; line-height: 1.15; letter-spacing: -.025em; }
+.vide > .voir { width: fit-content; margin: 26px auto 0; text-decoration: none; }
+.fonds > i { position: absolute; inset: 0; background: var(--c); }
+.fonds > i + i { opacity: 0; will-change: opacity; }
+.tour {
+  --li: min(100vw - 72px, 330px); --tall: 254px; display: flex; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none; padding: 22px calc(50% - var(--li) / 2) 22px;
+}
+.tour::-webkit-scrollbar { display: none; }
+.tour > li { flex: none; width: var(--li); scroll-snap-align: center; scroll-snap-stop: always; }
+/* until page/living.mjs has drawn the row (`vit`), or if it never comes: each plate on its own ground, so its name reads */
+.scene-v:not(.vit) .tour > li { background: var(--c); border-radius: 28px; }
+.tour a { display: block; color: var(--fg, var(--ink)); text-decoration: none; border-radius: 28px; --touch: transparent; }
+.tour a:focus-visible { outline: 3px solid var(--fg, var(--ink)); outline-offset: -4px; }
+.tour a:is(:active, .going) .vue { opacity: .82; }
+.place { display: grid; place-items: center; height: var(--tall); }
+.plat { position: relative; display: block; width: min(var(--li), var(--tall) * var(--a)); aspect-ratio: var(--a); will-change: transform; }
+.plat > i, .vue { position: absolute; inset: 0; border-radius: var(--r); }
+.plat > i { background: rgb(43 24 16 / .28); transform: translateY(12px); }
+.vue { overflow: hidden; isolation: isolate; background: rgb(43 24 16 / .2); will-change: transform; }
+.vue img, body:is(#v, .vivante) .vu > img { position: absolute; width: calc(100% / var(--w)); max-width: none; height: auto; left: calc(var(--x) / var(--w) * -100%); top: calc(var(--y) / var(--h) * -100%); border-radius: 0; }
+.mots { will-change: opacity; display: flex; flex-direction: column; align-items: center; margin-top: 24px; text-align: center; }
+.quoi { font-size: 19px; font-weight: 600; line-height: 1.3; }
+.nom { margin: 1px 0 14px; max-width: 100%; font-size: 35px; line-height: 1.06; overflow-wrap: anywhere; text-wrap: balance; }
+.nom.lg { font-size: 27px; line-height: 1.12; }
+.voir { display: grid; place-items: center; min-height: 54px; padding: 4px 26px; border-radius: 99px; background: var(--fg, var(--link)); color: var(--on, var(--paper)); font-size: 20px; font-weight: 700; line-height: 1.2; }
+/* the arrows: seen under a mouse; under a finger, there for a keyboard and a voice alone */
+.scene-v > .go {
+  display: grid; place-items: center; position: absolute; z-index: 1; top: calc(22px + 127px - 27px); left: 12px; width: 54px; height: 54px; padding: 0;
+  border: 0; border-radius: 50%; background: #fff5e3; color: #2b1810; box-shadow: 0 0 0 2px #2b1810; cursor: pointer; transition: opacity .15s;
+}
+.scene-v > .go.next { left: auto; right: 12px; }
+.scene-v > .go > span { display: none; }
+.scene-v > .go[hidden] { display: none; }
+.scene-v > .go:disabled { opacity: 0; pointer-events: none; }
+.scene-v > .go::before { content: ""; width: 13px; height: 13px; border: solid currentColor; border-width: 0 3.5px 3.5px 0; transform: translateX(-2px) rotate(-45deg); }
+.scene-v > .go.back::before { transform: translateX(2px) rotate(135deg); }
+.scene-v > .go:focus-visible { outline: 3px solid #2b1810; outline-offset: 4px; }
+@media not all and (hover: hover) and (pointer: fine) { .scene-v > .go:not(:focus-visible) { opacity: 0; pointer-events: none; } }
+
+/* the headings, first as tiles, then each as a block: one bowed over the end of the one before */
+.tuiles, body:is(#v, .vivante) .page:not(.finding) > .cat { position: relative; isolation: isolate; display: block; margin: 0; padding: 6px 0 calc(var(--arc) + 36px); border: 0; }
+.tuiles::before, body:is(#v, .vivante) .cat::before {
+  content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--arc)) var(--full) -1px; background: var(--c, var(--bg)); border-radius: 50% 50% 0 0 / var(--arc) var(--arc) 0 0;
+}
+.titleline + :is(.tuiles, .cat)::before { top: 0 !important; border-radius: 0 !important; }
+.hfind-out + script + :is(.tuiles, .cat)::before { top: -30px !important; }
+body:is(#v, .vivante) .hfind-out + script + :is(.tuiles, .cat) { padding-top: 54px; }
+.scene-v + :is(.tuiles, .cat) { margin-top: var(--arc) !important; }
+body:is(#v, .vivante) :is(.tuiles, .cat) > .ghead { margin: 0 0 20px; font-size: 35px; line-height: 1.08; letter-spacing: -.025em; text-align: center; scroll-margin-top: calc(var(--above) + var(--strip) + 24px); }
+/* a tile gives its heading the focus, for a voice: no ring round a title (as site-stove.css on a recipe) */
+body:is(#v, .vivante) .cat > .ghead:focus { outline: none; }
+.tuiles > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; gap: 8px; margin: 0 -10px; }
+.tuiles li.plein { grid-column: 1 / -1; }
+.tuile {
+  --touch: color-mix(in srgb, var(--c, var(--hers)) 82%, var(--fg, var(--ink))); position: relative; display: block; height: 100%; min-height: 136px; padding: 12px 13px;
+  overflow: hidden; border-radius: 24px; background: var(--c, var(--hers)); color: var(--fg, var(--ink)); text-decoration: none; font-size: 18px; line-height: 1.3;
+}
+.tuile:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.tuile > b { display: block; font-size: 20px; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
+.tuile > b.lg { font-size: 17px; letter-spacing: -.035em; }
+.tuile > .thumb { --box: 104px; --high: 68px; position: absolute; right: 10px; bottom: 10px; margin: 0; }
+.tuiles li.plein .thumb { --box: 160px; --high: 104px; right: 16px; }
+
+/* a dish in its window, on a tile, in a line of the list or of the results, or as a plate: `--box` wide at most, `--high` high */
+body:is(#v, .vivante) .vu {
+  --ww: min(var(--box, var(--pic)), var(--high, var(--pic)) * var(--a)); position: relative; flex: none; display: block; overflow: hidden; isolation: isolate;
+  width: var(--ww); height: auto; aspect-ratio: var(--a); margin-inline: calc((var(--box, var(--pic)) - var(--ww)) / 2); border-radius: var(--r); background: rgb(43 24 16 / .14);
+}
+body:is(#v, .vivante) .tuile > .vu { position: absolute; margin: 0; }
+
+body:is(#v, .vivante) .cat[class*=" "] { --ink: var(--fg); --muted: var(--fg); --head: var(--fg); --link: var(--fg); --hers: color-mix(in srgb, var(--c) 82%, var(--fg)); --touch: var(--hers); color: var(--fg); }
+body:is(#v, .vivante) .cat .thumb:is(.letter, .paper) { background: #fff5e3; color: #2b1810; }
+body:is(#v, .vivante) .page > .cat .rows { max-width: 1000px; margin-inline: auto; grid-template-columns: minmax(0, 1fr); }
+/* up to six: plates, two to a line */
+body:is(#v, .vivante) .page > .cat .rows.plats { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 18px; }
+body:is(#v, .vivante) .plats > li { width: calc(50% - 9px); container-type: inline-size; }
+body:is(#v, .vivante) .plats > li:only-child { width: min(100%, 270px); }
+/* `--wide`: the width of a place, from the window's (20 px at each side, 18 between two); Safari before 16 knows no other way */
+body:is(#v, .vivante) .plats .rrow { --wide: min(50vw - 29px, 185px); --box: var(--wide); --high: calc(.84 * var(--wide)); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 12px; height: auto; text-align: center; border-radius: 20px; }
+@supports (width: 1cqw) { body:is(#v, .vivante) .plats .rrow { --wide: 100cqw; } }
+body:is(#v, .vivante) .plats .vu { margin: calc((var(--high) - var(--ww) / var(--a)) / 2) auto; box-shadow: 0 7px 0 rgb(43 24 16 / .24); }
+body:is(#v, .vivante) .plats .thumb:is(.letter, .paper) { width: var(--high); height: var(--high); border-radius: 50%; font-size: 52px; }
+body:is(#v, .vivante) .plats .thumb.paper { width: calc(.66 * var(--wide)); border-radius: 12px; }
+body:is(#v, .vivante) .plats .thumb.paper img { height: 100%; }
+body:is(#v, .vivante) .plats .rtext { width: 100%; align-items: center; text-wrap: balance; }
+/* the others of a long heading */
+.suite > summary {
+  display: grid; place-items: center; width: fit-content; min-height: 54px; margin: 28px auto 0; padding: 4px 26px; list-style: none; cursor: pointer; border-radius: 99px;
+  --touch: color-mix(in srgb, var(--fg, var(--link)) 80%, var(--on, var(--paper))); background: var(--fg, var(--link)); color: var(--on, var(--paper)); font-size: 20px; font-weight: 700; line-height: 1.2; text-align: center;
+}
+.suite > summary::-webkit-details-marker { display: none; }
+.suite > summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.suite[open] > summary { display: none; }
+.suite[open] > .rows { margin-top: var(--between); }
+
+/* the end of the home and of a recipe: the orange again, bowed, to the foot of the page; what is to be done is
+   dark, what else can be done has a line round it. The cat is the home's alone. */
+body:is(#v, .vivante) .page:not(.finding) { padding-bottom: 0; }
+.bout { position: relative; isolation: isolate; padding-top: 26px; color: #2b1810; text-align: center; }
+.bout::before { content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--arc)) var(--full) 0; background: var(--band); border-radius: 50% 50% 0 0 / var(--arc) var(--arc) 0 0; }
+:not(.cat) + .bout { margin-top: calc(var(--arc) + 30px); }
+.scene-v + .bout { margin-top: var(--arc); }
+.bout > p:first-child { margin: 0; font-family: var(--book); font-size: min(48px, 13.5vw); font-weight: 900; line-height: 1.1; letter-spacing: -.025em; }
+body:is(#v, .vivante, .pleine) .bout :is(a, .act:not([hidden])) {
+  --touch: rgb(43 24 16 / .14); display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 4px 28px;
+  border: 2px solid; border-radius: 99px; background: none; color: inherit; font-size: 20px; font-weight: 700; text-decoration: none;
+}
+body:is(#v, .vivante, .pleine) .bout :is(a[href="#titre"], #partager) { --touch: #5a4238; border-color: #2b1810; background: #2b1810; color: #fff5e3; }
+.bout :focus-visible { outline: 3px solid #2b1810; outline-offset: 4px; }
+.bout > a { margin: 22px 0 26px; }
+.bout > span { display: block; width: 180px; height: 180px; margin: 0 auto; overflow: hidden; }
+.bout > span > img { display: block; width: 100%; height: auto; transition: transform .55s cubic-bezier(.3, 1.4, .5, 1); }
+.bout > .bas img { transform: translateY(92%); }
+body:is(#v, .vivante) #titre h1:focus { outline: none; }
+
+@media (max-width: 699px) {
+  /* the letters large: a tile a line */
+  :is(.size-grand, .size-tres-grand) .tuiles > ul { grid-template-columns: minmax(0, 1fr); }
+  :is(.size-grand, .size-tres-grand) .tuiles .thumb { --box: 132px !important; --high: 96px !important; right: 16px; }
+  .size-tres-grand .plats > li { width: 100% !important; max-width: 290px; }
+}
+@media (max-width: 359px) {
+  .tour { --tall: 216px; }
+  .scene-v > .go { top: calc(22px + 108px - 27px); }
+  .nom, body:is(#v, .vivante) :is(.tuiles, .cat) > .ghead { font-size: 30px; }
+  .nom.lg { font-size: 24px; }
+  .tuile > .thumb { --box: 84px; --high: 58px; }
+}
+@media (max-width: 359px), (max-height: 699px) {
+  body:is(#v, .vivante) { --cat-h: 92px; }
+  body:is(#v, .vivante) .page:has(> .cat) > .titleline:has(+ .hfind:not([hidden])) { min-height: calc(132px + var(--safe)); }
+}
+/* the narrowest phones: the title stops before the taller cook */
+@media (max-width: 359px) { body:is(#v, .vivante) .page:has(> .cat) > .titleline { padding-right: 84px; } }
+@media (min-width: 700px) {
+  .vivante { --arc: 56px; }
+  body:is(#v, .vivante) .titleline .large:not(.long) { max-width: none; font-size: 52px; }
+  .tour { --li: 400px; --tall: 330px; padding-top: 30px; }
+  .scene-v > .go { top: calc(30px + 165px - 27px); left: max(20px, 50% - 600px); }
+  .scene-v > .go.next { right: max(20px, 50% - 600px); }
+  .nom { font-size: 42px; }
+  .nom.lg { font-size: 32px; }
+  body:is(#v, .vivante) :is(.tuiles, .cat) > .ghead { margin-bottom: 26px; font-size: 44px; }
+  .tuiles > ul { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 0; }
+  .tuiles li.plein { grid-column: auto; }
+  .tuiles li:nth-child(n) .thumb { --box: 130px; --high: 84px; right: 12px; }
+  .tuile { min-height: 150px; padding: 15px 17px; }
+  body:is(#v, .vivante) .page > .cat .rows:not(.plats) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body:is(#v, .vivante) .page > .cat .rows.plats { gap: 36px 30px; }
+  body:is(#v, .vivante) .plats > li { width: calc((100% - 60px) / 3); }
+}
+@media (min-width: 1100px) {
+  .tour { --li: 440px; --tall: 372px; }
+  .scene-v > .go { display: flex; align-items: center; gap: 10px; width: auto; padding: 0 22px; border-radius: 99px; font: inherit; font-size: 18px; font-weight: 700; }
+  .scene-v > .go > span { display: inline; }
+  .scene-v > .go.next::before { order: 1; }
+  .scene-v > .go { top: calc(30px + 186px - 27px); }
+}
+@media (prefers-reduced-motion: reduce) { .chat img { transition: none; } }
+
+/* a recipe's page: the bar, the dish and the name on the heading's ground, the site's cream bowed over it.
+   The ground's dark tone takes the links' place: all that is ticked, counted or lit has it. */
+:where(.pleine) { --c: var(--hers); --fg: var(--ink); --arc: 34px; }
+body:is(#v, .pleine).jaune { --link: #7d4f00; }
+body:is(#v, .pleine).orange { --link: #9c3c10; }
+body:is(#v, .pleine).rouge { --link: #a52a18; }
+body:is(#v, .pleine).rose { --link: #a13543; }
+body:is(#v, .pleine).prune { --link: #74203f; }
+.haut { position: relative; padding: 6px 0 calc(var(--arc) + 26px); color: var(--fg); text-align: center; border: 0 solid; border-image: conic-gradient(var(--c) 0 0) fill 0 / 0 / 100vh 100vw 0; }
+.haut::after { content: ""; position: absolute; inset: auto var(--full) -1px; height: calc(var(--arc) + 1px); background: var(--bg); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+body:is(#v, .pleine) .hero { margin: 0; }
+.haut .plat { --li: min(91vw, 356px); --tall: max(230px, min(80vw, 312px, 42vh)); margin: 10px auto 0; border-radius: var(--r); }
+.haut .hero:not(.entiere, .seule) { display: grid; justify-content: center; }
+.haut [role] { cursor: pointer; }
+.haut .entiere > .plat { --x: 0 !important; --y: 0 !important; --w: 1 !important; --h: 1 !important; --a: var(--p) !important; --r: 22px !important; }
+.haut :is(.entiere, .seule) > .plat { --li: 100%; --tall: 90vh; }
+.haut :is(.entiere, .seule) i { display: none; }
+body:is(#v, .pleine) .haut .large { margin: 28px 0 0; color: inherit; font-size: calc(var(--long, 1) * min(var(--big, 44px) * var(--type, 1), var(--most, 11.5vw))); font-weight: 900; line-height: 1.05; letter-spacing: -.025em; }
+.haut .long { --long: .77; }
+body:is(#v, .pleine) .haut .facts { justify-content: center; gap: 4px 0; margin: 12px 0 0; color: inherit; font-size: 19px; font-weight: 600; }
+body:is(#v, .pleine) .facts > span { gap: 0; color: inherit; }
+.haut .facts svg { display: none; }
+.haut .facts > :not(:last-child)::after { content: "\B7"; margin: 0 9px; }
+body:is(#v, .pleine) .bar:not(.passe) { --touch: color-mix(in srgb, var(--c) 82%, var(--fg)); background: var(--c); border-color: transparent; }
+body:is(#v, .pleine) .bar:not(.passe) :is(.bar-in, .back, .menu) { background: none; color: var(--fg); }
+.pleine .bar:not(.passe) .wait-n { background: var(--fg); color: var(--c); }
+.pleine .bar:not(.passe) .neuf { background: var(--fg); }
+.pleine :is(.haut, .bar:not(.passe)) :focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+.pleine .going-line { background: var(--c); }
+.pleine .going-line::before { background: var(--fg); }
+
+body:is(#v, .pleine) .page .ghead { font-size: 30px; font-weight: 900; line-height: 1.1; letter-spacing: -.025em; }
+body:is(#v, .pleine) .haut + .head-in > .ghead { margin-top: 10px; }
+body:is(#v, .pleine) .lines b { color: var(--link); }
+body:is(#v, .pleine) .lines input { border-color: var(--link); }
+body:is(#v, .pleine) .steps label:not(:has(:checked))::before { background: none; box-shadow: inset 0 0 0 2.5px var(--link); color: var(--link); }
+body:is(#v, .pleine) .steps label::before { font-weight: 800; }
+body:is(#v, .pleine) .page .ghead:has(+ .say:not(.story)) { margin-bottom: 0; padding: 20px 22px 8px; background: var(--c); color: var(--fg); border-radius: 26px 26px 0 0; }
+body:is(#v, .pleine) .page .say:not(.story) { margin-top: -1px; padding: 0 22px 24px; border: 0; background: var(--c); color: var(--fg); border-radius: 0 0 26px 26px; }
+.autres { display: grid; gap: 14px; max-width: 720px; margin-top: 30px; }
+.autres > img { width: 100%; height: auto; border-radius: 22px; background: var(--hers); }
+/* its end, as the home's (`.bout`), at the foot of the page however short; nobody stands on it */
+body:is(#v, .pleine) .page { min-height: calc(100vh - 56px - var(--demo-band, 0px)); padding-bottom: 0; }
+.pleine .bout { position: sticky; top: 100vh; padding-bottom: calc(30px + env(safe-area-inset-bottom)); }
+.bout > .acts { flex-direction: column; margin-top: 22px; }
+body:is(#v, .pleine) .bout .backrow { margin: 10px 0 0; }
+@media (min-width: 700px) {
+  .pleine { --arc: 56px; --big: 60px; }
+  .haut .plat { --li: 76vw; --tall: max(230px, min(360px, 42vh)); }
+}
+@media (min-width: 1100px) { /* the ground at the left, the window's whole height; the recipe goes by */
+  .pleine { --wide: min(41vw, 100vw - 790px); --above: var(--demo-band, 0px); --most: var(--wide) * .115; }
+  body:is(#v, .pleine) .page { position: relative; max-width: none; margin: 0; padding: 34px clamp(24px, 59vw - 766px, 60px) 40px calc(var(--wide) + var(--arc) + 16px); }
+  .haut { position: absolute; top: 0; left: 0; display: flex; flex-direction: column; box-sizing: border-box; width: calc(var(--wide) + var(--arc)); min-height: calc(100vh - 56px - var(--above)); padding: 24px calc(var(--arc) + 24px) 30px 24px; background: var(--c); border-image: none; }
+  .haut::after { inset: 0 -1px 0 auto; width: calc(var(--arc) + 1px); height: auto; border-radius: 100% 0 0 100% / 50% 0 0 50%; }
+  .haut > :first-child { margin-top: auto !important; }
+  .haut > :nth-last-child(2) { margin-bottom: auto !important; }
+  .haut .plat { --li: calc(var(--wide) - 40px); }
+  .haut :is(.entiere, .seule) > .plat { --tall: 50vh; }
+  .pleine .bout { padding-bottom: 28px; }
+  .pleine .bout::before { inset-inline: 0; border-radius: 50% 50% 28px 28px / var(--arc) var(--arc) 28px 28px; }
+  .bout > .acts { flex-direction: row; justify-content: center; }
+  .tenu .haut { position: fixed; top: var(--above); bottom: 0; min-height: 0; padding-top: 70px; }
+  body:is(#v, .pleine).tenu .bar { position: fixed; top: var(--above); left: 0; width: var(--wide); background: none; }
+  body:is(#v, .pleine) .bar .bar-in { max-width: none; }
+  body:is(#v, .pleine) .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; }
+  body:is(#v, .pleine) .col-a > .head-in > .ghead { margin-top: 22px; }
+  body:is(#v, .pleine).size-tres-grand .cols, body:is(#v, .pleine) .cols:not(:has(.lines):has(.steps)) { display: block; max-width: 720px; }
+  body:is(#v, .pleine).size-tres-grand .lines { position: static; }
+}
+/* the dish travels on its shade, one shape on both pages: nothing cut nor mixed, the one that comes covers the other */
+::view-transition-image-pair(plat) { overflow: visible; border-radius: 0; animation: none; }
+::view-transition-new(plat) { animation-duration: .12s; }
+[style*="view-transition-name"] > .vue { opacity: 1 !important; }
+:has(> .home)::view-transition-new(plat) { display: block; }
+}
+@media print {
+  .chat, .bout, .tuiles, .scene-v > .go, .scene-v:not(.toutes) .tour > li:not(.une), .voir, .suite > summary { display: none !important; }
+  .suite::details-content { display: block; content-visibility: visible; }
+  .tour a { color: #000; text-decoration: none; }
+  .autres { display: none; }
+  .tour .vue img { width: 100%; aspect-ratio: 5 / 3; object-fit: cover; border-radius: 18px; }
+  .mots { opacity: 1 !important; }
+  .plat, .vue { transform: none !important; }
+  .quoi, .nom { display: block; margin-top: 8px; }
+  .nom { font: 600 28px/1.2 var(--book); }
+}

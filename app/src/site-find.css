@@ -1,0 +1,44 @@
+/* The search on the readers' home: the box 12 px under the title, one list in the place of the big
+   picture and the headings. The page holds none of it under four published recipes (home-find.ts). design/decisions.md, v2.165. */
+.hfind { margin-top: 12px; }
+@media (min-width: 1000px) { .hfind { max-width: 640px; } }
+/* while she searches, the box stays at the top when the results slide under it: under her bar (60 px and the strip),
+   under the demo's band (whose height holds the strip), under both. `--strip`: the phone's own, where nothing is above. */
+.home { --above: 0px; --strip: env(safe-area-inset-top); }
+.home:has(> .bar) { --above: calc(60px + env(safe-area-inset-top)); --strip: 0px; }
+.home:has(> .demo-band) { --above: var(--demo-band, 0px); --strip: 0px; }
+.home:has(> .demo-band):has(> .bar) { --above: calc(60px + var(--demo-band, 0px)); }
+.page.finding > .hfind { position: sticky; z-index: 1; top: calc(var(--above) + var(--strip) + 8px); }
+.page.finding > .hfind::before { content: ""; position: absolute; z-index: -1; inset: calc(-8px - var(--strip)) -20px -6px; background: var(--bg); pointer-events: none; }
+.page.finding > .hfind::after { content: ""; position: absolute; z-index: -1; left: -20px; right: -20px; top: calc(100% + 6px); height: 14px; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
+.hfind-box { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 2px 0 0; border: 1px solid var(--edge); border-radius: 99px; background: var(--paper); transition: border-color .15s, box-shadow .15s; }
+.hfind-touch { display: flex; align-items: center; gap: 12px; flex: 1 1 auto; min-width: 0; padding-left: 18px; cursor: text; }
+:where(html:not(.hands)) .hfind-box:focus-within { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.hfind-touch > svg, .hfind-box button svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; transition: stroke .15s; }
+.hfind-box:focus-within .hfind-touch > svg { stroke: var(--ink); }
+.hfind-box input { flex: 1 1 auto; min-width: 0; min-height: 48px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 19px; outline: none; -webkit-appearance: none; appearance: none; }
+.hfind-box input::placeholder { color: var(--muted); opacity: 1; }
+.hfind-box input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.hfind-box button { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border: 0; border-radius: 99px; background: none; cursor: pointer; }
+.hfind-box button svg { box-sizing: border-box; width: 32px; height: 32px; padding: 8px; border-radius: 50%; background: var(--hers); background: color-mix(in srgb, var(--ink) 17%, var(--paper)); stroke: var(--ink); stroke-width: 3; }
+.hfind-box button[hidden] { display: none; }
+/* while results are shown the home shows nothing of its own, whatever it holds: the big picture, the headings, the examples */
+.page.finding > :not(.titleline, .hfind, .hfind-out) { display: none; }
+.hfind-out { position: relative; }
+.hfind .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.rows.hfind-gone { position: absolute; z-index: -1; margin: 0; pointer-events: none; }
+.hfind-out { isolation: isolate; }
+.hfind-n { margin: 16px 0 10px; color: var(--muted); font-size: 17px; }
+.hfind-n:empty { margin: 0; }
+.hfind-out .rows:empty { display: none; }
+.hfind-line { display: block; margin-top: 2px; color: var(--ink); font-size: 17px; line-height: 1.35; overflow-wrap: anywhere; }
+.hfind-out mark { border-radius: 3px; background: #f9d79f; box-shadow: 0 0 0 1.5px #f9d79f; color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hfind-out .hfind-line + .rsub { display: none; }
+.hfind-said { margin: 24px 0 8px; font-size: 20px; line-height: 1.35; font-weight: 600; overflow-wrap: anywhere; }
+.hfind-how { margin: 0 0 12px; color: var(--muted); font-size: 19px; line-height: 1.4; }
+.hfind-words { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 28px; }
+.hfind-word { min-height: 52px; padding: 0 20px; border: 0; border-radius: 99px; background: #f9d79f; color: #17181a; font: inherit; font-size: 19px; font-weight: 600; cursor: pointer; overflow-wrap: anywhere; }
+.hfind-how[hidden] + .hfind-words { margin-top: 16px; }
+.hfind-all { min-height: 50px; padding: 0 22px; border: 1px solid var(--edge); border-radius: 99px; background: none; color: var(--ink); font: inherit; font-size: 18px; font-weight: 600; }
+/* on a phone, rows of 72 px: four of them above the keyboard, and the box need not move */
+@media (max-width: 699px) { .hfind-out { --pic: 72px; } .hfind-out .rows { row-gap: 12px; } }

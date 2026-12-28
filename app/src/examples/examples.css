@@ -1,0 +1,35 @@
+/* The examples (design/decisions.md), after the living home's own sheet and asked for only by a page that
+   shows one or the switch: 2 KB at most as served (test/examples-home.test.ts). */
+@media screen {
+/* the word on the picture: ALL OF ITS LOOK IS THIS ONE RULE; where it stands, and as a plain word in a line, are under it */
+:is(.plat, .plats) .ex { z-index: 1; padding: 0 8px; border-radius: 99px; background: #fff5e3; color: #2b1810; box-shadow: 0 1px 3px rgb(43 24 16 / .33); font: 600 15px/24px var(--plain); white-space: nowrap; }
+:is(.plat, .plats) .ex { position: absolute; left: 50%; top: 100%; transform: translate(-50%, -50%); }
+body:is(#v, .vivante) .plats .rrow { position: relative; }
+.vivante .plats .ex { top: calc((var(--high) + min(var(--wide) / var(--a), var(--high))) / 2); }
+.plats .ex + i { display: none; }
+.plats .rtext:has(.ex) { margin-top: 10px; }
+
+/* the switch */
+.x-on { position: relative; z-index: 1; padding: 14px 20px 0; }
+.x-on button { display: flex; margin: auto; align-items: center; justify-content: space-between; gap: 14px; width: 100%; max-width: 350px; min-height: 56px; padding: 6px 12px 6px 22px; border: 0; border-radius: 99px; background: #fff5e3; color: #2b1810; font: 700 17px/1.25 var(--plain); text-align: left; }
+.x-on small { display: block; font-size: 16px; font-weight: 400; }
+.x-on i { flex: none; width: 50px; height: 28px; border: 2px solid; border-radius: 99px; }
+.x-on i::before { content: ""; display: block; width: 20px; height: 20px; margin: 2px; border-radius: 50%; background: #2b1810; }
+[aria-checked=true] i { background: #2b1810; }
+[aria-checked=true] i::before { margin-left: 24px; background: #fff5e3; }
+.x-on :focus-visible { outline: 3px solid; }
+.x-on ~ .tour { padding-top: 14px; }
+.x-on ~ .go { margin-top: 62px; }
+.nue button { box-shadow: 0 0 0 1px; }
+
+/* a tile that counts hers and the examples: its picture under the words */
+.deux .tuile { padding-bottom: 88px; }
+.tuile span + span { display: block; }
+
+/* an example's page */
+.x-photo { margin: 24px 0 -14px; font-size: 17px; }
+.x-box { padding: 18px 20px 20px; border-radius: 26px; background: var(--hers); font-size: 19px; line-height: 1.4; }
+.x-box .btn { width: 100%; margin-top: 12px; border: 2px solid var(--ink); border-radius: 99px; }
+.x-box .btn:not(.main) { background: none; }
+}
+@media print { .x-on, .x-box { display: none; } }

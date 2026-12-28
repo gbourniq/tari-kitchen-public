@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- Candidate C « Le magazine » (design/look.md §1): her section at the moment of design/look.md's thread:
+     her photo of the paper page sent alone, the chat's reply, the first card, before her tap; the box at rest.
+     A static page, not the app: no script, nothing sent. The clafoutis is a made-up example, not hers. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Ma cuisine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..800&amp;family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&amp;display=swap">
+<link rel="stylesheet" href="magazine.css">
+</head>
+<body>
+
+<div class="her">
+  <header class="topbar">
+    <div class="topbar-row">
+      <h1 class="her-title">Ma cuisine</h1>
+      <a class="site-link" href="home.html">Voir mon site</a>
+    </div>
+    <button class="pill todo-toggle" type="button" aria-expanded="false">À compléter · 1</button>
+  </header>
+
+  <main class="thread" role="log">
+    <figure class="from-her her-photo">
+      <img src="../shared/clafoutis-page.svg" alt="Photo de la recette sur papier" width="1200" height="1600">
+    </figure>
+
+    <p class="from-chat bubble">J'ai lu ton clafoutis aux cerises, sauf la quantité de sucre. Tu me la dis&nbsp;?</p>
+
+    <article class="card">
+      <div class="spread">
+        <p class="card-head">Voici la recette</p>
+        <h2 class="card-title">Clafoutis aux cerises</h2>
+        <figure>
+          <span class="card-mat"><img src="../shared/clafoutis-page.svg" alt="" width="1200" height="1600"></span>
+          <figcaption class="card-tag">Photo de la recette sur papier</figcaption>
+        </figure>
+        <p class="card-cat">Rangée dans&nbsp;: Desserts</p>
+      </div>
+
+      <h3 class="card-part">Ingrédients</h3>
+      <ul class="ingredients">
+        <li><b>500&nbsp;g</b> de cerises</li>
+        <li><b>3</b> œufs</li>
+        <li>sucre <span class="unsure">(à vérifier)</span></li>
+        <li><b>25&nbsp;cl</b> de lait</li>
+      </ul>
+
+      <h3 class="card-part">Étapes</h3>
+      <ol class="steps">
+        <li><span>Beurrer le plat et y mettre les cerises.</span></li>
+        <li><span>Battre les œufs avec le sucre, puis ajouter le lait.</span></li>
+        <li><span>Verser sur les cerises et cuire 40&nbsp;minutes à 180&nbsp;°C.</span></li>
+      </ol>
+
+      <p class="card-state">Brouillon&nbsp;: personne ne la voit encore.</p>
+
+      <div class="card-actions">
+        <button class="pill pill--publish" type="button">Publier</button>
+        <button class="pill" type="button">Corriger</button>
+      </div>
+    </article>
+  </main>
+
+  <div class="box">
+    <button class="pill" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h3.2l1.6-2.4h6.4L16.8 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/></svg>Photo</button>
+    <textarea rows="1" placeholder="Parle ou écris ici" aria-label="Parle ou écris ici"></textarea>
+    <button class="send" type="button" aria-label="Envoyer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</div>
+
+</body>
+</html>

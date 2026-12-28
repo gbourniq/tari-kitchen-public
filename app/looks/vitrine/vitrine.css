@@ -1,0 +1,187 @@
+/* « Vitrine » — round 2 candidate look for Tari Kitchen (design/look.md, « Round 2 », « Vitrine »).
+   VOICE  a shop window for her dishes: bright, generous and sure; the photo is the one bold thing
+   COLOUR a reference page's paper and ink; one soft pair per category; one tomato, hers alone
+   TYPE   the phone's own system font; four sizes: 16 · 19 · 24 · 32
+   LAYOUT one column up to 720 px; 16 px side margins inside the safe areas
+   Static pages for screenshots: no script; every recipe is a made-up example. */
+
+/* ---- tokens: the reference's values, light first, dark from the same names */
+:root{
+  color-scheme:light dark;
+  --bg:#f7f7f5; --paper:#fff; --ink:#17181a; --muted:#5b5f66; --rule:#e2e3e5; --soft:#f0f0ee;
+  --focus:#1d4ed8;
+  --tomato:#c8372d; --on-tomato:#fff;          /* white on tomato 5.2 to 1 — her strong buttons only */
+  --doubt:#fff0a3;                             /* the highlighter's wash under a figure to check */
+  --plats:#fdebd3; --plats-ink:#8a4b08;
+  --desserts:#f3e8fb; --desserts-ink:#6b2c91;
+  --soupes:#e3f4e8; --soupes-ink:#1f6b3d;
+  --lift:0 1px 2px rgb(0 0 0 / .04);
+  --glass:rgb(247 247 245 / .88);
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --side-l:max(16px, env(safe-area-inset-left));
+  --side-r:max(16px, env(safe-area-inset-right));
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#111214; --paper:#1a1b1e; --ink:#ececed; --muted:#a6aab0; --rule:#2c2e33; --soft:#222428;
+    --focus:#93b4ff; --doubt:#3a3418;
+    --plats:#3d2c14; --plats-ink:#ffc98a; --desserts:#2f2140; --desserts-ink:#d9b6f2;
+    --soupes:#17301f; --soupes-ink:#9ddcb3;
+    --lift:0 1px 2px rgb(0 0 0 / .3); --glass:rgb(17 18 20 / .88);
+  }
+}
+/* each recipe carries its category: the tag, the colour field of a recipe without a photo, the paper page's backdrop */
+.cat-plats{--cat-bg:var(--plats); --cat-ink:var(--plats-ink)}
+.cat-desserts{--cat-bg:var(--desserts); --cat-ink:var(--desserts-ink)}
+.cat-soupes{--cat-bg:var(--soupes); --cat-ink:var(--soupes-ink)}
+
+/* ---- base */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
+body{margin:0; background:var(--bg); color:var(--ink); font:19px/1.55 var(--font); -webkit-font-smoothing:antialiased; overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+img,svg{display:block}
+a{color:inherit; text-decoration-thickness:1px; text-underline-offset:.2em}
+button{font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--focus); outline-offset:2px; border-radius:6px}
+.icon{flex:none; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
+.wrap{max-width:720px; margin:0 auto; padding-left:var(--side-l); padding-right:var(--side-r)}
+
+/* a category, as a soft pill */
+.tag{display:inline-flex; align-items:center; min-height:30px; padding:0 12px; border-radius:999px;
+  background:var(--cat-bg, var(--soft)); color:var(--cat-ink, var(--muted)); font-size:16px; line-height:1.2; font-weight:500; white-space:nowrap}
+.tag-plain{--cat-bg:var(--soft); --cat-ink:var(--muted)}
+
+/* ---- the readers' home */
+.masthead{padding-top:calc(env(safe-area-inset-top) + 30px)}
+.site-title{font-size:32px; line-height:1.15; font-weight:700; letter-spacing:-.02em}
+.feed{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.shelf{margin-top:30px}
+.shelf-title{font-size:24px; line-height:1.25; font-weight:700; letter-spacing:-.015em; margin-bottom:14px}
+.dish{display:block; background:var(--paper); border:1px solid var(--rule); border-radius:18px; overflow:hidden;
+  box-shadow:var(--lift); text-decoration:none; color:inherit}
+.dish + .dish{margin-top:16px}
+.dish-photo{display:block; aspect-ratio:4/3; background:var(--soft)}
+.dish-photo img{width:100%; height:100%; object-fit:cover}
+/* a paper page: whole, never cropped, on its category's soft colour */
+.dish-photo.is-paper{display:flex; align-items:center; justify-content:center; padding:14px; background:var(--cat-bg)}
+.dish-photo.is-paper img{width:auto; height:100%; object-fit:contain; border-radius:10px; box-shadow:0 1px 3px rgb(0 0 0 / .14)}
+/* no photo: the card keeps its shape, the title set in the colour field */
+.dish-photo.is-none{display:flex; align-items:flex-end; padding:22px 22px 20px; background:var(--cat-bg)}
+.dish-poster{max-width:7.5em; font-size:28px; line-height:1.12; font-weight:700; letter-spacing:-.02em; color:var(--cat-ink); text-wrap:balance}
+.dish-band{display:block; padding:14px 18px 16px}
+.dish-title{font-size:24px; line-height:1.25; font-weight:600; letter-spacing:-.01em; text-wrap:balance}
+.dish-meta{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin-top:10px}
+.dish-band > .dish-meta:first-child{margin-top:0}
+.dish-serves{font-size:16px; line-height:1.3; color:var(--muted)}
+
+/* the home with nothing published yet */
+/* the window before the first dish: no box that could pass for a missing photo — the title, room, one sure line */
+.waiting{margin-top:14px}
+.waiting p{max-width:14em; font-size:24px; line-height:1.3; font-weight:400; letter-spacing:-.01em; text-wrap:balance}
+
+/* ---- a recipe page */
+.topbar{position:sticky; top:0; z-index:3; display:flex; align-items:center; min-height:calc(57px + env(safe-area-inset-top));
+  padding:env(safe-area-inset-top) var(--side-r) 0 calc(var(--side-l) - 10px);
+  background:var(--glass); -webkit-backdrop-filter:saturate(1.3) blur(12px); backdrop-filter:saturate(1.3) blur(12px);
+  border-bottom:1px solid var(--rule)}
+.back{display:inline-flex; align-items:center; gap:2px; min-height:48px; padding:0 12px 0 4px; border-radius:12px;
+  font-size:19px; font-weight:500; color:var(--ink); text-decoration:none}
+.back .icon{width:26px; height:26px}
+.hero{margin-top:calc(-57px - env(safe-area-inset-top)); width:100%; aspect-ratio:4/5; max-height:72vh; overflow:hidden; background:var(--soft)}
+.hero img{width:100%; height:100%; object-fit:cover}
+.sheet{position:relative; margin-top:-24px; background:var(--paper); border-radius:18px 18px 0 0;
+  padding:26px 0 calc(32px + env(safe-area-inset-bottom))}
+.sheet-in{max-width:720px; margin:0 auto; padding:0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left))}
+.recipe-title{font-size:32px; line-height:1.15; font-weight:700; letter-spacing:-.02em; text-wrap:balance}
+.facts{display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; margin-top:14px}
+.fact{display:inline-flex; align-items:center; gap:6px}
+.fact .icon{width:21px; height:21px; color:var(--muted); stroke-width:2}
+.part{margin-top:34px}
+.part-title{font-size:24px; line-height:1.25; font-weight:700; letter-spacing:-.015em; margin-bottom:8px}
+.part p{text-wrap:pretty}
+.foot-back{display:flex; align-items:center; justify-content:center; gap:2px; min-height:52px; margin-top:44px; padding:0 16px 0 8px;
+  border-radius:12px; background:var(--soft); font-size:19px; font-weight:600; color:var(--ink); text-decoration:none}
+.foot-back .icon{width:24px; height:24px}
+
+/* ingredients, one per line, quantity first; steps numbered — the same on her card */
+.ingredients{list-style:none; padding:0}
+.ingredients li{padding:10px 0}
+.ingredients li + li{border-top:1px solid var(--rule)}
+.steps{list-style:none; padding:0; counter-reset:step}
+.steps li{position:relative; counter-increment:step; padding-left:46px; min-height:32px; text-wrap:pretty}
+.steps li + li{margin-top:16px}
+.steps li::before{content:counter(step); position:absolute; left:0; top:-1px; width:32px; height:32px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; background:var(--soft); color:var(--ink);
+  font-size:16px; line-height:1; font-weight:600}
+
+/* ---- her section: one screen, the box always at the bottom */
+.app{display:flex; flex-direction:column; height:100vh; height:100dvh; max-width:720px; margin:0 auto; position:relative}
+.k-head{flex:none; position:relative; z-index:3; padding:env(safe-area-inset-top) var(--side-r) 10px var(--side-l);
+  background:var(--glass); -webkit-backdrop-filter:saturate(1.3) blur(12px); backdrop-filter:saturate(1.3) blur(12px);
+  border-bottom:1px solid var(--rule)}
+.k-bar{display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:56px}
+.k-title{font-size:19px; line-height:1.2; font-weight:600; letter-spacing:-.01em}
+.k-site{display:inline-flex; align-items:center; min-height:48px; padding:0 2px 0 12px; font-size:19px; font-weight:500; color:var(--ink); text-decoration:underline}
+.todo-pill{display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:0 14px 0 18px; border-radius:999px;
+  background:var(--paper); border:1px solid var(--rule); box-shadow:var(--lift); font-size:19px; line-height:1.2; font-weight:600; color:var(--ink)}
+.todo-pill .icon{width:20px; height:20px; color:var(--muted); transition:transform .15s}
+.todo-pill[aria-expanded="true"]{border-color:var(--muted)}
+.todo-pill[aria-expanded="true"] .icon{transform:rotate(180deg)}
+
+/* the thread scrolls between the bar and the box; .at-end shows its end, the last message just above the box */
+.thread{flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain}
+.thread.at-end{display:flex; flex-direction:column-reverse}
+.msgs{display:flex; flex-direction:column; gap:14px; padding:16px var(--side-r) 18px var(--side-l)}
+.msg-photo{align-self:flex-end; width:66%; border-radius:18px; overflow:hidden; box-shadow:var(--lift)}
+.msg-photo img{width:100%; height:auto}
+.msg-chat{max-width:94%; text-wrap:pretty}
+
+/* the recipe card: opens on what she sent, then its parts, then what she can do */
+.rcard{background:var(--paper); border:1px solid var(--rule); border-radius:18px; overflow:hidden; box-shadow:var(--lift)}
+.rcard-head{padding:16px 18px 14px}
+.rcard-kicker{color:var(--muted)}
+.rcard-title{font-size:24px; line-height:1.25; font-weight:600; letter-spacing:-.01em; margin-top:2px; text-wrap:balance}
+.rcard-photo{display:flex; align-items:center; justify-content:center; aspect-ratio:4/3; padding:14px; background:var(--cat-bg, var(--soft))}
+.rcard-photo img{width:auto; height:100%; object-fit:contain; border-radius:10px; box-shadow:0 1px 3px rgb(0 0 0 / .14)}
+.rcard-body{padding:12px 18px 18px}
+.rcard-cat{display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin-top:12px}
+.rcard-h{font-size:19px; line-height:1.3; font-weight:600; margin-top:20px; margin-bottom:2px}
+.rcard .ingredients li{padding:7px 0}
+.rcard .steps li + li{margin-top:12px}
+.doubt{background:var(--doubt); color:inherit; border-radius:4px; padding:1px 4px; margin-left:-4px;
+  -webkit-box-decoration-break:clone; box-decoration-break:clone}
+.rcard-foot{margin-top:18px; padding-top:14px; border-top:1px solid var(--rule)}
+.rcard-state{color:var(--muted); text-wrap:pretty}
+.rcard-actions{display:flex; gap:10px; margin-top:12px}
+.btn{flex:1; display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 16px; border-radius:12px;
+  border:1px solid var(--rule); background:var(--paper); color:var(--ink); font-size:19px; line-height:1.2; font-weight:600}
+.btn-tomato{background:var(--tomato); border-color:var(--tomato); color:var(--on-tomato)}
+
+/* the box: « Photo », one place to speak or write, the send arrow */
+.box{flex:none; display:flex; align-items:flex-end; gap:8px; padding:10px var(--side-r) max(10px, env(safe-area-inset-bottom)) var(--side-l);
+  background:var(--glass); -webkit-backdrop-filter:saturate(1.3) blur(12px); backdrop-filter:saturate(1.3) blur(12px);
+  border-top:1px solid var(--rule)}
+.box-photo{flex:none; display:inline-flex; align-items:center; gap:6px; min-height:48px; padding:0 14px 0 12px; border-radius:24px;
+  border:1px solid var(--rule); background:var(--paper); font-size:19px; line-height:1.2; font-weight:600; color:var(--ink)}
+.box-photo .icon{width:22px; height:22px; stroke-width:2}
+.box-text{flex:1; min-width:0; min-height:48px; max-height:160px; margin:0; padding:11px 14px; border-radius:20px;
+  border:1px solid var(--rule); background:var(--paper); color:var(--ink); font:19px/1.3 var(--font); resize:none}
+.box-text::placeholder{color:var(--muted); opacity:1}
+.box-send{flex:none; display:grid; place-items:center; width:48px; height:48px; padding:0; border:0; border-radius:50%;
+  background:var(--tomato); color:var(--on-tomato)}
+.box-send .icon{width:24px; height:24px; stroke-width:2.6}
+
+/* « À compléter », open: one panel under the pill, the thread dimmed behind it */
+.scrim{position:absolute; inset:0; z-index:2; background:rgb(23 24 26 / .28)}
+.todo-panel{position:absolute; top:calc(100% + 8px); left:var(--side-l); right:var(--side-r); background:var(--paper);
+  border:1px solid var(--rule); border-radius:18px; box-shadow:0 12px 32px rgb(0 0 0 / .18); overflow:hidden}
+.todo-item{display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:64px; padding:12px 14px 12px 18px;
+  border:0; border-bottom:1px solid var(--rule); background:none; text-align:left; font-size:19px; line-height:1.35}
+.todo-item b{font-weight:600}
+.todo-item .icon{width:22px; height:22px; color:var(--muted)}
+.todo-close-row{padding:12px 14px 14px}
+.todo-close{width:100%}
+
+@media (prefers-reduced-motion:reduce){.todo-pill .icon{transition:none}}

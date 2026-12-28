@@ -1,0 +1,12 @@
+{
+  "name": "tari-looks",
+  "private": true,
+  "type": "module",
+  "description": "The three candidate looks for the owner's pick: static pages, their screenshots and checks. Not the app; see README.md.",
+  "devDependencies": {
+    "playwright": "1.66.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

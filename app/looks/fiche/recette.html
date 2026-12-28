@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- « La fiche », a candidate look (design/look.md §1): a static page, not the app.
+     The blanquette's page, the complete recipe. A made-up example, not hers: the ingredients, steps and story
+     are the sample lines of ../shared/expected.json. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#dad5cd">
+<title>Blanquette de veau · Tari Kitchen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&amp;display=swap">
+<link rel="stylesheet" href="fiche.css">
+</head>
+<body class="lecteurs">
+
+<nav class="haut"><a class="retour" href="home.html">Toutes les recettes</a></nav>
+
+<main>
+  <article class="fiche persil onglet-milieu">
+    <div class="onglet-rang"><span class="onglet">Plats</span></div>
+    <div class="fiche-corps">
+      <img class="photo-entiere" src="../shared/blanquette.svg" width="1600" height="1200" alt="Photo du plat">
+      <div class="fiche-texte">
+        <h1 class="recette-titre">Blanquette de veau</h1>
+        <p class="reperes">
+          <span>Pour 6&nbsp;personnes</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v5.3l3.4 2.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>2&nbsp;h</span>
+        </p>
+
+        <section class="partie">
+          <h2 class="partie-titre">Ingrédients</h2>
+          <ul class="ingredients">
+            <li><b class="qte">1,2&nbsp;kg</b> <span>de veau en morceaux</span></li>
+            <li><b class="qte">2</b> <span>carottes</span></li>
+            <li><b class="qte">1</b> <span>oignon</span></li>
+            <li><b class="qte">250&nbsp;g</b> <span>de champignons de Paris</span></li>
+            <li><b class="qte">20&nbsp;cl</b> <span>de crème fraîche</span></li>
+            <li><b class="qte">1</b> <span>jaune d'œuf</span></li>
+          </ul>
+        </section>
+
+        <section class="partie">
+          <h2 class="partie-titre">Étapes</h2>
+          <ol class="etapes">
+            <li><span>Couvrir la viande d'eau froide, porter à ébullition et écumer.</span></li>
+            <li><span>Ajouter les carottes et l'oignon, cuire 1&nbsp;h&nbsp;30 à feu doux.</span></li>
+            <li><span>Ajouter les champignons et cuire encore 15&nbsp;minutes.</span></li>
+            <li><span>Égoutter la viande et les légumes, garder le bouillon.</span></li>
+            <li><span>Lier le bouillon avec la crème et le jaune d'œuf, napper et servir.</span></li>
+          </ol>
+        </section>
+
+        <section class="partie astuce">
+          <h2 class="partie-titre">Son astuce</h2>
+          <p>Exemple d'astuce&nbsp;: la sauce se fait au dernier moment.</p>
+        </section>
+
+        <section class="partie histoire">
+          <h2 class="partie-titre">Son histoire</h2>
+          <p>Exemple d'histoire&nbsp;: le plat des dimanches d'hiver, tout le monde à table.</p>
+        </section>
+      </div>
+    </div>
+  </article>
+</main>
+
+<nav class="bas"><a class="retour" href="home.html">Toutes les recettes</a></nav>
+
+</body>
+</html>

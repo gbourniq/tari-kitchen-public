@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4ECDA">
+<title>Ma cuisine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&amp;display=swap">
+<link rel="stylesheet" href="livre.css">
+</head>
+<!-- Candidate look « Le livre » (design/look.md §1): her section at the moment of design/look.md — design/conversation.md §3.3,
+     her photo of a handwritten page sent alone, the chat's reply, the first card, before her tap. A static page, not the app:
+     no chat engine, no script; the list « À compléter » opens and closes with the browser's own popover, nothing else.
+     The clafoutis is a made-up example, not hers. -->
+<body class="elle">
+<div class="cuisine">
+  <header class="barre">
+    <div class="barre-ligne">
+      <h1 class="barre-titre">Ma cuisine</h1>
+      <a class="barre-site" href="home.html">Voir mon site</a>
+    </div>
+    <button class="barre-todo" id="a-completer-bouton" type="button" popovertarget="a-completer">À compléter ·&nbsp;1</button>
+  </header>
+
+  <main class="fil">
+    <div class="fil-contenu">
+      <div class="msg msg--elle">
+        <img class="msg-photo" src="../shared/clafoutis-page.svg" width="1200" height="1600" alt="Sa photo : une page de cahier, le clafoutis aux cerises écrit à la main.">
+      </div>
+
+      <p class="msg msg--chat">J'ai lu ton clafoutis aux cerises, sauf la quantité de sucre. Tu me la dis&#8239;?</p>
+
+      <article class="fiche" aria-labelledby="fiche-clafoutis">
+        <p class="fiche-tete">Voici la recette</p>
+        <h2 class="fiche-titre" id="fiche-clafoutis">Clafoutis aux cerises</h2>
+        <div class="fiche-planche">
+          <figure class="fiche-photo">
+            <img src="../shared/clafoutis-page.svg" width="1200" height="1600" alt="La page de cahier, en entier.">
+          </figure>
+          <div>
+            <p class="fiche-legende">Photo de la recette sur papier</p>
+            <p class="fiche-rangee">Rangée dans&nbsp;: Desserts</p>
+            <h3>Ingrédients</h3>
+            <ul class="fiche-ingredients">
+              <li>500&nbsp;g de cerises</li>
+              <li>3 œufs</li>
+              <li>sucre <span class="a-verifier">(à vérifier)</span></li>
+              <li>25&nbsp;cl de lait</li>
+            </ul>
+          </div>
+        </div>
+        <h3>Étapes</h3>
+        <ol class="fiche-etapes">
+          <li>Beurrer le plat et y mettre les cerises.</li>
+          <li>Battre les œufs avec le sucre, puis ajouter le lait.</li>
+          <li>Verser sur les cerises et cuire 40&nbsp;minutes à 180&nbsp;°C.</li>
+        </ol>
+        <p class="fiche-etat"><strong>Brouillon&nbsp;:</strong> personne ne la voit encore.</p>
+        <div class="fiche-boutons">
+          <button class="bouton bouton--publier" type="button">Publier</button>
+          <button class="bouton" type="button">Corriger</button>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <div class="boite">
+    <button class="boite-photo" type="button"><span class="icone icone--photo" aria-hidden="true"></span>Photo</button>
+    <textarea class="boite-texte" rows="1" placeholder="Parle ou écris ici" aria-label="Parle ou écris ici" enterkeyhint="send"></textarea>
+    <button class="boite-envoyer" type="button" aria-label="Envoyer"><span class="icone icone--envoyer" aria-hidden="true"></span></button>
+  </div>
+</div>
+
+<div class="feuille" id="a-completer" popover aria-labelledby="a-completer-bouton">
+  <ul class="feuille-liste">
+    <li>
+      <button class="feuille-ligne" type="button"><span><span class="feuille-titre">Gratin dauphinois</span> <span class="feuille-manque">— les étapes</span></span><span class="icone icone--suite" aria-hidden="true"></span></button>
+    </li>
+  </ul>
+  <div class="feuille-fermer">
+    <button class="bouton" type="button" popovertarget="a-completer" popovertargetaction="hide">Fermer</button>
+  </div>
+</div>
+</body>
+</html>

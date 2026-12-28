@@ -1,0 +1,408 @@
+/* « Grand » (`grand`) — round 2 of design/look.md: the readers' pages and her section, as static pages.
+   VOICE   calm, sure and obvious: the iPhone's own grouped lists, in large print done well
+   COLOUR  a reference page's paper and ink pushed to contrast: a grey ground under white groups;
+           near-black only for what is hers — her messages and « Publier »
+   TYPE    the phone's own system font; 34 · 24 · 21 · 18 px, the top bar and the buttons 20
+   LAYOUT  one column up to 720 px, 20 px margins, grouped rows; her section: a bar, the thread, the box
+   Every recipe is a made-up example (design/look.md). No JavaScript, no web font. */
+
+:root {
+  color-scheme: light;
+  --bg: #f0f0ee;        /* the ground: the reference's soft grey */
+  --paper: #fff;        /* the groups */
+  --ink: #17181a;
+  --muted: #45484e;     /* 9.2 to 1 on white */
+  --rule: #d4d5d8;      /* hairlines between rows */
+  --edge: #a9acb1;      /* the outline of a plain button or of the box */
+  --chev: #6b6e74;      /* chevrons */
+  --main: #1b1c1f;      /* near-black: her messages, « Publier » */
+  --link: #1d4ed8;
+  --press: #e7e7e4;     /* a row under a finger */
+  --doubt: #fff0a3;     /* a figure to check, like a highlighter */
+  --plats: #fdebd3;    --plats-ink: #8a4b08;
+  --desserts: #f3e8fb; --desserts-ink: #6b2c91;
+  --soupes: #e3f4e8;   --soupes-ink: #1f6b3d;
+  --shadow: 0 1px 2px rgb(0 0 0 / .04);
+  --left: max(20px, env(safe-area-inset-left));
+  --right: max(20px, env(safe-area-inset-right));
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 21px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  overflow-x: clip;
+}
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a, button, summary { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+/* ---------- the readers' pages ---------- */
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 var(--right) calc(48px + env(safe-area-inset-bottom)) var(--left);
+}
+.home .page { padding-top: calc(30px + env(safe-area-inset-top)); }
+
+.large { font-size: 34px; line-height: 1.15; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
+.ghead { font-size: 24px; line-height: 1.25; font-weight: 600; margin: 34px 4px 12px; }
+.large + .cat > .ghead { margin-top: 24px; }
+
+.group {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* a recipe on the home: its photo, its title over its servings, a chevron */
+.rows > li { position: relative; }
+.rows > li + li::before {
+  content: ""; position: absolute; z-index: 1; top: 0; right: 0; left: 98px;
+  border-top: 1px solid var(--rule);
+}
+.rrow {
+  display: flex; align-items: center; gap: 14px;
+  min-height: 96px; padding: 12px 16px 12px 12px;
+  color: inherit; text-decoration: none;
+}
+.rrow:active { background: var(--press); }
+.rrow:focus-visible { outline-offset: -3px; border-radius: 14px; }
+.rrow::after, .todo-item::after {
+  content: ""; flex: none; width: 12px; height: 12px; margin: 0 4px 0 2px;
+  border: solid var(--chev); border-width: 0 2.5px 2.5px 0; transform: rotate(-45deg);
+}
+.thumb { flex: none; width: 72px; height: 72px; border-radius: 10px; object-fit: cover; background: var(--bg); }
+.thumb.paper { display: grid; place-items: center; background: none; }
+.thumb.paper img { width: 54px; height: 72px; border-radius: 6px; object-fit: cover; }
+.thumb.letter { display: grid; place-items: center; font-size: 34px; line-height: 1; font-weight: 600; }
+.thumb.soupes { background: var(--soupes); color: var(--soupes-ink); }
+.rtext { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.rtitle { font-size: 21px; line-height: 1.3; font-weight: 600; }
+.rsub { font-size: 18px; line-height: 1.35; color: var(--muted); }
+
+/* the empty book */
+.emptyline { margin-top: 26px; padding: 26px 22px; line-height: 1.5; text-wrap: balance; }
+
+/* a recipe page: a quiet bar with the way back, the photo, the title, its parts in groups */
+.bar {
+  position: sticky; top: 0; z-index: 5;
+  padding-top: env(safe-area-inset-top);
+  border-bottom: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: saturate(1.3) blur(12px);
+  backdrop-filter: saturate(1.3) blur(12px);
+}
+.bar-in {
+  max-width: 720px; min-height: 60px; margin: 0 auto;
+  display: flex; align-items: center;
+  padding: 0 var(--right) 0 max(10px, env(safe-area-inset-left));
+}
+.back, .backrow { color: var(--link); text-decoration: none; font-weight: 500; }
+.back {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 48px; padding: 0 12px 0 10px; border-radius: 12px;
+  font-size: 20px;
+}
+.back:active { background: var(--press); }
+.back svg, .backrow svg {
+  flex: none; width: 12px; height: 21px;
+  fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round;
+}
+
+.hero { margin-top: 18px; }
+.hero img { width: 100%; }
+.recipe .large { margin-top: 24px; }
+
+.facts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 14px; }
+.facts > span { display: inline-flex; align-items: center; gap: 8px; }
+.facts svg { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
+
+.tag {
+  display: inline-flex; align-items: center;
+  min-height: 34px; padding: 2px 14px; border-radius: 999px;
+  font-size: 18px; line-height: 1.2; font-weight: 600; white-space: nowrap;
+  background: var(--bg); color: var(--muted);
+}
+.tag.plats { background: var(--plats); color: var(--plats-ink); }
+.tag.desserts { background: var(--desserts); color: var(--desserts-ink); }
+.tag.soupes { background: var(--soupes); color: var(--soupes-ink); }
+
+.lines > li { position: relative; padding: 14px 18px; line-height: 1.4; }
+.lines > li + li::before {
+  content: ""; position: absolute; top: 0; right: 0; left: 18px;
+  border-top: 1px solid var(--rule);
+}
+.lines b, .rc-list b { font-weight: 600; }
+
+/* steps: a number to find your place again when you look up from the pot */
+.steps { counter-reset: step; }
+.steps > li {
+  position: relative; counter-increment: step;
+  display: grid; grid-template-columns: 36px 1fr; column-gap: 14px; align-items: start;
+  padding: 16px 18px; line-height: 1.45; text-wrap: pretty;
+}
+.steps > li::before {
+  content: counter(step);
+  display: grid; place-items: center; width: 36px; height: 36px; margin-top: -2px;
+  border-radius: 50%; background: var(--bg);
+  font-size: 20px; line-height: 1; font-weight: 600;
+}
+.steps > li + li::after {
+  content: ""; position: absolute; top: 0; right: 0; left: 68px;
+  border-top: 1px solid var(--rule);
+}
+
+.say { padding: 16px 18px; line-height: 1.5; text-wrap: pretty; }
+
+.backrow {
+  display: flex; align-items: center; gap: 10px;
+  min-height: 60px; margin-top: 36px; padding: 0 18px;
+  font-size: 21px;
+}
+.backrow:active { background: var(--press); }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 56px; padding: 0 18px; border-radius: 12px;
+  border: 1.5px solid var(--edge); background: var(--paper); color: var(--ink);
+  font-size: 20px; line-height: 1.2; font-weight: 600; text-decoration: none;
+}
+.btn:active { background: var(--press); }
+.btn.main { background: var(--main); border-color: var(--main); color: #fff; }
+.btn.main:active { background: #000; }
+
+/* ---------- her section: one bar, the thread, the box ---------- */
+.elle { height: 100vh; height: 100dvh; overflow: hidden; }
+.shell { display: flex; flex-direction: column; height: 100%; max-width: 720px; margin: 0 auto; }
+.ehead { flex: none; position: relative; z-index: 2; }
+.ebar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: calc(60px + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) max(10px, env(safe-area-inset-right)) 0 var(--left);
+  background: var(--bg); border-bottom: 1px solid var(--rule);
+}
+.ebar h1 { font-size: 20px; line-height: 1.2; font-weight: 600; }
+.site {
+  display: inline-flex; align-items: center;
+  min-height: 48px; padding: 0 10px; border-radius: 12px;
+  font-size: 20px; font-weight: 500; text-decoration: none;
+}
+.site:active { background: var(--press); }
+
+/* « À compléter » — a white row under the bar; open, its list and « Fermer » */
+.todo { background: var(--paper); border-bottom: 1px solid var(--rule); }
+.todo > summary {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 56px; padding: 0 var(--right) 0 var(--left);
+  font-size: 21px; line-height: 1.3; font-weight: 600;
+  list-style: none; cursor: pointer;
+}
+.todo > summary::-webkit-details-marker { display: none; }
+.todo > summary::after {
+  content: ""; flex: none; width: 12px; height: 12px; margin: 0 6px 0 auto;
+  border: solid var(--chev); border-width: 0 2.5px 2.5px 0; transform: rotate(-45deg);
+  transition: transform .15s;
+}
+.todo[open] > summary::after { transform: rotate(45deg); margin-top: -6px; }
+.todo > summary:active { background: var(--press); }
+.todo > summary:focus-visible { outline-offset: -3px; }
+.todo-open { padding: 14px var(--right) 16px var(--left); background: var(--bg); border-top: 1px solid var(--rule); }
+.todo-item {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  min-height: 64px; padding: 12px 14px 12px 18px;
+  border: 0; background: none; text-align: left;
+  font-size: 21px; line-height: 1.35;
+}
+.todo-item > span { flex: 1 1 auto; }
+.todo-item b { font-weight: 600; }
+.todo-item:active { background: var(--press); }
+.btn.wide { width: 100%; margin-top: 12px; }
+
+/* the thread: it opens at its end, the newest just above the box; what is above fades under the bar */
+.thread {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column-reverse;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 32px);
+  mask-image: linear-gradient(to bottom, transparent, #000 32px);
+}
+.flow { display: flex; flex-direction: column; gap: 14px; padding: 32px var(--right) 18px var(--left); }
+.me { align-self: flex-end; max-width: 80%; }
+.me.pic { padding: 4px; border-radius: 20px; background: var(--main); }
+.me.pic img { width: 176px; border-radius: 16px; }
+.them {
+  align-self: flex-start; max-width: 92%;
+  padding: 12px 18px; border-radius: 20px;
+  background: var(--paper); border: 1px solid var(--rule); box-shadow: var(--shadow);
+  line-height: 1.45; text-wrap: pretty;
+}
+
+/* the card: a white group whose rows are its parts */
+.rcard { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+.rc { position: relative; padding: 16px 18px; }
+.rc + .rc::before { content: ""; position: absolute; top: 0; right: 0; left: 18px; border-top: 1px solid var(--rule); }
+.rc-kicker { font-size: 18px; line-height: 1.35; color: var(--muted); }
+.rc-title { font-size: 24px; line-height: 1.25; font-weight: 600; margin-top: 2px; }
+.rc-photo { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+.rc-photo img { flex: none; width: 60px; height: 80px; border-radius: 10px; object-fit: cover; }
+.rc-meta { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.rc-note, .rc-cat { font-size: 18px; line-height: 1.35; color: var(--muted); }
+.rc-cat { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.rc h3 { font-size: 21px; line-height: 1.3; font-weight: 600; margin-bottom: 4px; }
+.rc-list > li { padding: 2px 0; line-height: 1.4; }
+.doubt {
+  background: var(--doubt); color: inherit; border-radius: 4px; padding: .04em .22em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.rc .steps > li { grid-template-columns: 30px 1fr; column-gap: 12px; padding: 6px 0; line-height: 1.4; }
+.rc .steps > li::before { width: 30px; height: 30px; margin-top: 0; font-size: 18px; }
+.rc .steps > li + li::after { content: none; }
+.rc-state { font-size: 18px; line-height: 1.4; color: var(--muted); text-wrap: pretty; }
+.rc-state b { color: var(--ink); font-weight: 600; }
+.rc-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+
+/* the box: « Photo », the one place to write, the arrow */
+.box {
+  flex: none; display: flex; align-items: center; gap: 8px;
+  padding: 10px max(12px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: var(--bg); border-top: 1px solid var(--rule);
+}
+.photo-btn {
+  flex: none; display: inline-flex; align-items: center; gap: 8px;
+  min-height: 56px; padding: 0 14px; border-radius: 20px;
+  border: 1.5px solid var(--edge); background: var(--paper);
+  font-size: 20px; font-weight: 600;
+}
+.photo-btn:active { background: var(--press); }
+.photo-btn svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.composer {
+  flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 6px;
+  min-height: 56px; padding: 3px 3px 3px 16px; border-radius: 20px;
+  border: 1.5px solid var(--edge); background: var(--paper);
+}
+.composer:focus-within { outline: 2px solid var(--link); outline-offset: 2px; }
+.composer textarea {
+  flex: 1 1 auto; min-width: 0; height: 46px; padding: 8px 0;
+  border: 0; background: none; color: var(--ink); resize: none; outline: none;
+  font: inherit; font-size: 21px; line-height: 1.4;
+}
+.composer textarea::placeholder { color: var(--muted); opacity: 1; }
+.send {
+  flex: none; display: grid; place-items: center; width: 48px; height: 48px;
+  border: 0; border-radius: 16px; background: var(--bg); color: var(--ink);
+}
+.send svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (prefers-reduced-motion: reduce) { .todo > summary::after { transition: none; } }
+
+/* ==========================================================================================
+   « Grand, as chosen »: the door, the code, the photos, the box.
+   Everything below is new; nothing above is changed, so the six pages of round 2 stay as shown.
+   ========================================================================================== */
+
+/* ---------- the home: the door, and her way back ---------- */
+/* The title's whole line is the door: 56 px tall, nothing marks it, nothing changes under a finger. */
+.titleline { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; }
+.titleline .large {
+  flex: 1 1 auto; display: flex; align-items: center; min-height: 56px;
+  cursor: default; -webkit-user-select: none; user-select: none; touch-action: manipulation;
+}
+.titleline + .cat > .ghead { margin-top: 18px; }
+
+/* ---------- the code screen, /porte ---------- */
+.porte { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.door {
+  flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 36px var(--right) calc(28px + env(safe-area-inset-bottom)) var(--left);
+}
+.door-ask { margin-top: 4px; color: var(--muted); }
+.pins { display: flex; gap: 14px; margin-top: 34px; }
+.pins > i { width: 18px; height: 18px; border: 2px solid var(--ink); border-radius: 50%; }
+.pins > i.on { background: var(--ink); }
+.pins.shake { animation: door-shake .32s ease-in-out 1; }
+@keyframes door-shake { 20% { transform: translateX(-9px); } 50% { transform: translateX(8px); } 80% { transform: translateX(-4px); } }
+/* the line under the circles: its two lines of room are always kept, so the keys never move */
+.door-msg { min-height: 52px; max-width: 320px; margin-top: 16px; font-size: 18px; line-height: 1.45; text-wrap: balance; }
+.keys { display: grid; grid-template-columns: repeat(3, 76px); gap: 20px; margin-top: 20px; }
+.key {
+  display: grid; place-items: center; width: 76px; height: 76px; padding: 0;
+  border: 1px solid var(--rule); border-radius: 50%; background: var(--paper); box-shadow: var(--shadow);
+  font-size: 30px; line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums;
+  -webkit-user-select: none; user-select: none; touch-action: manipulation;
+}
+.key:active { background: var(--bg); }
+.key.word { border: 0; background: none; box-shadow: none; font-size: 20px; font-weight: 500; white-space: nowrap; }
+.key.word:active { background: var(--press); }
+.key:disabled { opacity: .4; pointer-events: none; }
+.door-help { margin-top: auto; padding-top: 24px; font-size: 18px; line-height: 1.45; color: var(--muted); }
+
+/* ---------- a recipe's photos: up to five, swiped, small dots on the photo ---------- */
+/* The frame is one photo wide; its shape is the first photo's (--shape), held between 4:3 and 4:5. */
+.photos { position: relative; background: var(--bg); }
+.strip {
+  display: flex; aspect-ratio: var(--shape, 4 / 3);
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.strip::-webkit-scrollbar { display: none; }
+.strip > img {
+  flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover;
+  scroll-snap-align: start; scroll-snap-stop: always;
+}
+.strip > img.paper { object-fit: contain; }   /* a paper page whole on the soft grey, never cut */
+.dots { position: absolute; right: 0; bottom: 12px; left: 0; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
+.dots > i {
+  width: 6px; height: 6px; border-radius: 50%; background: rgb(255 255 255 / .55);
+  box-shadow: 0 0 0 .5px rgb(0 0 0 / .4), 0 0 2px rgb(0 0 0 / .3);   /* a hair of dark: pale page or dark stew */
+}
+.dots > i.on { background: #fff; }
+.rc-under { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+
+/* ---------- her message with photos: never inside the dark bubble ---------- */
+.me.shots { display: grid; grid-template-columns: repeat(2, 118px); gap: 4px; max-width: none; }
+.me.shots > img { width: 118px; height: 118px; border-radius: 10px; object-fit: cover; }
+.me.shot1 > img { width: auto; max-width: 240px; border-radius: 14px; }
+.them { scroll-margin-top: 36px; }   /* a card taller than the screen: the thread lands on the reply's first line */
+
+/* ---------- the box, rebuilt around choosing photos: a white band, the tray, then the row ---------- */
+.band {
+  flex: none;
+  padding: 10px max(12px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: var(--paper); border-top: 1px solid var(--rule);
+}
+.band-row { display: flex; align-items: center; gap: 8px; }
+.tray { display: flex; gap: 8px; padding: 6px 8px 12px; }   /* 12 + 8: the tiles start on the page's 20 px margin */
+.tile { position: relative; flex: none; width: 60px; height: 60px; }
+.tile > img { width: 60px; height: 60px; border-radius: 10px; object-fit: cover; }
+.tile.going::before { content: ""; position: absolute; inset: 0; border-radius: 10px; background: rgb(0 0 0 / .45); }
+.ring {
+  position: absolute; top: 18px; left: 18px; width: 24px; height: 24px; border-radius: 50%;
+  border: 3px solid rgb(255 255 255 / .35); border-top-color: #fff;
+  animation: ring-turn .9s linear infinite;
+}
+@keyframes ring-turn { to { transform: rotate(360deg); } }
+.tile.dead > img { filter: grayscale(1); opacity: .5; }
+/* the « × »: a 24 px disc half over the tile's corner, 44 px of touch around it */
+.unpick {
+  position: absolute; top: -22px; right: -22px; z-index: 1;
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none;
+}
+.unpick > svg {
+  width: 24px; height: 24px; padding: 7px; border-radius: 50%; background: var(--main);
+  fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round;
+}
+.photo-btn:disabled { opacity: .4; pointer-events: none; }
+.send.ready { background: var(--main); color: #fff; }
+.send:disabled { opacity: .4; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) { .pins.shake, .ring { animation: none; } }

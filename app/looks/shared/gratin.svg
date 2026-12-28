@@ -1,0 +1,263 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+  <title>Placeholder photo, drawn in code: a gratin dauphinois in its dish, golden on top, one portion lifted out onto a plate, seen at an angle. A made-up example for the candidate looks, not one of her photos.</title>
+  <defs>
+    <filter id="wood" x="0" y="0" width="1600" height="1200" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03 0.0016" numOctaves="4" seed="17" result="broad"/>
+      <feColorMatrix in="broad" type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.13  0 0 0 0 0.05  2.1 0 0 0 -0.86" result="broadInk"/>
+      <feComposite in="broadInk" in2="SourceGraphic" operator="in" result="broadIn"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.25 0.006" numOctaves="2" seed="6" result="fine"/>
+      <feColorMatrix in="fine" type="matrix" values="0 0 0 0 0.2  0 0 0 0 0.1  0 0 0 0 0.04  0.7 0 0 0 -0.3" result="fineInk"/>
+      <feComposite in="fineInk" in2="SourceGraphic" operator="in" result="fineIn"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="broadIn"/><feMergeNode in="fineIn"/></feMerge>
+    </filter>
+    <filter id="weave" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8 0.4" numOctaves="2" seed="8" result="t"/>
+      <feColorMatrix in="t" type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.46  0 0 0 0 0.38  1.1 0 0 0 -0.42" result="tInk"/>
+      <feComposite in="tInk" in2="SourceGraphic" operator="in" result="tIn"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="tIn"/></feMerge>
+    </filter>
+    <filter id="crust" x="0" y="0" width="1600" height="1200" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.007 0.018" numOctaves="3" seed="3" result="patchNoise"/>
+      <feColorMatrix in="patchNoise" type="matrix" values="0 0 0 0 0.46  0 0 0 0 0.21  0 0 0 0 0.05  3.4 0 0 0 -1.5" result="brown"/>
+      <feComposite in="brown" in2="SourceGraphic" operator="in" result="brownIn"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.03 0.07" numOctaves="2" seed="12" result="lightNoise"/>
+      <feColorMatrix in="lightNoise" type="matrix" values="0 0 0 0 1  0 0 0 0 0.88  0 0 0 0 0.58  2.2 0 0 0 -1.2" result="gold"/>
+      <feComposite in="gold" in2="SourceGraphic" operator="in" result="goldIn"/>
+      <feMerge result="coloured"><feMergeNode in="SourceGraphic"/><feMergeNode in="goldIn"/><feMergeNode in="brownIn"/></feMerge>
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.05" numOctaves="2" seed="5" result="reliefNoise"/>
+      <feColorMatrix in="reliefNoise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="height"/>
+      <feDiffuseLighting in="height" surfaceScale="4" diffuseConstant="1.22" lighting-color="#fff" result="diff">
+        <feDistantLight azimuth="235" elevation="52"/>
+      </feDiffuseLighting>
+      <feSpecularLighting in="height" surfaceScale="4" specularConstant="0.75" specularExponent="24" lighting-color="#fff4d8" result="spec">
+        <feDistantLight azimuth="235" elevation="40"/>
+      </feSpecularLighting>
+      <feComposite in="diff" in2="coloured" operator="arithmetic" k1="1" result="shaded"/>
+      <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
+      <feComposite in="shaded" in2="specIn" operator="arithmetic" k2="1" k3="0.5" result="all"/>
+      <feComposite in="all" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <filter id="sensor" x="0" y="0" width="1600" height="1200" filterUnits="userSpaceOnUse">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="1" seed="2"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0" intercept="0.18"/></feComponentTransfer>
+    </filter>
+    <filter id="blur-1" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <filter id="blur-3" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="blur-6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="blur-12" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="blur-24" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="24"/></filter>
+    <filter id="blur-room" x="0" y="0" width="1600" height="700" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="70"/></filter>
+
+    <pattern id="slices" patternUnits="userSpaceOnUse" width="96" height="40" patternTransform="rotate(-3)">
+      <g fill="none" stroke="#7a3e12" stroke-width="2.6" stroke-linecap="round">
+        <path d="M 0 40 A 48 20 0 0 1 96 40"/>
+        <path d="M -48 20 A 48 20 0 0 1 48 20"/>
+        <path d="M 48 20 A 48 20 0 0 1 144 20"/>
+      </g>
+    </pattern>
+    <pattern id="slices-wide" href="#slices" patternTransform="rotate(6) scale(1.35 1.2) translate(31 9)"/>
+    <linearGradient id="room" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b2a1d"/><stop offset="1" stop-color="#6a4a31"/>
+    </linearGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a3322" stop-opacity="0"/><stop offset="0.35" stop-color="#4a3322" stop-opacity="0.6"/><stop offset="1" stop-color="#4a3322" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fade-in" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="table-fade" maskUnits="userSpaceOnUse" x="-400" y="300" width="2400" height="900">
+      <rect x="-400" y="300" width="2400" height="140" fill="url(#fade-in)"/>
+      <rect x="-400" y="440" width="2400" height="760" fill="#fff"/>
+    </mask>
+    <linearGradient id="outer-wall" x1="0" y1="0" x2="1" y2="0.3">
+      <stop offset="0" stop-color="#f4efe5"/><stop offset="0.5" stop-color="#e2dacc"/><stop offset="1" stop-color="#9f9483"/>
+    </linearGradient>
+    <linearGradient id="outer-wall-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#2a1d12" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#fcfaf5"/><stop offset="0.55" stop-color="#eee8dc"/><stop offset="1" stop-color="#c3b9a8"/>
+    </linearGradient>
+    <linearGradient id="inner-wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6dccb"/><stop offset="0.5" stop-color="#b8925c"/><stop offset="1" stop-color="#8c5a2a"/>
+    </linearGradient>
+    <radialGradient id="gold" cx="0.4" cy="0.36" r="0.7">
+      <stop offset="0" stop-color="#f2c871"/><stop offset="0.62" stop-color="#e0a54a"/><stop offset="1" stop-color="#b9772c"/>
+    </radialGradient>
+    <radialGradient id="caramel" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.84" stop-color="#6a3410" stop-opacity="0"/><stop offset="1" stop-color="#6a3410" stop-opacity="0.8"/>
+    </radialGradient>
+    <linearGradient id="layers" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7e8b8"/><stop offset="1" stop-color="#e6c97e"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b6a42"/><stop offset="0.35" stop-color="#cdb795"/><stop offset="1" stop-color="#e6dac2"/>
+    </linearGradient>
+    <linearGradient id="linen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9e2d4"/><stop offset="0.55" stop-color="#ddd3c0"/><stop offset="1" stop-color="#c8bca5"/>
+    </linearGradient>
+    <radialGradient id="plate" cx="0.42" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#fdfcf9"/><stop offset="0.7" stop-color="#eeebe4"/><stop offset="1" stop-color="#cdc7bb"/>
+    </radialGradient>
+    <radialGradient id="lamp" cx="0.15" cy="0.05" r="1">
+      <stop offset="0" stop-color="#fff0cc" stop-opacity="0.38"/><stop offset="0.45" stop-color="#ffdba2" stop-opacity="0.1"/><stop offset="1" stop-color="#ffdba2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.55" r="0.8">
+      <stop offset="0.5" stop-color="#1a0d04" stop-opacity="0"/><stop offset="1" stop-color="#1a0d04" stop-opacity="0.6"/>
+    </radialGradient>
+    <clipPath id="surface"><ellipse cx="790" cy="698" rx="528" ry="207"/></clipPath>
+    <clipPath id="inside"><ellipse cx="790" cy="690" rx="536" ry="216"/></clipPath>
+    <clipPath id="back-face"><path d="M 838 724 L 1092 714 L 1092 792 L 838 803 Z"/></clipPath>
+    <clipPath id="right-face"><path d="M 1092 714 L 1128 857 L 1128 935 L 1092 792 Z"/></clipPath>
+    <clipPath id="portion-front"><path d="M 1346 1138 L 1520 1118 L 1520 1180 L 1346 1202 Z"/></clipPath>
+    <clipPath id="portion-top"><path d="M 1310 1088 L 1478 1072 L 1520 1118 L 1346 1138 Z"/></clipPath>
+  </defs>
+
+  <!-- the kitchen behind, out of focus -->
+  <rect width="1600" height="700" fill="url(#room)"/>
+  <g filter="url(#blur-room)">
+    <ellipse cx="260" cy="120" rx="420" ry="260" fill="#ffe9c2" opacity="0.55"/>
+    <rect x="900" y="150" width="520" height="170" fill="#2a1c12" opacity="0.5"/>
+  </g>
+  <g fill="#ffd28a" filter="url(#blur-12)">
+    <circle cx="1180" cy="110" r="44" opacity="0.22"/><circle cx="1300" cy="170" r="30" opacity="0.17"/>
+    <circle cx="1440" cy="80" r="56" opacity="0.14"/><circle cx="980" cy="60" r="24" opacity="0.2"/>
+    <circle cx="600" cy="230" r="34" opacity="0.12"/>
+  </g>
+
+  <!-- the table, its planks running away, its far edge lost in the blur -->
+  <g mask="url(#table-fade)">
+    <g filter="url(#wood)">
+      <path d="M -7 250 L 270 250 L 0 1200 L -400 1200 Z" fill="#a06a3a"/>
+      <path d="M 270 250 L 535 250 L 400 1200 L 0 1200 Z" fill="#ab7442"/>
+      <path d="M 535 250 L 800 250 L 800 1200 L 400 1200 Z" fill="#9e6737"/>
+      <path d="M 800 250 L 1065 250 L 1200 1200 L 800 1200 Z" fill="#a9723f"/>
+      <path d="M 1065 250 L 1330 250 L 1600 1200 L 1200 1200 Z" fill="#a26b3b"/>
+      <path d="M 1330 250 L 1607 250 L 2000 1200 L 1600 1200 Z" fill="#ad7644"/>
+    </g>
+    <path d="M 270 250 L 0 1200 M 535 250 L 400 1200 M 800 250 L 800 1200 M 1065 250 L 1200 1200 M 1330 250 L 1600 1200" stroke="#2a180b" stroke-width="4" opacity="0.7"/>
+  </g>
+  <rect x="0" y="300" width="1600" height="300" fill="url(#haze)"/>
+
+  <!-- a linen cloth and a sprig of thyme, bottom left -->
+  <g filter="url(#weave)">
+    <path d="M -20 905 L 430 862 L 540 1220 L -20 1220 Z" fill="url(#linen)"/>
+    <path d="M -20 928 L 437 885 L 441 898 L -20 942 Z" fill="#9c342c"/>
+    <path d="M -20 952 L 445 909 L 447 916 L -20 960 Z" fill="#9c342c"/>
+  </g>
+  <path d="M 120 900 C 180 980, 260 1080, 300 1220" stroke="#a89a82" stroke-width="16" fill="none" opacity="0.35" filter="url(#blur-12)"/>
+  <g transform="translate(250 1080) rotate(-14)">
+    <path d="M -110 6 C -40 -4, 40 8, 120 -2" stroke="#6a5333" stroke-width="3" fill="none"/>
+    <g fill="#5b6b3b">
+      <ellipse cx="-90" cy="-3" rx="8" ry="4" transform="rotate(-30 -90 -3)"/><ellipse cx="-74" cy="10" rx="8" ry="4" transform="rotate(30 -74 10)"/>
+      <ellipse cx="-50" cy="-4" rx="8" ry="4" transform="rotate(-30 -50 -4)"/><ellipse cx="-32" cy="10" rx="8" ry="4" transform="rotate(30 -32 10)"/>
+      <ellipse cx="-8" cy="-3" rx="8" ry="4" transform="rotate(-30 -8 -3)"/><ellipse cx="12" cy="10" rx="8" ry="4" transform="rotate(30 12 10)"/>
+      <ellipse cx="36" cy="-4" rx="7" ry="3.5" transform="rotate(-30 36 -4)"/><ellipse cx="58" cy="8" rx="7" ry="3.5" transform="rotate(30 58 8)"/>
+      <ellipse cx="82" cy="-5" rx="6" ry="3" transform="rotate(-30 82 -5)"/><ellipse cx="102" cy="5" rx="6" ry="3" transform="rotate(30 102 5)"/>
+    </g>
+  </g>
+
+  <!-- the dish's shadow -->
+  <ellipse cx="840" cy="812" rx="600" ry="210" fill="#150a03" opacity="0.62" filter="url(#blur-24)"/>
+
+  <!-- the dish: ears, outer wall, inside -->
+  <g>
+    <ellipse cx="214" cy="694" rx="62" ry="24" fill="#d6cdbf"/>
+    <ellipse cx="208" cy="688" rx="54" ry="16" fill="#f5f1e9"/>
+    <ellipse cx="1366" cy="694" rx="62" ry="24" fill="#b3a998"/>
+    <ellipse cx="1372" cy="688" rx="54" ry="16" fill="#e4ddd1"/>
+  </g>
+  <path d="M 230 690 A 560 230 0 0 0 1350 690 L 1338 742 A 548 222 0 0 1 242 742 Z" fill="url(#outer-wall)"/>
+  <path d="M 230 690 A 560 230 0 0 0 1350 690 L 1338 742 A 548 222 0 0 1 242 742 Z" fill="url(#outer-wall-shade)"/>
+  <path d="M 300 790 A 530 210 0 0 0 1000 932" stroke="#fff" stroke-width="4" fill="none" opacity="0.35" filter="url(#blur-3)"/>
+  <ellipse cx="790" cy="690" rx="536" ry="216" fill="url(#inner-wall)"/>
+
+  <!-- the gratin: golden crust, the edges of the top slices, browned rim -->
+  <ellipse cx="790" cy="698" rx="528" ry="207" fill="url(#gold)" filter="url(#crust)"/>
+  <ellipse cx="790" cy="698" rx="528" ry="207" fill="url(#slices)" opacity="0.2" filter="url(#blur-1)"/>
+  <ellipse cx="790" cy="698" rx="528" ry="207" fill="url(#slices-wide)" opacity="0.16" filter="url(#blur-1)"/>
+  <ellipse cx="790" cy="698" rx="528" ry="207" fill="url(#caramel)"/>
+  <g fill="#fff3d2" opacity="0.55" filter="url(#blur-3)" clip-path="url(#surface)">
+    <ellipse cx="520" cy="600" rx="22" ry="6"/><ellipse cx="640" cy="560" rx="16" ry="5"/><ellipse cx="880" cy="590" rx="20" ry="6"/>
+    <ellipse cx="460" cy="720" rx="14" ry="4"/><ellipse cx="700" cy="650" rx="18" ry="5"/><ellipse cx="980" cy="545" rx="16" ry="5"/>
+  </g>
+
+  <!-- where the portion was lifted out -->
+  <g clip-path="url(#inside)">
+    <path d="M 838 724 L 1092 714 L 1128 857 L 1150 980 L 790 980 L 812 904 Z" fill="url(#floor)"/>
+    <g fill="#f6ecd2" opacity="0.75" filter="url(#blur-3)">
+      <path d="M 860 850 C 900 836, 980 834, 1040 848 C 990 858, 920 862, 860 850 Z"/>
+      <path d="M 900 885 C 950 876, 1030 878, 1080 890 C 1030 896, 950 896, 900 885 Z"/>
+    </g>
+    <path d="M 828 806 L 1100 794 L 1100 830 L 828 846 Z" fill="#3a2410" opacity="0.35" filter="url(#blur-6)"/>
+    <g clip-path="url(#back-face)">
+      <rect x="830" y="700" width="270" height="110" fill="url(#layers)"/>
+      <g fill="none" stroke-linecap="round">
+        <g stroke="#cda55a" stroke-width="2.2" opacity="0.85">
+          <path d="M 830 742 C 880 736, 930 746, 980 739 S 1060 733, 1100 736"/>
+          <path d="M 830 752 C 870 748, 940 756, 990 750 S 1070 745, 1100 747"/>
+          <path d="M 830 762 C 890 757, 950 765, 1000 759 S 1070 755, 1100 757"/>
+          <path d="M 830 772 C 880 768, 940 775, 990 769 S 1070 765, 1100 767"/>
+          <path d="M 830 782 C 890 778, 950 785, 1000 779 S 1070 775, 1100 777"/>
+          <path d="M 830 792 C 880 788, 940 795, 990 789 S 1070 785, 1100 787"/>
+        </g>
+        <g stroke="#fff8e2" stroke-width="2" opacity="0.7">
+          <path d="M 830 746 C 880 741, 930 750, 980 744 S 1060 738, 1100 741"/>
+          <path d="M 830 766 C 890 762, 950 769, 1000 763 S 1070 759, 1100 762"/>
+          <path d="M 830 786 C 890 782, 950 789, 1000 783 S 1070 779, 1100 781"/>
+        </g>
+      </g>
+      <path d="M 830 714 L 1100 704 L 1100 730 C 1040 734, 980 726, 920 733 S 860 731, 830 735 Z" fill="#c98b3a"/>
+      <path d="M 830 714 L 1100 704 L 1100 718 C 1040 721, 980 715, 920 721 S 860 720, 830 723 Z" fill="#8f5220"/>
+      <rect x="830" y="700" width="270" height="110" fill="#3b2410" opacity="0.14"/>
+      <rect x="830" y="780" width="270" height="30" fill="#3b2410" opacity="0.18" filter="url(#blur-6)"/>
+    </g>
+    <g clip-path="url(#right-face)">
+      <rect x="1085" y="700" width="50" height="240" fill="#e2c37a"/>
+      <g stroke="#b88d45" stroke-width="2" opacity="0.8">
+        <path d="M 1092 740 L 1128 876 M 1092 752 L 1128 890 M 1092 764 L 1128 904 M 1092 776 L 1128 918"/>
+      </g>
+      <path d="M 1092 714 L 1128 857 L 1128 874 L 1092 730 Z" fill="#9a5c24"/>
+      <rect x="1085" y="700" width="50" height="240" fill="#2c1a0b" opacity="0.34"/>
+    </g>
+    <path d="M 838 724 C 900 718, 960 726, 1020 716 S 1080 716, 1092 714" stroke="#6e3a10" stroke-width="4" fill="none" opacity="0.8"/>
+    <path d="M 838 724 C 830 780, 822 840, 812 904" stroke="#6e3a10" stroke-width="3" fill="none" opacity="0.55"/>
+  </g>
+
+  <!-- the rim, over everything inside -->
+  <path fill-rule="evenodd" fill="url(#rim)" d="M 230 690 A 560 230 0 1 0 1350 690 A 560 230 0 1 0 230 690 Z M 254 690 A 536 216 0 1 0 1326 690 A 536 216 0 1 0 254 690 Z"/>
+  <path d="M 262 636 C 360 526, 600 462, 800 461" stroke="#fff" stroke-width="5" fill="none" opacity="0.85" filter="url(#blur-1)"/>
+  <path d="M 1000 902 C 1140 874, 1260 824, 1318 764" stroke="#fff" stroke-width="3" fill="none" opacity="0.35" filter="url(#blur-1)"/>
+
+  <!-- steam from the cut -->
+  <g fill="none" stroke="#fff" stroke-linecap="round" filter="url(#blur-24)">
+    <path d="M 960 790 C 900 690, 1020 610, 950 470" stroke-width="36" opacity="0.15"/>
+    <path d="M 1040 780 C 1100 690, 1010 620, 1070 500" stroke-width="28" opacity="0.11"/>
+  </g>
+
+  <!-- the portion, on a plate, bottom right -->
+  <ellipse cx="1440" cy="1168" rx="300" ry="104" fill="#150a03" opacity="0.5" filter="url(#blur-24)"/>
+  <ellipse cx="1430" cy="1140" rx="292" ry="110" fill="url(#plate)"/>
+  <ellipse cx="1434" cy="1150" rx="206" ry="72" fill="#e7e3db"/>
+  <ellipse cx="1434" cy="1146" rx="206" ry="72" fill="none" stroke="#fff" stroke-width="3" opacity="0.8"/>
+  <path d="M 1340 1196 L 1524 1176 L 1532 1190 L 1346 1212 Z" fill="#3a2410" opacity="0.35" filter="url(#blur-6)"/>
+  <g clip-path="url(#portion-top)">
+    <rect x="1300" y="1060" width="230" height="90" fill="url(#gold)" filter="url(#crust)"/>
+    <rect x="1300" y="1060" width="230" height="90" fill="url(#slices)" opacity="0.35"/>
+  </g>
+  <g clip-path="url(#portion-front)">
+    <rect x="1340" y="1110" width="190" height="100" fill="url(#layers)"/>
+    <g stroke="#cda55a" stroke-width="2" fill="none" opacity="0.85">
+      <path d="M 1346 1154 C 1400 1148, 1460 1152, 1520 1138"/><path d="M 1346 1164 C 1400 1158, 1460 1162, 1520 1148"/>
+      <path d="M 1346 1174 C 1400 1168, 1460 1172, 1520 1158"/><path d="M 1346 1184 C 1400 1178, 1460 1182, 1520 1168"/>
+    </g>
+    <path d="M 1346 1138 L 1520 1118 L 1520 1134 C 1460 1144, 1400 1142, 1346 1152 Z" fill="#9a5a22"/>
+  </g>
+
+  <!-- kitchen light, vignetting, the phone's sensor grain -->
+  <rect width="1600" height="1200" fill="url(#lamp)"/>
+  <rect width="1600" height="1200" fill="#ffb760" opacity="0.06" style="mix-blend-mode:multiply"/>
+  <rect width="1600" height="1200" fill="url(#vignette)"/>
+  <rect width="1600" height="1200" filter="url(#sensor)" style="mix-blend-mode:overlay"/>
+</svg>

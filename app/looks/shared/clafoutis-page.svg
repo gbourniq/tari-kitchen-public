@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1600" viewBox="0 0 1200 1600">
+  <title>Placeholder photo, drawn in code: a lined notebook page photographed by a phone, « Clafoutis aux cerises » written by hand, the sugar's figure smudged. A made-up example for the candidate looks, not one of her pages. The handwriting is a system font (Bradley Hand on a Mac), with a cursive fallback.</title>
+  <defs>
+    <filter id="wood" x="0" y="0" width="1200" height="1600" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0015 0.03" numOctaves="4" seed="23" result="broad"/>
+      <feColorMatrix in="broad" type="matrix" values="0 0 0 0 0.18  0 0 0 0 0.1  0 0 0 0 0.05  2.2 0 0 0 -0.9" result="broadInk"/>
+      <feComposite in="broadInk" in2="SourceGraphic" operator="in" result="broadIn"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.3" numOctaves="2" seed="9" result="fine"/>
+      <feColorMatrix in="fine" type="matrix" values="0 0 0 0 0.14  0 0 0 0 0.08  0 0 0 0 0.04  0.8 0 0 0 -0.3" result="fineInk"/>
+      <feComposite in="fineInk" in2="SourceGraphic" operator="in" result="fineIn"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="broadIn"/><feMergeNode in="fineIn"/></feMerge>
+    </filter>
+    <filter id="cloth" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7 0.5" numOctaves="2" seed="4" result="t"/>
+      <feColorMatrix in="t" type="matrix" values="0 0 0 0 0.2  0 0 0 0 0.05  0 0 0 0 0.06  1.2 0 0 0 -0.45" result="tInk"/>
+      <feComposite in="tInk" in2="SourceGraphic" operator="in" result="tIn"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="tIn"/></feMerge>
+    </filter>
+    <filter id="paper" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="3" seed="31" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.7  0 0 0 0 0.58  0 0 0 0 0.38  0.9 0 0 0 -0.36" result="blotch"/>
+      <feComposite in="blotch" in2="SourceGraphic" operator="in" result="blotchIn"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="5" result="fibre"/>
+      <feColorMatrix in="fibre" type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.48  0 0 0 0 0.36  0.7 0 0 0 -0.3" result="fibreInk"/>
+      <feComposite in="fibreInk" in2="SourceGraphic" operator="in" result="fibreIn"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="blotchIn"/><feMergeNode in="fibreIn"/></feMerge>
+    </filter>
+    <filter id="ink" x="-5%" y="-30%" width="110%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feComponentTransfer in="n" result="density"><feFuncA type="table" tableValues="0.68 1"/></feComponentTransfer>
+      <feComposite in="rough" in2="density" operator="in"/>
+    </filter>
+    <filter id="smudge" x="-60%" y="-120%" width="240%" height="340%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="n"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3.4" result="soft"/>
+      <feDisplacementMap in="soft" in2="n" scale="24" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="sensor" x="0" y="0" width="1200" height="1600" filterUnits="userSpaceOnUse">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="1" seed="2"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0" intercept="0.16"/></feComponentTransfer>
+    </filter>
+    <filter id="blur-2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
+    <filter id="blur-8" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="blur-22" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="blur-70" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="70"/></filter>
+
+    <linearGradient id="sheet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8f2df"/><stop offset="0.6" stop-color="#f1e7cc"/><stop offset="1" stop-color="#e6d8b8"/>
+    </linearGradient>
+    <linearGradient id="gutter" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5c4224" stop-opacity="0.42"/><stop offset="0.35" stop-color="#5c4224" stop-opacity="0.12"/><stop offset="1" stop-color="#5c4224" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="0.2" cy="0.12" r="1">
+      <stop offset="0" stop-color="#fff2d0" stop-opacity="0.36"/><stop offset="0.5" stop-color="#ffd9a0" stop-opacity="0.08"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.48" r="0.78">
+      <stop offset="0.55" stop-color="#1b0e05" stop-opacity="0"/><stop offset="1" stop-color="#1b0e05" stop-opacity="0.6"/>
+    </radialGradient>
+  </defs>
+
+  <!-- the kitchen table -->
+  <rect width="1200" height="1600" fill="#6f4a31" filter="url(#wood)"/>
+
+  <!-- the notebook, a little askew -->
+  <g transform="translate(600 800) rotate(-3.5)">
+    <rect x="-492" y="-688" width="984" height="1376" rx="12" fill="#120802" opacity="0.6" filter="url(#blur-22)" transform="translate(20 26)"/>
+    <rect x="-494" y="-690" width="988" height="1380" rx="12" fill="#6a2128" filter="url(#cloth)"/>
+    <rect x="-478" y="-676" width="962" height="1358" rx="3" fill="#e4d8bd"/>
+    <rect x="-480" y="-678" width="960" height="1354" rx="3" fill="#ece2c8"/>
+    <rect x="-482" y="-680" width="958" height="1350" rx="3" fill="url(#sheet)" filter="url(#paper)"/>
+
+    <!-- ruling: pale blue lines, a red margin -->
+    <g stroke="#8eaed6" stroke-width="2" opacity="0.7">
+      <path d="M -482 -570 H 476 M -482 -510 H 476 M -482 -450 H 476 M -482 -390 H 476 M -482 -330 H 476 M -482 -270 H 476 M -482 -210 H 476"/>
+      <path d="M -482 -150 H 476 M -482 -90 H 476 M -482 -30 H 476 M -482 30 H 476 M -482 90 H 476 M -482 150 H 476 M -482 210 H 476"/>
+      <path d="M -482 270 H 476 M -482 330 H 476 M -482 390 H 476 M -482 450 H 476 M -482 510 H 476 M -482 570 H 476 M -482 630 H 476"/>
+    </g>
+    <path d="M -372 -680 V 670" stroke="#d6767c" stroke-width="2.5" opacity="0.8"/>
+
+    <!-- age: foxing, an old water ring, a drop of cherry juice -->
+    <g filter="url(#blur-8)">
+      <circle cx="330" cy="-610" r="14" fill="#b58f5a" opacity="0.18"/><circle cx="-260" cy="420" r="10" fill="#b58f5a" opacity="0.16"/>
+      <circle cx="380" cy="520" r="18" fill="#b58f5a" opacity="0.12"/><circle cx="410" cy="300" r="26" fill="#b0485a" opacity="0.1"/>
+    </g>
+    <circle cx="250" cy="420" r="78" fill="none" stroke="#b39463" stroke-width="7" opacity="0.16" filter="url(#blur-2)"/>
+
+    <!-- her recipe, written by hand -->
+    <g font-family="'Bradley Hand', 'Noteworthy', 'Segoe Print', 'Ink Free', cursive" font-weight="700" fill="#1e2c63" filter="url(#ink)">
+      <text x="-340" y="-518" font-size="66" transform="rotate(-1.4 -340 -518)">Clafoutis aux cerises</text>
+      <text x="-338" y="-398" font-size="48" transform="rotate(-0.6 -338 -398)">– 500 g de cerises</text>
+      <text x="-336" y="-338" font-size="48" transform="rotate(0.4 -336 -338)">– 3 œufs</text>
+      <text x="-338" y="-278" font-size="48">–</text>
+      <text x="-226" y="-278" font-size="48" transform="rotate(-0.5 -226 -278)">g de sucre</text>
+      <text x="-334" y="-218" font-size="48" transform="rotate(0.5 -334 -218)">– 25 cl de lait</text>
+      <text x="-340" y="-98" font-size="48" transform="rotate(-0.7 -340 -98)">1. Beurrer le plat et y</text>
+      <text x="-292" y="-38" font-size="48" transform="rotate(-0.3 -292 -38)">mettre les cerises.</text>
+      <text x="-338" y="22" font-size="48" transform="rotate(0.3 -338 22)">2. Battre les œufs avec le</text>
+      <text x="-290" y="82" font-size="48" transform="rotate(-0.4 -290 82)">sucre, puis ajouter le lait.</text>
+      <text x="-340" y="142" font-size="48" transform="rotate(-0.8 -340 142)">3. Verser sur les cerises et</text>
+      <text x="-292" y="202" font-size="48" transform="rotate(0.2 -292 202)">cuire 40 minutes à 180 °C.</text>
+      <path d="M -344 -496 C -200 -506, -40 -498, 120 -510 S 240 -514, 268 -508" stroke="#1e2c63" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <g fill="none" stroke="#1e2c63" stroke-width="3.2" stroke-linecap="round">
+        <circle cx="356" cy="-528" r="17"/><circle cx="398" cy="-520" r="17"/>
+        <path d="M 360 -545 C 370 -585, 392 -605, 412 -612 M 400 -537 C 404 -575, 408 -598, 412 -612"/>
+        <path d="M 412 -612 C 432 -628, 458 -620, 462 -600 C 440 -596, 422 -600, 412 -612 Z"/>
+        <path d="M 348 -536 C 352 -530, 352 -524, 350 -518 M 390 -528 C 394 -522, 394 -516, 392 -510"/>
+      </g>
+    </g>
+    <!-- the sugar's figure, smudged: the reading the chat could not make -->
+    <g font-family="'Bradley Hand', 'Noteworthy', 'Segoe Print', 'Ink Free', cursive" font-weight="700" fill="#1e2c63">
+      <text x="-300" y="-278" font-size="48" filter="url(#smudge)" opacity="0.85">100</text>
+    </g>
+    <ellipse cx="-250" cy="-292" rx="62" ry="24" fill="#f3ead2" opacity="0.45" filter="url(#blur-8)"/>
+    <path d="M -300 -296 C -270 -300, -230 -286, -186 -262" stroke="#2c3a72" stroke-width="16" fill="none" opacity="0.26" filter="url(#blur-8)"/>
+
+    <rect x="-482" y="-680" width="90" height="1350" fill="url(#gutter)"/>
+  </g>
+
+  <!-- the phone's shadow on one edge, the lamp, vignetting, the sensor's grain -->
+  <path d="M 1260 700 C 1040 860, 940 1140, 960 1680 L 1260 1680 Z" fill="#160b03" opacity="0.55" filter="url(#blur-70)"/>
+  <rect width="1200" height="1600" fill="url(#lamp)"/>
+  <rect width="1200" height="1600" fill="#ffb760" opacity="0.08" style="mix-blend-mode:multiply"/>
+  <rect width="1200" height="1600" fill="url(#vignette)"/>
+  <rect width="1200" height="1600" filter="url(#sensor)" style="mix-blend-mode:overlay"/>
+</svg>

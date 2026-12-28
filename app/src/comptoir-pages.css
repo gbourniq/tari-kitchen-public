@@ -1,0 +1,60 @@
+/* Her pages that are read, in the living home's dress (design/decisions.md): « Mes vidéos »,
+   her agent's page, « À compléter », « Mes souhaits », her search, the thumbs. It follows
+   comptoir.css in the same file (src/comptoir.ts), whose colours it uses; the bar, « Menu » and the one lit button are
+   there: nothing here is lit. « Tari Studio » (`belle`) is not dressed here. A block is a card with no line round it.
+   For the screen alone; nothing moves; 20 KB at most as served, the two together. */
+
+@media screen {
+/* ---------- « Mes vidéos »: each film one card ---------- */
+.comptoir .v-film { padding: 18px 16px 10px; border-radius: 30px; background: var(--carte); }
+.comptoir .v-film + .v-film { margin-top: 18px; }
+.comptoir .v-film > h2 { font-size: 27px; text-align: center; }
+.comptoir .v-film > video { border-radius: 22px; }
+.comptoir .v-long { color: var(--encre); font-weight: 600; text-align: center; }
+.comptoir .v-words > summary { font-weight: 700; }
+.comptoir .v-fail:not(:empty) { padding: 12px; border-radius: 18px; background: var(--doubt); }
+
+/* ---------- her agent's page: the example, what she decides, what one says ---------- */
+.comptoir .wishes h1 { font-size: 40px; }
+.comptoir.agent .wishes h2 { font-size: 29px; }
+.comptoir :is(.a-box, .a-hers, .a-says) { border-radius: 26px; background: var(--carte); }
+.comptoir .a-box .a-says { background: #ffdc9c; }
+.comptoir.a-elle .a-box .a-says { background: var(--pres); }
+.comptoir .a-n { background: var(--encre); color: var(--creme); }
+.comptoir .a-box li:not(:last-child)::before { border-left-color: color-mix(in srgb, var(--encre) 30%, transparent); }
+.comptoir .a-box mark { background: var(--doubt); }
+
+/* ---------- « À compléter »: its list over the thread ---------- */
+.comptoir .hbar .todo-open { border-bottom: 2px solid var(--encre); border-radius: 0 0 28px 28px; background: var(--pres); }
+.comptoir #todo-title { font-size: 27px; }
+/* the keyboard on its way down, on the smallest iPhone, the largest letters: « Fermer » stays above it */
+.kb .comptoir #todo-title { margin: 4px 0; }
+.kb .comptoir .hbar .todo-open { padding-bottom: 6px; }
+.kb .comptoir .hbar .todo-open > .group { max-height: max(84px, var(--room, 0px)) !important; }
+/* its rows end where her box begins: measured by her page (overBox) */
+.comptoir .hbar .todo-open > .group {
+  max-height: var(--room, 104px);
+  background: linear-gradient(var(--pres), var(--pres)) bottom / 100% 20px no-repeat local, linear-gradient(to top, rgb(0 0 0 / .13), transparent) bottom / 100% 16px no-repeat scroll, var(--pres);
+}
+
+/* ---------- « Mes souhaits »: « à regarder » a card, the others on the ground ---------- */
+.comptoir .w-group h2 { font-size: 27px; }
+.comptoir .w-group.w-look { padding: 18px; border-radius: 26px; background: var(--carte); }
+
+/* ---------- her search ---------- */
+.comptoir .shell { --find-field: 60px; }
+.comptoir .find-box { border: 2px solid var(--encre); background: #fff; }
+.comptoir :is(.find-say, .find-group > h2) { font-size: 27px; }
+
+/* ---------- the thumbs: in ink, the one given filled; the reasons on a card ---------- */
+.comptoir .avis-row .thumb { color: var(--encre); }
+.comptoir .avis-row .thumb.given { background: var(--carte); color: var(--feu); }
+.comptoir .avis-why { border: 0; border-radius: 24px; background: var(--carte); box-shadow: none; }
+}
+
+/* ---------- a narrow phone: the cards' sides 14 px, the largest titles back down ---------- */
+@media screen and (max-width: 359px) {
+  .comptoir :is(.v-film, .w-group.w-look, .a-box, .a-hers) { padding-right: 14px; padding-left: 14px; }
+  .comptoir .wishes h1 { font-size: 34px; }
+  .comptoir.agent .wishes h2 { font-size: 26px; }
+}

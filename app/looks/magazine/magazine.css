@@ -1,0 +1,553 @@
+/*
+  Le magazine: candidate C of design/look.md §1, a weekend food magazine.
+  One stylesheet for the six static pages of this folder. Not the app: no script, nothing called.
+  Order: tokens · base · the readers' pages (front, contents, recipe) · her section « Ma cuisine ».
+*/
+
+/* ---------- Tokens ---------- */
+
+:root {
+  /* White page, black ink, one tomato red for categories and « Publier » (design/look.md §1).
+     Its pale tint is the only ground: under a paper page and under a recipe without a photo. */
+  --page: #ffffff;
+  --ink: #000000;
+  --tomate: #cc2a1c;        /* 5.4:1 on white, 4.5:1 on --tomate-pale, white on it 5.4:1 */
+  --tomate-pale: #fce8df;
+  --bulle: #f1f1f1;         /* the chat's bubble, her section only */
+  --gris: #595959;          /* a caption, the box's hint: 7:1 on white */
+
+  --serif: "Bodoni Moda", "Bodoni 72", Didot, Georgia, serif;
+  --sans: "Atkinson Hyperlegible Next", "Helvetica Neue", Arial, sans-serif;
+
+  /* One scale, after Bringhurst's: 18 body, 21, 24, 36, 48 for a recipe's title. */
+  --t-body: 1.125rem;
+  --t-lead: 1.3125rem;
+  --t-sub: 1.5rem;
+  --t-head: 2.25rem;
+  --t-title: 3rem;
+
+  --gutter: 20px;
+  --measure: 40rem;
+  --rule: 2px solid var(--ink);
+  --tap: 48px;
+}
+
+/* ---------- Base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--t-body);
+  line-height: 1.5;
+}
+
+h1, h2, h3, p, figure, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, svg { display: block; }
+img { max-width: 100%; height: auto; }
+a { color: inherit; }
+button, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* Content keeps a reading width on a tablet or a computer; backgrounds still run edge to edge. */
+.wrap { padding-inline: max(var(--gutter), calc((100% - var(--measure)) / 2)); }
+
+/* A category is always the italic serif in tomato: on the cover, a section, a recipe. */
+.category {
+  display: block;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: var(--t-sub);
+  line-height: 1.25;
+  color: var(--tomate);
+}
+
+/* ---------- The readers' home: the front ---------- */
+
+/* The nameplate and the newest recipe share one pale ground, like a magazine's cover. */
+.front { background: var(--tomate-pale); }
+
+.masthead {
+  padding-top: max(20px, env(safe-area-inset-top));
+  padding-bottom: 4px;
+}
+
+.nameplate {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: min(14.9vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.cover { padding-top: 8px; padding-bottom: 36px; }
+
+.cover-story { display: block; text-decoration: none; }
+
+/* A paper page: whole, never cropped, with margin around it, like a document reproduced in a feature. */
+.doc { display: block; padding: 18px 26px 26px; }
+.doc img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  box-shadow: 0 18px 28px -18px rgb(70 25 10 / 0.55);
+}
+
+.cover-title {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: var(--t-title);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.cover-story .category { margin-top: 10px; }
+
+/* ---------- The readers' home: the contents ---------- */
+
+.contents {
+  padding-top: 4px;
+  padding-bottom: max(56px, env(safe-area-inset-bottom));
+}
+
+.rubrique { padding-top: 44px; }
+
+.rubrique-title {
+  margin-bottom: 16px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: var(--t-head);
+  line-height: 1.1;
+  color: var(--tomate);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 14px;
+}
+
+.tile { display: block; text-decoration: none; }
+
+.tile-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+
+.tile-title {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: var(--t-sub);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.tile-serves { display: block; margin-top: 6px; }
+
+/* A recipe without a photo: its title, large, on the pale ground; no empty frame. */
+.plate {
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 4 / 5;
+  padding: 16px;
+  background: var(--tomate-pale);
+}
+.plate .tile-title { margin-top: 0; font-size: 2rem; line-height: 1.04; }
+
+/* A tile alone on its row takes the full width, in a wide format. */
+.tiles > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.tiles > li:last-child:nth-child(odd) .tile-photo,
+.tiles > li:last-child:nth-child(odd) .plate { aspect-ratio: 16 / 9; }
+.tiles > li:last-child:nth-child(odd) .plate { padding: 20px 22px; }
+.tiles > li:last-child:nth-child(odd) .plate .tile-title { font-size: 2.75rem; }
+
+/* ---------- The home with no recipe yet ---------- */
+
+.front--empty {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: max(26vh, env(safe-area-inset-bottom));
+}
+
+.empty-line {
+  max-width: 11em;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: var(--t-head);
+  line-height: 1.15;
+}
+
+/* ---------- A recipe page ---------- */
+
+.backbar { padding-top: max(4px, env(safe-area-inset-top)); padding-bottom: 4px; }
+.backbar--end { padding-top: 44px; padding-bottom: max(32px, env(safe-area-inset-bottom)); }
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.back svg { flex: none; width: 10px; height: 18px; }
+
+/* The photo is the hero: edge to edge, tall. */
+.hero img {
+  width: 100%;
+  aspect-ratio: 9 / 10;
+  max-height: 80vh;
+  object-fit: cover;
+}
+
+.recipe-head { padding-top: 22px; }
+
+.recipe-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: var(--t-title);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.recipe-head .category { margin-top: 12px; }
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  margin-top: 14px;
+  padding: 10px 0;
+  border-top: var(--rule);
+  border-bottom: var(--rule);
+}
+.facts li { display: inline-flex; align-items: center; gap: 8px; }
+.facts svg { flex: none; width: 20px; height: 20px; }
+
+.part { padding-top: 40px; }
+
+.part-title {
+  margin-bottom: 12px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: var(--t-head);
+  line-height: 1.1;
+}
+
+/* Ingredients: one per line, the quantity first and in the heavier weight. */
+.ingredients li { padding: 5px 0; }
+.ingredients b { font-weight: 700; }
+
+/* Steps: a real sequence, so numbered, the numeral in the title serif. */
+.steps { counter-reset: step; }
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  align-items: baseline;
+  column-gap: 12px;
+  padding: 8px 0;
+}
+.steps li::before {
+  content: counter(step);
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: var(--t-head);
+  line-height: 1;
+}
+
+.tip-text {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: var(--t-sub);
+  line-height: 1.35;
+}
+
+.story-text {
+  font-family: var(--serif);
+  font-size: var(--t-lead);
+  line-height: 1.5;
+}
+
+/* ---------- Her section: « Ma cuisine » ---------- */
+
+.her {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  max-width: var(--measure);
+  margin: 0 auto;
+}
+
+.topbar {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  padding: max(10px, env(safe-area-inset-top)) 16px 10px;
+  border-bottom: var(--rule);
+  background: var(--page);
+}
+
+.topbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.her-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: var(--t-head);
+  line-height: 1;
+}
+
+.site-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+/* Buttons are pills, so they never look like a block of text; « Publier » is the one strong one. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--tap);
+  padding: 0 20px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--page);
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.pill svg { flex: none; width: 22px; height: 22px; }
+.pill[aria-expanded="true"] { background: var(--ink); color: var(--page); }
+.pill--publish { border-color: var(--tomate); background: var(--tomate); color: #ffffff; }
+
+.todo-toggle { margin-top: 6px; }
+
+/* The thread: her messages on the right, the chat's on the left, a card under the reply that made it. */
+.thread {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 12px 0;   /* no bottom padding: a card's buttons stick flush on the box */
+  overflow-y: auto;
+}
+.thread::after { content: ""; flex: none; height: 6px; }
+
+.from-her { align-self: flex-end; }
+.from-chat { align-self: flex-start; }
+
+.her-photo { width: 178px; }
+.her-photo img { width: 100%; height: auto; border-radius: 18px; }
+
+.bubble {
+  max-width: 88%;
+  padding: 12px 16px;
+  border-radius: 20px 20px 20px 6px;
+  background: var(--bulle);
+}
+
+/* The card: a small spread, her photo on the left page, the title on the right one. */
+.card {
+  padding: 16px 16px 0;
+  border: var(--rule);
+  background: var(--page);
+}
+
+/* Read in A.1's order (heading, title, photo, category); seen as a spread: the photo on the left page,
+   the words on the right one, its tag underneath like a caption. */
+.spread {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas:
+    "photo head"
+    "photo title"
+    "photo cat"
+    "tag   tag";
+  column-gap: 16px;
+}
+.spread figure { display: contents; }
+
+.card-head { grid-area: head; margin-bottom: 6px; font-weight: 700; line-height: 1.3; }
+
+.card-mat { grid-area: photo; align-self: start; padding: 10px; background: var(--tomate-pale); }
+.card-mat img { width: 100%; height: auto; }
+
+.card-title {
+  grid-area: title;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1.05;
+}
+
+.card-cat {
+  grid-area: cat;
+  align-self: end;
+  margin-top: 10px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: var(--t-lead);
+  line-height: 1.25;
+  color: var(--tomate);
+}
+
+.card-tag {
+  grid-area: tag;
+  margin-top: 8px;
+  color: var(--gris);
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.card-part {
+  margin: 22px 0 6px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: var(--t-sub);
+  line-height: 1.2;
+}
+
+.card .ingredients li { padding: 3px 0; }
+
+/* A figure the chat could not read for sure: marked like a proof to check. */
+.unsure {
+  padding: 0 4px;
+  background: var(--tomate-pale);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.card .steps li { grid-template-columns: 26px 1fr; padding: 5px 0; }
+.card .steps li::before { font-size: var(--t-sub); }
+
+.card-state { margin-top: 16px; }
+
+/* « Publier » and « Corriger » side by side at the card's foot; while the card runs past the screen,
+   they wait at the bottom of the thread, above the box, so a thumb always finds them. */
+.card-actions {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 16px -16px 0;
+  padding: 14px 16px 16px;
+  border-top: var(--rule);
+  background: var(--page);
+}
+
+/* The box: « Photo », one place to type, the send arrow. */
+.box {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 12px max(10px, env(safe-area-inset-bottom));
+  border-top: var(--rule);
+  background: var(--page);
+}
+.box .pill { flex: none; padding: 0 14px; }
+
+.box textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--tap);
+  max-height: 9rem;
+  padding: 10px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+  background: var(--page);
+  font-size: var(--t-body);
+  line-height: 1.4;
+  resize: none;
+}
+.box textarea::placeholder { color: var(--gris); opacity: 1; }
+
+.send {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--page);
+  cursor: pointer;
+}
+.send svg { width: 22px; height: 22px; }
+
+/* « À compléter », open: its lines hang from the top bar, the thread dimmed behind. */
+.todo-panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  padding: 14px 16px 16px;
+  border-bottom: var(--rule);
+  background: var(--page);
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 18px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: var(--page);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.todo-item svg { flex: none; width: 10px; height: 18px; }
+
+.todo-foot { display: flex; justify-content: flex-end; margin-top: 12px; }
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: rgb(0 0 0 / 0.4);
+}

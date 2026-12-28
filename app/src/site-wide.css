@@ -1,0 +1,228 @@
+/* The readers' pages over « Grand » (app/looks/grand/grand.css), which is served first, as it is; this follows it.
+   Three parts: the finish — the same at every width; the narrow window's own; then one site, three widths
+   (design/look.md, v2.43), each wider layout inside its width condition. Type and touch sizes are the phone's at every
+   width, or larger. */
+
+/* ---------- the sizes ----------
+   One step under the look's own: 19 px to read, 17 for what
+   goes with it, 18 in the bars and on buttons, 22 and 30 for headings and titles. Nothing under 17 px, nothing touched
+   under 48. The look's « plus grand » (x 1.15) gives back the sizes first ruled, or a little more. */
+body { font-size: 19px; }
+.large { font-size: 30px; }
+.ghead { font-size: 22px; }
+.rtitle { font-size: 19px; }
+.rsub, .tag, .door-msg, .door-help { font-size: 17px; }
+.back, .key.word { font-size: 18px; }
+.thumb.letter { font-size: 30px; }
+.tag { min-height: 32px; padding: 2px 13px; }
+.bar-in { min-height: 54px; }
+.titleline, .titleline .large { min-height: 50px; }
+.lines > li { padding: 12px 16px; }   /* sideways 18 → 16 */
+.home .page { padding-top: calc(26px + env(safe-area-inset-top)); }
+.pins > i { width: 16px; height: 16px; }
+.keys { grid-template-columns: repeat(3, 70px); gap: 18px; }
+.key { width: 70px; height: 70px; font-size: 27px; }
+
+/* ---------- the finish ---------- */
+
+:root {
+  --r: 20px;            /* a white group's corners; what is touched as a button is fully round */
+  --hers: #e4e4e0;      /* the tint of her own words — her bubble in her kitchen, her tip and her story here (gris) */
+  --shadow: 0 1px 2px rgb(0 0 0 / .04), 0 10px 24px -18px rgb(0 0 0 / .22);
+  --entrees: #e4ecfa;  --entrees-ink: #234a96;   /* the look's blue, softened as the three others are */
+}
+/* hairlines and a pressed row take the theme's own ground, a step darker: a cold grey line on a warm ground reads as dirt */
+@supports (color: color-mix(in srgb, red, red)) {
+  body { --rule: color-mix(in srgb, var(--bg) 88%, var(--ink)); --press: color-mix(in srgb, var(--bg) 60%, var(--paper)); }
+}
+
+/* a recipe's two halves and their block: on a narrow or middle window they are not boxes at all — the page is one column, as built */
+.cols, .col-a, .col-b { display: contents; }
+
+/* a keyboard is a whole citizen: a ring on whatever has the focus, 2 px ink, 2 px away */
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.group { border-radius: var(--r); }
+.large { letter-spacing: -.02em; }
+.ghead { margin: 28px 0 10px; letter-spacing: -.01em; }   /* a heading starts on the page's one left edge, like the title and the groups */
+
+/* a recipe on the home: its photo larger, the line between two rows stopping short of the edge */
+.rrow { min-height: 96px; padding: 12px 14px 12px 12px; }
+.rrow::after { width: 10px; height: 10px; opacity: .75; }
+.thumb { width: 72px; height: 72px; border-radius: 12px; }
+.rows > li + li::before { left: 98px; right: 14px; }
+.rtitle { text-wrap: balance; }
+.rsub { overflow-wrap: anywhere; }   /* one plain time in one form, held together by its spaces; on the narrowest phone at the largest text it may still wrap, never cut */
+/* a paper page lies whole on her tint, like a sheet on a table; a letter stands on it too when its category has no colour */
+.thumb.paper, .thumb.letter { background: var(--hers); }
+.thumb.letter { color: var(--muted); }
+.thumb.paper img { width: auto; height: 58px; border-radius: 3px; box-shadow: 0 2px 6px rgb(0 0 0 / .16); }
+.thumb.entrees { background: var(--entrees); color: var(--entrees-ink); }
+.thumb.plats { background: var(--plats); color: var(--plats-ink); }
+.thumb.desserts { background: var(--desserts); color: var(--desserts-ink); }
+.thumb.soupes { background: var(--soupes); color: var(--soupes-ink); }
+
+/* a recipe's page takes its category's colour — the tag and the steps' numbers, and nothing else */
+.page:has(.tag.entrees) { --tint: var(--entrees); --tint-ink: var(--entrees-ink); }
+.page:has(.tag.plats) { --tint: var(--plats); --tint-ink: var(--plats-ink); }
+.page:has(.tag.desserts) { --tint: var(--desserts); --tint-ink: var(--desserts-ink); }
+.page:has(.tag.soupes) { --tint: var(--soupes); --tint-ink: var(--soupes-ink); }
+.tag { background: var(--hers); }
+.tag.entrees { background: var(--entrees); color: var(--entrees-ink); }   /* on the ground a tag of the ground's own colour could not be seen */
+.facts { gap: 8px 16px; margin-top: 10px; font-size: 17px; line-height: 1.35; color: var(--muted); }
+.facts svg { width: 19px; height: 19px; }
+.recipe .steps > li { grid-template-columns: 36px 1fr; padding: 14px 16px; }
+.recipe .steps > li::before { width: 36px; height: 36px; margin-top: -4px; background: var(--tint, var(--bg)); color: var(--tint-ink, var(--ink)); font-size: 21px; }
+.recipe .steps > li + li::after { left: 66px; right: 16px; }   /* the hairlines follow their rows' sides */
+.lines > li + li::before { left: 16px; right: 16px; }
+.recipe .large { margin-top: 20px; }
+
+/* her tip and her story are her own words, not one more list. The tip stands out in the category's colour — with none,
+   in the tint her words have in her kitchen; the story is read as prose, on the page itself, with no box round it. */
+.recipe .say { padding: 14px 16px; border: 0; border-radius: 22px; background: var(--tint, var(--hers)); box-shadow: none; }
+.recipe .say.story { padding: 0; border-radius: 0; background: none; line-height: 29px; }
+
+/* the way back at the foot: a button the size of its words, not a white band across the page */
+.backrow {
+  width: fit-content; min-height: 50px; margin: 36px auto 0; padding: 0 22px 0 18px; border-radius: 28px;
+  font-size: 18px; line-height: 1.2;
+}
+
+/* nothing here — the empty book, a recipe that is gone: the line itself, set large in the page's calm, no box round it */
+.emptyline {
+  max-width: 13em; margin: 18vh auto 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  font-size: 22px; line-height: 1.35; font-weight: 600; text-align: center; overflow: visible;
+}
+
+.page.nothing { padding-top: env(safe-area-inset-top); text-align: center; }
+.page.nothing .backrow { margin: 24px auto 0; }
+.page.nothing > .emptyline, .page.nothing > .large { margin-top: 26vh; }
+.page.nothing > .large + .emptyline { margin-top: 16px; } /* the site's title, the line and the way back: one group */
+/* a mascot is a guest there (design/look.md, v2.45, v2.110): it stands in the room already empty above the line, 12 px
+   from it, and only where that room holds it with 8 px over it — the line never moves for it. On a shorter screen there
+   is none: 18vh is 140 px from 778 px of height, 26vh from 539 */
+.mascot { display: none; object-fit: contain; }
+@media (min-height: 778px) {
+  .mascot-home-empty { display: block; margin: calc(18vh - 132px) auto 12px; }
+  .page > .mascot-home-empty + .emptyline { margin-top: 12px; }
+}
+@media (min-height: 539px) {
+  .mascot-gone { display: block; margin: calc(26vh - 132px) auto 12px; }
+  .page > .mascot-gone + .emptyline { margin-top: 12px; }
+}
+
+/* the code screen: what is wrong takes the place of what is asked, so that the keys stand just under the circles and
+   never move; « Effacer » is drawn as a key, as wide as its word */
+.key { font-weight: 500; }
+.door > .door-ask, .door > .door-msg { order: 1; display: grid; place-items: center; min-height: 52px; max-width: 340px; margin-top: 2px; }
+.door > .door-msg { color: var(--ink); }
+.door > .door-msg:empty { position: absolute; }
+.door:has(> .door-msg:not(:empty)) > .door-ask { display: none; }
+.door { padding-top: clamp(28px, 9vh, 96px); }
+.door > .pins { order: 2; margin-top: 10px; }
+.door > .keys { order: 3; margin-top: 30px; }
+.door > .door-help { order: 4; }
+.key.word {
+  justify-self: center; align-self: center; width: auto; height: 50px; padding: 0 13px; border: 1px solid var(--rule); border-radius: 25px;
+  background: var(--paper); box-shadow: var(--shadow); font-size: 17px;
+}
+
+/* a recipe's photos: the dots on a small dark ground, so they read on any dish; the edge of the next photo in view, so
+   it is seen that there is one; a page of a notebook always lies on her tint, whole, with its own edge */
+.dots { right: auto; left: 50%; bottom: 10px; gap: 7px; padding: 7px 10px; border-radius: 99px; background: rgb(0 0 0 / .5); transform: translateX(-50%); }
+.dots > i { width: 8px; height: 8px; background: rgb(255 255 255 / .5); box-shadow: none; }
+.strip { gap: 4px; }
+.strip > img:not(:only-child) { flex-basis: calc(100% - 26px); width: calc(100% - 26px); }
+.photos, .recipe .hero:has(> img.paper) { background: var(--hers); }
+.hero > img.paper, .strip > img.paper { padding: 16px; filter: drop-shadow(0 2px 6px rgb(0 0 0 / .18)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rrow, .backrow, .key { transition: background-color .15s; }
+}
+
+/* ---------- narrow — an iPhone: a recipe opens on its photo, from one side of the screen to the other ---------- */
+@media (max-width: 699px) {
+  .recipe .hero { margin: 0 calc(-1 * var(--right)) 0 calc(-1 * var(--left)); border: 0; border-radius: 0; box-shadow: none; }
+}
+
+/* ---------- middle — a tablet upright, a small window on a computer: the home in two columns ---------- */
+@media (min-width: 700px) {
+  .home .page { max-width: 1040px; }
+  /* each recipe is its own white tile, two to a line, 12 px apart; no white group around them and no lines
+     between: a category of one shows one tile and the ground beside it. Its photo fills the tile's left end, edge to
+     edge: at this size the dish is what is seen first. */
+  .home .rows {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+    background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible;
+  }
+  .home .rows > li { background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; }
+  .home .rows > li + li::before { display: none; }
+  .home .rrow { position: relative; height: 100%; min-height: 104px; padding: 12px 14px 12px 124px; }   /* tiles of one line are one height */
+  .home .rrow:focus-visible { border-radius: var(--r); }
+  .home .rrow > .thumb { position: absolute; inset: 0 auto 0 0; width: 110px; height: 100%; border-radius: 0; }
+  .home .rrow > .thumb.letter { font-size: 40px; }
+  .home .rrow > .thumb.paper img { height: 80px; }
+  .recipe .hero { margin-top: 24px; }
+  /* the code screen stands in the middle of a large window, its help just under it */
+  .door { justify-content: center; }
+  .door-help { margin-top: 28px; }
+}
+@media (hover: hover) and (min-width: 700px) {
+  .home .rows > li:hover { box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 16px 32px -16px rgb(0 0 0 / .34); }
+}
+
+/* ---------- wide — a tablet lying, a computer ---------- */
+@media (min-width: 1100px) {
+  .large { font-size: 40px; line-height: 1.1; }
+  .home .page { max-width: 1200px; padding-top: calc(24px + env(safe-area-inset-top)); }
+  /* a line of tiles is 92 px: on a computer's window a book of a dozen recipes shows down to its desserts */
+  .home .rows { gap: 12px; }
+  .home .rrow { min-height: 92px; padding-top: 8px; padding-bottom: 8px; }
+  .home .rrow > .thumb.paper img { height: 72px; }
+  /* the home reads as a book's contents: a category's name in the margin, its recipes beside it two to a line, a
+     hairline from one category to the next. The name stays in view while its recipes go by. */
+  .home .cat {
+    display: grid; grid-template-columns: calc(196px * var(--type, 1)) minmax(0, 1fr); column-gap: 24px; align-items: start;
+    margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--rule);
+  }
+  .home .cat > .ghead { position: sticky; top: 20px; margin: 0; hyphens: auto; }
+  .home .cat > .rows { grid-column: 2; }
+
+  /* a recipe: its title across the page, then the photo and the ingredients on the left, the steps on the right, wider
+     — a step is a sentence, an ingredient a few words */
+  .recipe .page:has(> .cols), .recipe:has(.cols) .bar-in { max-width: 1200px; }
+  .recipe .cols {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); grid-template-rows: repeat(4, auto) 1fr;
+    column-gap: 48px; align-items: start;
+  }
+  .recipe .col-a > .large { grid-area: 1 / 1 / 2 / 3; margin-top: 24px; }
+  .recipe .col-a > .facts { grid-area: 2 / 1 / 3 / 3; }
+  .recipe .col-a > .hero { grid-area: 3 / 1 / 4 / 2; margin-top: 22px; }
+  .recipe .col-a > .head-in { grid-area: 4 / 1 / 5 / 2; }
+  .recipe .col-a > .lines { grid-area: 5 / 1 / 6 / 2; }
+  .recipe .col-b { grid-area: 3 / 2 / 6 / 3; display: block; }
+  .recipe .col-b > .ghead:first-child { margin-top: 22px; }
+  .recipe .col-b > .ghead { margin-top: 28px; }
+  .recipe .steps > li { padding-top: 14px; padding-bottom: 14px; }
+  /* the photos' frame is 330 px tall at most: a dish fills it; a paper page whole, on her tint */
+  .recipe .col-a > .hero > img { height: auto; max-height: 330px; object-fit: cover; }
+  .recipe .col-a > .hero > img.paper { object-fit: contain; }
+  .recipe .col-a > .hero > .strip { max-height: 330px; width: 100%; }
+  /* what is held in place is the list of ingredients: when it reaches the bar it stops there while the steps go
+     by, and lets go where the right half ends — only a list that fits the window (the page marks it); a longer one
+     goes up with the page. Never a scroll of its own. */
+  .recipe .page > .cols ~ .backrow { margin: 28px 0 0; }   /* on the page's left edge, like all the rest */
+  .recipe .col-a > .lines.fits { position: sticky; top: 67px; }
+}
+
+/* ---------- a recipe's foot: what can be done with it, in one place — « Partager » for any visitor, and
+   for her alone the way to this recipe in her kitchen. Quiet outlined buttons, 48 px, at the left, above the way back. */
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 28px 0 0; padding: 0; }
+.act {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border: 1px solid var(--edge, #8a8a86); border-radius: 24px;
+  background: none; color: var(--ink); font: inherit; font-size: 18px; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.act[hidden] { display: none; }
+.act:active { background: var(--press, rgb(0 0 0 / .06)); }
+.act svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.acts .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

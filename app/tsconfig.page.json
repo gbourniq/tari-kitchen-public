@@ -1,0 +1,16 @@
+{
+  // Her page's own script (src/page/*.mjs): plain JavaScript served as it is, checked here against the browser's types.
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "es2022",
+    "moduleResolution": "bundler",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "types": [],
+    "allowJs": true,
+    "checkJs": true,
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": ["src/page/*.mjs"]
+}

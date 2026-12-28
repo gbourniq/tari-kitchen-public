@@ -1,0 +1,1158 @@
+/* Her section's own stylesheet (design/look.md §13, « One site »; design/architecture.md §1, « A change to the look
+   never breaks her chat »). Then, at the foot, what her section
+   alone needs: her words' bubble, the line above the box, the box with its own microphone, the keyboard.
+   A later change of the readers' look does not reach this file. */
+
+/* « Grand » (`grand`) — round 2 of design/look.md: the readers' pages and her section, as static pages.
+   VOICE   calm, sure and obvious: the iPhone's own grouped lists, in large print done well
+   COLOUR  the reference's paper and ink pushed to contrast: a grey ground under white groups;
+           near-black only for what is hers — her messages and « Publier »
+   TYPE    the phone's own system font; 30 · 22 · 19 · 17 px, the top bar and the buttons 18 — one step under the
+           sizes first ruled (34 · 24 · 21 · 18 · 20); nothing under 17
+   LAYOUT  one column up to 720 px, 20 px margins, grouped rows; her section: a bar, the thread, the box
+   Every recipe is a made-up example (design/look.md). No JavaScript, no web font. */
+
+:root {
+  color-scheme: light;
+  --bg: #f0f0ee;        /* the ground: the reference's soft grey */
+  --paper: #fff;        /* the groups */
+  --ink: #17181a;
+  --muted: #45484e;     /* 9.2 to 1 on white */
+  --rule: #d4d5d8;      /* hairlines between rows */
+  --edge: #a9acb1;      /* the outline of a plain button or of the box */
+  --chev: #6b6e74;      /* chevrons */
+  --main: #1b1c1f;      /* near-black: her messages, « Publier » */
+  --link: #1d4ed8;
+  --press: #e7e7e4;     /* a row under a finger */
+  --doubt: #fff0a3;     /* a figure to check, like a highlighter */
+  --plats: #fdebd3;    --plats-ink: #8a4b08;
+  --desserts: #f3e8fb; --desserts-ink: #6b2c91;
+  --soupes: #e3f4e8;   --soupes-ink: #1f6b3d;
+  --shadow: 0 1px 2px rgb(0 0 0 / .04), 0 10px 24px -18px rgb(0 0 0 / .22);
+  --r: 20px;            /* a white group's corners; what is touched as a button is fully round */
+  --left: max(20px, env(safe-area-inset-left));
+  --right: max(20px, env(safe-area-inset-right));
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 19px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  overflow-x: clip;
+}
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }   /* a keyboard's ring: 2 px ink, 2 px away */
+
+/* ---------- the readers' pages ---------- */
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 var(--right) calc(48px + env(safe-area-inset-bottom)) var(--left);
+}
+.home .page { padding-top: calc(30px + env(safe-area-inset-top)); }
+
+.large { font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
+.ghead { font-size: 22px; line-height: 1.25; font-weight: 600; margin: 34px 4px 12px; }
+.large + .cat > .ghead { margin-top: 24px; }
+
+.group {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* a recipe on the home: its photo, its title over its servings, a chevron */
+.rows > li { position: relative; }
+.rows > li + li::before {
+  content: ""; position: absolute; z-index: 1; top: 0; right: 0; left: 98px;
+  border-top: 1px solid var(--rule);
+}
+.rrow {
+  display: flex; align-items: center; gap: 14px;
+  min-height: 96px; padding: 12px 16px 12px 12px;
+  color: inherit; text-decoration: none;
+}
+.rrow:focus-visible { outline-offset: -3px; border-radius: 14px; }
+.rrow::after, .todo-item::after {
+  content: ""; flex: none; width: 12px; height: 12px; margin: 0 4px 0 2px;
+  border: solid var(--chev); border-width: 0 2.5px 2.5px 0; transform: rotate(-45deg);
+}
+.thumb { flex: none; width: 72px; height: 72px; border-radius: 10px; object-fit: cover; background: var(--bg); }
+.thumb.paper { display: grid; place-items: center; background: none; }
+.thumb.paper img { width: 54px; height: 72px; border-radius: 6px; object-fit: cover; }
+.thumb.letter { display: grid; place-items: center; font-size: 30px; line-height: 1; font-weight: 600; }
+.thumb.soupes { background: var(--soupes); color: var(--soupes-ink); }
+.rtext { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.rtitle { font-size: 19px; line-height: 1.3; font-weight: 600; }
+.rsub { font-size: 17px; line-height: 1.35; color: var(--muted); }
+
+/* the empty book */
+.emptyline { margin-top: 26px; padding: 26px 22px; line-height: 1.5; text-wrap: balance; }
+
+/* a recipe page: a quiet bar with the way back, the photo, the title, its parts in groups */
+.bar {
+  position: sticky; top: 0; z-index: 5;
+  padding-top: env(safe-area-inset-top);
+  border-bottom: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: saturate(1.3) blur(12px);
+  backdrop-filter: saturate(1.3) blur(12px);
+}
+.bar-in {
+  max-width: 720px; min-height: 60px; margin: 0 auto;
+  display: flex; align-items: center;
+  padding: 0 var(--right) 0 max(10px, env(safe-area-inset-left));
+}
+.back, .backrow { color: var(--link); text-decoration: none; font-weight: 500; }
+.back {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 48px; padding: 0 12px 0 10px; border-radius: 12px;
+  font-size: 18px;
+}
+.back svg, .backrow svg {
+  flex: none; width: 12px; height: 21px;
+  fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round;
+}
+
+.hero { margin-top: 18px; }
+.hero img { width: 100%; }
+.recipe .large { margin-top: 24px; }
+
+.facts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 14px; }
+.facts > span { display: inline-flex; align-items: center; gap: 8px; }
+.facts svg { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
+
+.tag {
+  display: inline-flex; align-items: center;
+  min-height: 32px; padding: 2px 13px; border-radius: 999px;
+  font-size: 17px; line-height: 1.2; font-weight: 600; white-space: nowrap;
+  background: var(--bg); color: var(--muted);
+}
+.tag.plats { background: var(--plats); color: var(--plats-ink); }
+.tag.desserts { background: var(--desserts); color: var(--desserts-ink); }
+.tag.soupes { background: var(--soupes); color: var(--soupes-ink); }
+
+.lines > li { position: relative; padding: 14px 18px; line-height: 1.4; }
+.lines > li + li::before {
+  content: ""; position: absolute; top: 0; right: 0; left: 18px;
+  border-top: 1px solid var(--rule);
+}
+.lines b, .rc-list b { font-weight: 600; }
+
+/* steps: a number to find your place again when you look up from the pot */
+.steps { counter-reset: step; }
+.steps > li {
+  position: relative; counter-increment: step;
+  display: grid; grid-template-columns: 36px 1fr; column-gap: 14px; align-items: start;
+  padding: 16px 18px; line-height: 1.45; text-wrap: pretty;
+}
+.steps > li::before {
+  content: counter(step);
+  display: grid; place-items: center; width: 36px; height: 36px; margin-top: -2px;
+  border-radius: 50%; background: var(--bg);
+  font-size: 18px; line-height: 1; font-weight: 600;
+}
+.steps > li + li::after {
+  content: ""; position: absolute; top: 0; right: 0; left: 68px;
+  border-top: 1px solid var(--rule);
+}
+
+.say { padding: 16px 18px; line-height: 1.5; text-wrap: pretty; }
+
+.backrow {
+  display: flex; align-items: center; gap: 10px;
+  min-height: 60px; margin-top: 36px; padding: 0 18px;
+  font-size: 19px;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 50px; padding: 0 16px; border-radius: 12px;
+  border: 1.5px solid var(--edge); background: var(--paper); color: var(--ink);
+  font-size: 18px; line-height: 1.2; font-weight: 600; text-decoration: none;
+}
+.btn.main { background: var(--main); border-color: var(--main); color: #fff; }
+
+/* ---------- her section: one bar, the thread, the box ---------- */
+/* the page's own frame — the body, and nothing else that is named « elle » (her messages' rows are) */
+body.elle { height: 100vh; height: 100dvh; overflow: hidden; }
+.shell { display: flex; flex-direction: column; height: 100%; max-width: 720px; margin: 0 auto; }
+.ehead { flex: none; position: relative; z-index: 2; }
+/* its bar, `.hbar`, is « Menu »'s own sheet's (menu.css): opaque from the very top of the screen to the hairline */
+
+/* « À compléter » — a white row under the bar; open, its list and « Fermer » */
+.todo { background: var(--paper); border-bottom: 1px solid var(--rule); }
+.todo-open { padding: 14px var(--right) 16px var(--left); background: var(--bg); border-top: 1px solid var(--rule); }
+.todo-item {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  min-height: 58px; padding: 12px 14px 12px 18px;
+  border: 0; background: none; text-align: left;
+  font-size: 19px; line-height: 1.35;
+}
+.todo-item > span { flex: 1 1 auto; }
+.todo-item b { font-weight: 600; }
+.btn.wide { width: 100%; margin-top: 12px; }
+
+/* the thread: it opens at its end, the newest just above the box; what is above fades under the bar */
+.thread {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column-reverse;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 32px);
+  mask-image: linear-gradient(to bottom, transparent, #000 32px);
+}
+.flow { display: flex; flex-direction: column; gap: 14px; padding: 32px var(--right) 18px var(--left); }
+.me { align-self: flex-end; max-width: 80%; }
+.me.pic { padding: 4px; border-radius: 20px; background: var(--main); }
+.me.pic img { width: 176px; border-radius: 16px; }
+.them {
+  align-self: flex-start; max-width: 92%;
+  padding: 12px 18px; border-radius: 20px;
+  background: var(--paper); border: 1px solid var(--rule); box-shadow: var(--shadow);
+  line-height: 1.45; text-wrap: pretty;
+}
+
+/* the card: a white group whose rows are its parts */
+.rcard { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+.rc { position: relative; padding: 16px 18px; }
+.rc + .rc::before { content: ""; position: absolute; top: 0; right: 0; left: 18px; border-top: 1px solid var(--rule); }
+.rc-kicker { font-size: 17px; line-height: 1.35; color: var(--muted); }
+.rc-title { font-size: 22px; line-height: 1.25; font-weight: 600; margin-top: 2px; }
+.rc-photo { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+.rc-photo img { flex: none; width: 60px; height: 80px; border-radius: 10px; object-fit: cover; }
+.rc-meta { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.rc-note, .rc-public, .rc-cat { font-size: 17px; line-height: 1.35; color: var(--muted); }
+.rc-cat { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.rc h3 { font-size: 19px; line-height: 1.3; font-weight: 600; margin-bottom: 4px; }
+.rc-list > li { padding: 2px 0; line-height: 1.4; }
+.doubt {
+  background: var(--doubt); color: inherit; border-radius: 4px; padding: .04em .22em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.rc .steps > li { grid-template-columns: 30px 1fr; column-gap: 12px; padding: 6px 0; line-height: 1.4; }
+.rc .steps > li::before { width: 30px; height: 30px; margin-top: 0; font-size: 17px; }
+.rc .steps > li + li::after { content: none; }
+.rc-state { font-size: 17px; line-height: 1.4; color: var(--muted); text-wrap: pretty; }
+.rc-state b { color: var(--ink); font-weight: 600; }
+.rc-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+
+/* the box: « Photo », the one place to write, the arrow */
+.box {
+  flex: none; display: flex; align-items: center; gap: 8px;
+  padding: 10px max(12px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: var(--bg); border-top: 1px solid var(--rule);
+}
+.photo-btn {
+  flex: none; display: inline-flex; align-items: center; gap: 8px;
+  min-height: 50px; padding: 0 14px; border-radius: 20px;
+  border: 1.5px solid var(--edge); background: var(--paper);
+  font-size: 18px; font-weight: 600;
+}
+.photo-btn svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.composer {
+  flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 6px;
+  min-height: 56px; padding: 3px 3px 3px 16px; border-radius: 20px;
+  border: 1.5px solid var(--edge); background: var(--paper);
+}
+.composer:focus-within { outline: 2px solid var(--link); outline-offset: 2px; }
+.composer textarea {
+  flex: 1 1 auto; min-width: 0; height: 46px; padding: 8px 0;
+  border: 0; background: none; color: var(--ink); resize: none; outline: none;
+  font: inherit; font-size: 19px; line-height: 1.4;
+}
+.composer textarea::placeholder { color: var(--muted); opacity: 1; }
+.send {
+  flex: none; display: grid; place-items: center; width: 48px; height: 48px;
+  border: 0; border-radius: 16px; background: var(--bg); color: var(--ink);
+}
+.send svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+
+/* ==========================================================================================
+   « Grand, as chosen »: the door, the code, the photos, the box.
+   Everything below is new; nothing above is changed, so the six pages of round 2 stay as shown.
+   ========================================================================================== */
+
+/* ---------- the home: the door, and her way back ---------- */
+/* The title's whole line is the door: 56 px tall, nothing marks it, nothing changes under a finger. */
+.titleline { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; }
+.titleline .large {
+  flex: 1 1 auto; display: flex; align-items: center; min-height: 56px;
+  cursor: default; -webkit-user-select: none; user-select: none; touch-action: manipulation;
+}
+.titleline + .cat > .ghead { margin-top: 18px; }
+
+/* ---------- the code screen, /porte ---------- */
+.porte { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.door {
+  flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 36px var(--right) calc(28px + env(safe-area-inset-bottom)) var(--left);
+}
+.door-ask { margin-top: 4px; color: var(--muted); }
+.pins { display: flex; gap: 14px; margin-top: 34px; }
+.pins > i { width: 18px; height: 18px; border: 2px solid var(--ink); border-radius: 50%; }
+.pins > i.on { background: var(--ink); }
+.pins.shake { animation: door-shake .32s ease-in-out 1; }
+@keyframes door-shake { 20% { transform: translateX(-9px); } 50% { transform: translateX(8px); } 80% { transform: translateX(-4px); } }
+/* the line under the circles: its two lines of room are always kept, so the keys never move */
+.door-msg { min-height: 52px; max-width: 320px; margin-top: 16px; font-size: 17px; line-height: 1.45; text-wrap: balance; }
+.keys { display: grid; grid-template-columns: repeat(3, 76px); gap: 20px; margin-top: 20px; }
+.key {
+  display: grid; place-items: center; width: 76px; height: 76px; padding: 0;
+  border: 1px solid var(--rule); border-radius: 50%; background: var(--paper); box-shadow: var(--shadow);
+  font-size: 27px; line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums;
+  -webkit-user-select: none; user-select: none; touch-action: manipulation;
+}
+.key.word { border: 0; background: none; box-shadow: none; font-size: 18px; font-weight: 500; white-space: nowrap; }
+.key:disabled { opacity: .4; pointer-events: none; }
+.door-help { margin-top: auto; padding-top: 24px; font-size: 17px; line-height: 1.45; color: var(--muted); }
+
+/* ---------- a recipe's photos: up to five, swiped, small dots on the photo ---------- */
+/* The frame is one photo wide; its shape is the first photo's (--shape), held between 4:3 and 4:5. */
+.photos { position: relative; background: var(--bg); }
+.strip {
+  display: flex; aspect-ratio: var(--shape, 4 / 3);
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.strip::-webkit-scrollbar { display: none; }
+.strip > img {
+  flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover;
+  scroll-snap-align: start; scroll-snap-stop: always;
+}
+.strip > img.paper { object-fit: contain; }   /* a paper page whole on the soft grey, never cut */
+.dots { position: absolute; right: 0; bottom: 12px; left: 0; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
+.dots > i {
+  width: 6px; height: 6px; border-radius: 50%; background: rgb(255 255 255 / .55);
+  box-shadow: 0 0 0 .5px rgb(0 0 0 / .4), 0 0 2px rgb(0 0 0 / .3);   /* a hair of dark: pale page or dark stew */
+}
+.dots > i.on { background: #fff; }
+.rc-under { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+
+/* ---------- her message with photos: never inside the dark bubble ---------- */
+.me.shots { display: grid; grid-template-columns: repeat(2, 110px); gap: 4px; max-width: none; }
+.me.shots > img { width: 110px; height: 110px; border-radius: 10px; object-fit: cover; }
+.me.shot1 > img { width: auto; max-width: 224px; border-radius: 14px; }
+.them { scroll-margin-top: 36px; }   /* a card taller than the screen: the thread lands on the reply's first line */
+
+/* ---------- the box, rebuilt around choosing photos: a white band, the tray, then the row ---------- */
+.band {
+  flex: none;
+  padding: 10px max(12px, env(safe-area-inset-right)) calc(10px + var(--safe-bottom, env(safe-area-inset-bottom))) max(12px, env(safe-area-inset-left));
+  background: var(--paper); border-top: 1px solid var(--rule);
+}
+.band-row { display: flex; align-items: center; gap: 8px; }
+.tray { display: flex; gap: 8px; padding: 6px 8px 12px; }   /* 12 + 8: the tiles start on the page's 20 px margin */
+.tile { position: relative; flex: none; width: 60px; height: 60px; }
+.tile > img { width: 60px; height: 60px; border-radius: 10px; object-fit: cover; }
+.tile.going::before { content: ""; position: absolute; inset: 0; border-radius: 10px; background: rgb(0 0 0 / .45); }
+.ring {
+  position: absolute; top: 18px; left: 18px; width: 24px; height: 24px; border-radius: 50%;
+  border: 3px solid rgb(255 255 255 / .35); border-top-color: #fff;
+  animation: ring-turn .9s linear infinite;
+}
+@keyframes ring-turn { to { transform: rotate(360deg); } }
+.tile.dead > img { filter: grayscale(1); opacity: .5; }
+/* the « × »: a 24 px disc half over the tile's corner, 48 px of touch around it */
+.unpick {
+  position: absolute; top: -24px; right: -24px; z-index: 1;
+  display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: none;
+}
+.unpick > svg {
+  width: 24px; height: 24px; padding: 7px; border-radius: 50%; background: var(--main);
+  fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round;
+}
+.photo-btn:disabled { opacity: .4; pointer-events: none; }
+.send.ready { background: var(--main); color: #fff; }
+/* the arrow at rest: no veil — a hairline in the box's own edge colour, quiet but findable before it turns dark */
+.send:disabled { opacity: 1; pointer-events: none; background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--edge); color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) { .pins.shake, .ring { animation: none; } }
+
+
+/* ==========================================================================================
+   Her section alone (design/look.md, « The box — choosing and sending photos », « The box with its own microphone »).
+   ========================================================================================== */
+
+/* the thread scrolls in its own frame; the box is the frame's foot, so the last message is never under it. The strip
+   an iPhone's keyboard hides — or leaves once it closes — is `--kb`, measured by the page. */
+.shell { padding-bottom: var(--kb, 0px); }
+/* no fade at the thread's top: the bar's edge is a plain line, sharp under the clock */
+.thread { display: block; -webkit-mask-image: none; mask-image: none; }
+.thread:focus-visible { outline-offset: -3px; }   /* her thread scrolls in its frame: a keyboard reaches it */
+.flow > li { display: flex; flex-direction: column; gap: 8px; }
+.flow > li.elle { align-items: flex-end; }
+.flow > li.chat { align-items: flex-start; }
+.flow > li.chat { scroll-margin-top: 36px; }
+
+/* her words: the near-black bubble, words only — her photos are never inside it */
+.me.said {
+  padding: 12px 18px; border-radius: 20px; background: var(--main); color: #fff;
+  line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+/* a photo's place is kept at its real shape before it loads */
+.me.shot1 > img { height: auto; max-height: 280px; object-fit: cover; background: var(--bg); }   /* one photo: 224 wide, never taller than 280 */
+.me.shots > img { background: var(--bg); }
+/* a photo that did not pass: a soft grey frame in its own place, never a hole */
+.frame {
+  display: grid; place-items: center; width: 110px; height: 110px; border-radius: 10px;
+  background: var(--bg); border: 1px solid var(--rule); color: var(--muted); font-size: 17px;
+}
+.me.shot1 > .frame { width: 224px; height: 168px; border-radius: 14px; }
+.unsent { font-size: 17px; line-height: 1.35; color: var(--muted); }
+/* While she waits (design/look.md, v2.42): the next thing in the thread, 16 px under her message, left, in the reply's
+   own white bubble — three 10 px dots, 6 px apart, fading in turn over 1.2 s, then S13's words on
+   the same line. Nothing slides. Still under reduced motion. The reply takes its place with a short fade. */
+.flow { gap: 16px; padding-top: 16px; }   /* no fade under the bar: a reply at the top rests 16 px under the hairline */
+.flow > li.chat, .them { scroll-margin-top: 16px; }
+.flow > li.card { margin-top: -4px; }   /* 12 px from the reply to its card */
+.them.waiting { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; color: var(--muted); font-size: 17px; }
+.them.waiting .pill { display: inline-flex; gap: 6px; }
+.them.waiting .pill i { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); animation: wait-dot 1.2s ease-in-out infinite; }
+.them.waiting .pill i:nth-child(2) { animation-delay: .2s; }
+.them.waiting .pill i:nth-child(3) { animation-delay: .4s; }
+@keyframes wait-dot { 0%, 60%, 100% { opacity: .25; } 30% { opacity: 1; } }
+.flow > li.chat.new > .them { animation: reply-in .25s ease-out 1; }
+@keyframes reply-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .them.waiting .pill i { animation: none; opacity: .6; }
+  .flow > li.chat.new > .them { animation: none; }
+}
+
+/* the line above the box: one at a time, on the doubt wash */
+.notice {
+  margin: 0 8px 10px; padding: 10px 14px; border-radius: 12px;
+  background: var(--doubt); color: var(--ink); font-size: 17px; line-height: 1.4; text-wrap: pretty;
+}
+
+/* the box with its own microphone: her words on a row of their own, the controls under them */
+.band .composer { margin: 0 8px; padding: 3px 16px; }
+.band .composer textarea { height: 46px; max-height: 134px; overflow-y: auto; }
+.band-row { justify-content: space-between; gap: 12px; margin: 12px 8px 0; }
+.band-row .acts { display: flex; align-items: center; gap: 12px; }
+.photo-btn { position: relative; cursor: pointer; }
+.photo-btn input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.photo-btn:focus-within { outline: 2px solid var(--link); outline-offset: 2px; }
+.photo-btn.full { opacity: .4; pointer-events: none; }
+.send { width: 50px; height: 50px; border-radius: 50%; }
+.mic {
+  flex: none; position: relative; display: grid; place-items: center; width: 58px; height: 58px; padding: 0;
+  border: 2px solid var(--ink); border-radius: 50%; background: var(--paper); color: var(--ink);
+}
+.mic svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mic .stop { display: none; width: 20px; height: 20px; border-radius: 4px; background: #fff; }
+.mic.on { background: var(--main); border-color: var(--main); color: #fff; }
+.mic.on svg { display: none; }
+.mic.on .stop { display: block; }
+.mic.on::after {
+  content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 3px solid rgb(27 28 31 / .28);
+  animation: mic-breathe 1.8s ease-in-out infinite;
+}
+@keyframes mic-breathe { 0%, 100% { transform: scale(.94); opacity: .35; } 50% { transform: scale(1.04); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .mic.on::after { animation: none; } }
+[hidden] { display: none !important; }
+
+/* a card in her thread: the look's white group, the thread's full width; under the reply that made it */
+.flow > li.card { align-items: stretch; }
+.rcard .photos { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.rc-facts { font-size: 17px; line-height: 1.35; color: var(--muted); }
+.rc p.say { line-height: 1.5; white-space: pre-wrap; text-wrap: pretty; }
+.rc-acts.one { grid-template-columns: 1fr; }
+.rc-acts .btn { text-decoration: none; }
+.rc-else, .rc-done { margin-top: 10px; font-size: 17px; line-height: 1.4; color: var(--muted); }
+.rcard.folded .rc-title { font-size: 19px; color: var(--muted); }
+.todo[hidden] { display: none; }
+
+
+/* The band while the keyboard is up: the keyboard covers the home bar, so its safe-area strip is dropped — 10 px
+   under the controls (design/look.md, v2.45). The page marks the root while a strip of the screen is hidden. */
+.kb .band { padding-bottom: 10px; }
+
+/* A mascot is a guest (design/look.md, v2.45): drawn only where its picture exists; with none, no rule here applies. */
+.mascot { display: block; object-fit: contain; }
+.mascot-home-empty, .mascot-gone { margin: 8px auto 12px; }
+/* beside the published line, out of its flow: the line keeps the height it has at the next opening, when the picture is gone.
+   It passes 8 px over and under one line, inside the 13 px above it and the 14 px before the buttons. */
+.rc-state:has(> .mascot-published) { position: relative; padding-left: 48px; }
+.mascot-published { position: absolute; left: 0; top: calc(50% - 20px); }
+
+/* ---------- Her chat ----------
+   Only her words are in a bubble. What the chat says lies plain on the ground; the card under it is the one white thing
+   on the chat's side. Near-black means one thing: what a touch does next. */
+:root { --hers: #e4e4e0; }   /* her bubble: one step darker than the ground (gris) */
+.them {
+  align-self: stretch; max-width: none; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  font-size: 19px; line-height: 1.5;
+}
+.me.said { background: var(--hers); color: var(--ink); }
+/* 22 px between her message and what answers it — the reply, or the waiting in its place */
+.flow > li.elle + li.chat { margin-top: 6px; }
+
+/* the waiting: a small white pill with the three dots, directly under her message; its words to the right, on the ground */
+.them.waiting { display: flex; align-items: center; gap: 12px; min-height: 44px; color: var(--muted); font-size: 17px; }
+.them.waiting .pill {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; width: 64px; height: 44px;
+  border-radius: 22px; background: var(--paper); border: 1px solid var(--rule);
+}
+/* the same pill while her chat opens, from 0.3 s on; gone the moment anything of her thread is there */
+.them.waiting.opening { padding: 16px var(--right) 0 var(--left); animation: opening 0s .3s both; }
+@keyframes opening { from { visibility: hidden; } to { visibility: visible; } }
+.thread:has(> .flow:not(:empty)) > .opening { display: none; }
+
+/* the box: one white card floating on the page's ground — 12 px from each side, 24 px corners, a hairline; the band
+   under it opaque, with no line across the screen */
+.band { background: var(--bg); border-top: 0; padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+.band > .boxcard { padding: 10px 4px 10px; border-radius: 24px; background: var(--paper); border: 1px solid var(--rule); box-shadow: var(--shadow); }
+
+
+/* A single photo's place is held before it loads: 240 px wide, its height from its
+   own shape — set on the picture by the page, between 4:3 and 4:5 — so the thread's height does not change when the
+   picture arrives, and it opens at its end. */
+.me.shot1 > img { width: 224px; max-width: 100%; height: auto; max-height: 280px; }
+
+/* ---------- Corrections from the designer's reference (design/look.md, v2.50) ---------- */
+:root { --box-edge: #8a8a86; --box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 12px 32px -12px rgb(0 0 0 / .24); }   /* the card's outline: 3 to 1 or better on white */
+/* a reply's lines: 21 px on a 32 px line, 18 px between two paragraphs */
+.them { line-height: 29px; }
+/* a line break inside a paragraph of a reply is kept: numbered steps read as a list, one a line —
+   a reply of two sentences holds no break and is drawn as before */
+.them > .para { display: block; white-space: pre-line; }
+.them > .para + .para { margin-top: 14px; }
+/* between her message and what follows it, either way: 24 px on an iPhone, 32 px at the two wider widths */
+.flow > li.elle + li.chat { margin-top: 8px; }
+.flow > li.chat + li.elle, .flow > li.card + li.elle { margin-top: 8px; }
+@media (min-width: 700px) {
+  .flow > li.elle + li.chat, .flow > li.chat + li.elle, .flow > li.card + li.elle { margin-top: 16px; }
+}
+/* her bubble: 24 px corners, 12 × 16 px inside, 88 % of the column at most */
+.me { max-width: 88%; }
+.me.said { padding: 8px 14px; border-radius: 22px; }
+/* the box: 28 px corners; no frame inside it — the card is the field; an outline that shows on white, a soft shadow so
+   it reads as in front of the page; her words grow to five lines, then scroll inside. Its words start on the reply's
+   own left edge, 20 px from the side. */
+.band > .boxcard { padding: 8px 7px 10px; border-radius: 28px; border: 1px solid var(--box-edge); box-shadow: var(--box-shadow); }
+.band .composer { margin: 0; padding: 0 0 0 0; min-height: 0; border: 0; border-radius: 0; background: none; }
+.band .composer textarea { height: calc(27px * var(--type, 1) + 21px); min-height: 48px; max-height: calc(133px * var(--type, 1) + 20px); padding: 10px 0; }   /* five lines of 19 px at 1.4, and the 10 px above and below */
+.band-row { margin: 8px 0 0; }
+.band .notice, .band .tray { margin-left: 0; margin-right: 0; }
+/* while she writes in it: no ring and nothing blue — with a keyboard the card's own outline goes to 2 px, in ink; under
+   her fingers (`hands`, src/page/touch.mjs) it keeps its grey: the caret and the keyboard say it (design/product.md) */
+.band .composer:focus-within { outline: none; }
+.band .composer textarea:focus-visible { outline: none; }
+:where(html:not(.hands)) .band > .boxcard:focus-within:has(textarea:focus) { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink), var(--box-shadow); }
+/* above the box: 40 px free under the last line, and the thread's last 32 px melting into the ground, not cut by the box */
+.flow { padding-bottom: 40px; }
+.thread { -webkit-mask-image: linear-gradient(to top, transparent, #000 32px); mask-image: linear-gradient(to top, transparent, #000 32px); }
+/* a way back to the end: a round button above the box at the right, only when she is more than a screen up */
+.shell { position: relative; }
+.to-end {
+  position: absolute; right: max(16px, env(safe-area-inset-right)); z-index: 3; display: grid; place-items: center; width: 50px; height: 50px; padding: 0;
+  border: 1px solid var(--rule); border-radius: 50%; background: var(--paper); color: var(--ink); box-shadow: var(--box-shadow);
+}
+.to-end[hidden] { display: none; }
+.to-end svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Her photo, opened large (design/look.md, v2.53): over the page, whole, on a near-black ground; « Fermer » as a word,
+   56 px, at the top right. */
+img.opens { cursor: zoom-in; }
+.viewer { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: calc(72px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom)); background: var(--main); }
+.viewer img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 6px; }
+.viewer-close {
+  position: absolute; top: calc(8px + env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); min-width: 50px; height: 50px; padding: 0 18px;
+  /* a white button with its word in ink — the look's plain button: a tall pale photo may pass under it */
+  border: 1.5px solid var(--edge); border-radius: 28px; background: var(--paper); color: var(--ink); font: inherit; font-size: 18px; font-weight: 600;
+}
+.viewer-close:focus-visible, .viewer-out:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* (design/decisions.md) « Retirer cette photo »: quiet words in a row of their own under the photo, which
+   gives up that height. At the largest letters on the narrowest phone they may take two lines, and are never cut. */
+.viewer.may-go { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); gap: 12px; }
+/* the first row, as a frame of its own: WebKit measured the photo's « 100 % » of height on both rows, and a tall one went over the words and « Fermer » */
+.viewer-in { position: relative; place-self: stretch; }
+.viewer-in > img { position: absolute; inset: 0; margin: auto; }
+.viewer-out {
+  grid-row: 2; max-width: 100%; min-height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: none; color: #fff; font: inherit; font-size: 18px; line-height: 1.3;
+  text-align: center; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em;
+}
+/* its ground under the finger, and while the site is asked: the dark one, lighter — its white words would be lost on src/touch.css's */
+.viewer > button.viewer-out:is(:active, .going):not(:disabled) { background-color: color-mix(in srgb, var(--main) 78%, white) !important; }
+/* on its way out, until her thread is read again; then « Photo retirée. » in its place, with « Remettre », in her bubble's ink */
+.me > img.leaving { opacity: .4; }
+.gone { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0 4px; max-width: 88%; font-size: 17px; line-height: 1.4; color: var(--ink); text-align: right; }
+.gone > button { min-height: 48px; padding: 0 12px; border: 0; border-radius: 12px; background: none; color: var(--ink); font: inherit; font-size: 18px; font-weight: 600; text-decoration: underline; text-underline-offset: .18em; }
+.gone > button:disabled { opacity: .5; }
+
+/* the card's quiet line for one missing thing: small, muted, above its state line */
+.rc-gap { margin-bottom: 8px; font-size: 17px; line-height: 1.4; color: var(--muted); text-wrap: pretty; }
+
+/* ---------- From the picture pass on the new chat (design/look.md, v2.56) ---------- */
+/* her words in the box clear its corners: 20 px from the card's sides, 14 px from its top and bottom */
+.band > .boxcard { padding: 12px 20px; }
+/* past its five lines, the top 12 px of her words melt into the card: a line is never cut through its letters */
+.band .composer textarea.more { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12px); mask-image: linear-gradient(to bottom, transparent, #000 12px); }
+/* a line above the box starts on the shared left edge — its words 20 px from the screen's side; its wash reaches wider */
+.band .notice { margin: 0 -20px 10px; padding: 10px 14px 10px 7px; border-radius: 14px 14px 12px 12px; }
+
+/* The card that shows her a new look (design/decisions.md): her own home at half size, the card's width
+   and 320 px tall, its top showing; inert. */
+.lcard .rc-kicker { margin: 0; }
+.lframe { position: relative; height: 320px; overflow: hidden; background: var(--bg); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); pointer-events: none; }
+.lframe > iframe { position: absolute; top: 0; left: 0; width: 200%; height: 640px; border: 0; transform: scale(.5); transform-origin: 0 0; pointer-events: none; }
+
+/* ---------- Minors of the picture pass on the new chat (the run note's m3, m5, m7, n2) ---------- */
+/* three photos or five: laid from the right, so the odd one stands at her right edge and no hole is left there */
+.me.shots { direction: rtl; }
+/* past its five lines, her words melt at the foot too: no line is cut through its letters when she scrolls inside the box */
+.band .composer textarea.more {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+}
+/* a card's inner hairlines stop at the text on both sides */
+.rc + .rc::before { right: 18px; }
+/* a compound word of a reply stays on one line: never broken at its own hyphen */
+.them .nb { white-space: nowrap; }
+/* inside the box the box's edge wins: a line above the box has its wash as wide as the card, and its words
+   start where her words start in the card; the 20 px edge stays the thread's */
+.band .notice { margin: 0 -20px 10px; padding: 10px 20px; border-radius: 14px 14px 12px 12px; }
+/* a button's words that take two lines on a narrow phone are centred, and the button takes their height */
+.rc-acts .btn { height: auto; min-height: 50px; padding-top: 8px; padding-bottom: 8px; text-align: center; }
+
+/* ---------- The finish: her kitchen in the same hand as the readers' pages (src/site-wide.css) ----------
+   Two shapes only: what holds something has 20 px corners, what is touched is fully round. Hairlines take the theme's
+   own ground, a step darker. The recipe's card is one object: its name large, its photo from edge to edge, its parts
+   in even steps, and a foot of its own where it says where the recipe stands and what a touch does. */
+@supports (color: color-mix(in srgb, red, red)) {
+  body { --rule: color-mix(in srgb, var(--bg) 88%, var(--ink)); --press: color-mix(in srgb, var(--bg) 60%, var(--paper)); --foot: color-mix(in srgb, var(--bg) 50%, var(--paper)); }
+}
+.group { border-radius: var(--r); }
+.btn, .photo-btn { border-radius: 28px; }
+.photo-btn { padding: 0 18px 0 14px; }
+.photo-btn svg { width: 22px; height: 22px; }
+.tag { background: var(--hers); }
+
+/* the head: its words on the column; under it one line from side to side of the window, as on a recipe's page — never a
+   white strip as wide as the column. « À compléter » is a white row of its own on the ground, on the cards' own edges. */
+.ehead { background: var(--bg); }
+.ehead::after { content: ""; position: absolute; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; border-bottom: 1px solid var(--rule); pointer-events: none; }
+.todo { margin: 0 var(--right) 0 var(--left); border: 1px solid var(--rule); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; }
+.todo-item::after { width: 10px; height: 10px; margin-right: 2px; opacity: .75; }
+.todo-open { padding: 0 18px 18px; border-top: 1px solid var(--rule); background: none; }
+.todo-open > .group { margin: 0 -18px; border: 0; border-radius: 0; box-shadow: none; }
+.todo-item { padding: 12px 18px; }
+.todo-open li { position: relative; }
+.todo-open li + li::before { content: ""; position: absolute; top: 0; right: var(--right); left: var(--left); border-top: 1px solid var(--rule); }
+
+/* her words: a last word or a lone « ? » never on a line by itself */
+.me.said { text-wrap: pretty; }
+
+/* the card */
+.rcard { border-radius: var(--r); }
+/* a part: 13 px above and below; the first: 12; the sides and the hairlines stay 18 */
+.rc { padding: 13px 18px; }
+.rcard > .rc:first-child { padding: 12px 18px 12px; }
+.rc-title { margin-top: 4px; font-size: 25px; line-height: 1.2; font-weight: 700; letter-spacing: -.015em; text-wrap: balance; }
+.rcard.folded .rc-title { font-weight: 600; letter-spacing: 0; }
+.rcard .photos { border: 0; }
+/* where it is filed, for how many, how long: one group with the name when there is no photo between them */
+.rcard > .rc:first-child + .rc-under { margin-top: -12px; padding-top: 8px; }
+.rcard > .rc:first-child + .rc-under::before { content: none; }
+.rc h3 { margin-bottom: 4px; }
+.rc-list > li { padding: 2px 0; }
+.rc .say { padding: 0; }   /* her tip and her story start where every other part of the card starts */
+/* the steps' numbers take the category's colour, as on the site */
+.rcard:has(.tag.plats) { --tint: var(--plats); --tint-ink: var(--plats-ink); }
+.rcard:has(.tag.desserts) { --tint: var(--desserts); --tint-ink: var(--desserts-ink); }
+.rcard:has(.tag.soupes) { --tint: var(--soupes); --tint-ink: var(--soupes-ink); }
+.rc .steps > li { grid-template-columns: 30px 1fr; padding: 5px 0; }
+.rc .steps > li::before { width: 30px; height: 30px; margin-top: -2px; background: var(--tint, var(--bg)); color: var(--tint-ink, var(--ink)); }
+/* its foot */
+.rcard > .rc:last-child:not(:first-child) { background: var(--foot, var(--paper)); }
+.rcard > .rc:last-child::before { right: 0; left: 0; }
+.rc-acts { margin-top: 12px; }
+/* a card a newer one has replaced lies flat on the page: its name and its line, no longer an object to act on */
+.rcard.folded { background: none; box-shadow: none; }
+.rcard.folded > .rc:last-child { background: none; }
+.rcard.folded > .rc:last-child::before { content: none; }
+.rcard.folded > .rc:first-child { padding-bottom: 0; }
+.rcard.folded > .rc:last-child { padding-top: 4px; }
+
+/* a touch is answered where it is made; nothing else moves. The ground under her finger is src/touch.css's, the same in
+   her kitchen and on her site, which comes after this sheet (her-page.ts). Below, only what it does not
+   know: the controls that are dark with a white sign, which would lose it on that pale ground, get lighter by the
+   figure of its own dark button, and stay dark; of the cross on a photo, only its disc does. */
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .photo-btn, .mic, .send, .to-end { transition: transform .12s ease-out, background-color .15s, color .15s; }
+  .btn:active, .photo-btn:active, .mic:active, .send:active, .to-end:active { transform: scale(.97); }
+}
+button.send.ready:is(:active, .going):not(:disabled), button.about-x:is(:active, .going):not(:disabled) { background-color: color-mix(in srgb, var(--main) 78%, white) !important; }
+button.unpick:is(:active, .going):not(:disabled) { background-color: transparent !important; }
+.unpick:active > svg { background: color-mix(in srgb, var(--main) 78%, white); }
+
+/* the look's card holds nothing in its foot but its two buttons */
+.lcard .rc > .rc-acts:first-child { margin-top: 0; }
+
+/* the box: a line above her words is the card's own top, from corner to corner, not a strip laid across it; the photos
+   she has chosen start where her words start */
+.band .notice { margin: -12px -20px 12px; padding: 12px 20px 10px; border-radius: 27px 27px 0 0; }
+.band .tray { padding: 8px 0 12px; }
+
+/* ==========================================================================================
+   The clarity (after the blind panel): the words and the states of the « ease » pass in this finish.
+   ========================================================================================== */
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: pre; }
+
+/* ---------- the box: three words, one strong outline ----------
+   « Photo » has a light outline, « Parler » the strong one, « Envoyer » none: a pale ground while there is nothing to
+   send, near-black once there is. On an iPhone the three share the line, from the first letter of her words to their
+   right edge; on a wider window « Photo » stands at the left, the two others at the right. */
+.band-row { gap: 8px; margin-top: 10px; }
+.photo-btn, .mic, .send {
+  display: flex; align-items: center; justify-content: center; gap: 6px; flex: 1 1 auto; width: auto; height: auto; min-height: 50px;
+  padding: 0 6px; border-radius: 25px; font-size: 17px; line-height: 1.2; font-weight: 600; white-space: nowrap;
+}
+.photo-btn svg, .mic svg, .send svg { flex: none; width: 21px; height: 21px; }
+.mic[hidden] { display: none; }
+.band-row .acts { display: contents; }
+.mic .stop { flex: none; width: 17px; height: 17px; margin: 2px; }
+.mic .say-stop, .mic.on .say-mic { display: none; }
+.mic.on .say-stop { display: inline; }
+.mic.on::after { inset: -6px; border-radius: 31px; }
+.send, .send:disabled { background: var(--bg); box-shadow: none; color: var(--chev); }
+.send.ready { background: var(--main); color: #fff; }
+.band-row .send svg { display: none; }   /* the word alone, at every width */
+@media (max-width: 699px) {
+  .size-tres-grand .photo-btn, .size-tres-grand .mic { flex-direction: column; gap: 0; }   /* the largest text: the sign over its word */
+  .size-tres-grand :is(.photo-btn, .mic, .send) { min-height: 62px; }
+}
+@media (max-width: 380px) {
+  .band-row { gap: 6px; }
+  .size-grand .photo-btn, .size-grand .mic { flex-direction: column; gap: 0; }
+  .size-grand :is(.photo-btn, .mic, .send) { min-height: 62px; }
+}
+@media (min-width: 700px) {
+  .band-row .acts { display: flex; gap: 10px; }
+  .photo-btn, .mic, .send { flex: none; gap: 8px; padding: 0 20px; font-size: 18px; }
+  .photo-btn { padding: 0 18px 0 16px; }
+}
+/* Past its five lines, the TOP of her words melts into the card (design/look.md, « A line of her words is never cut
+   through its letters ») — and only the top: the line she is writing is at the foot, and a mask there hid it from the
+   sixth line on. The page sets `more` only while her caret is at the end. */
+.band .composer textarea.more {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 8px, #000 14px);
+  mask-image: linear-gradient(to bottom, transparent 8px, #000 14px);
+}
+
+/* ---------- the way back to the end: a strip of its own between the thread and the box, never over a word ---------- */
+.to-end {
+  position: static; flex: none; align-self: center; display: inline-flex; align-items: center; gap: 8px; width: auto; height: 48px; margin: 6px 0 0;
+  padding: 0 20px 0 16px; border-radius: 24px; font-size: 17px; line-height: 1; font-weight: 600; box-shadow: var(--shadow);
+}
+.to-end svg { width: 20px; height: 20px; }
+.kb .to-end { display: none; }   /* the keyboard leaves the thread too little to give any away; her list lies over it and takes nothing */
+
+/* ---------- « À compléter » ---------- */
+.todo-n {
+  display: grid; place-items: center; min-width: 28px; height: 28px; padding: 0 8px; border-radius: 14px; background: var(--hers);
+  font-size: 17px; line-height: 1; font-variant-numeric: tabular-nums;
+}
+.todo-item { min-height: 56px; padding: 9px var(--right) 9px var(--left); line-height: 1.3; }   /* its words, the lines between and the arrows on the edges of its heading; the touch from side to side */
+.todo-item > span { position: relative; }
+.todo-lack { display: block; margin-top: 1px; font-size: 17px; color: var(--muted); }
+.todo-lack::first-letter { text-transform: uppercase; }
+/* a long list scrolls inside, cut through a row by the page so that it is seen to go on; « Fermer » and the box never leave the screen */
+.todo-open > .group { max-height: max(122px, calc(100dvh - var(--kb, 0px) - 440px)); overflow-y: auto; overscroll-behavior: contain; border-bottom: 1px solid var(--rule); }
+/* …the keyboard come up after it was opened, too: « !important », because the script writes the list's height on the element itself then, and not again */
+.kb .todo-open > .group { max-height: max(122px, calc(100dvh - var(--kb, 0px) - 440px)) !important; }
+.todo-open { padding-bottom: 14px; }
+.todo .btn.wide { margin-top: 14px; }
+
+/* ---------- the card: where the recipe stands, said at its top ---------- */
+.rc-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-bottom: 6px; }
+.rc-tag {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 30px; padding: 2px 13px; border-radius: 999px;
+  background: var(--hers); color: var(--ink); font-size: 17px; line-height: 1.2; font-weight: 600; white-space: nowrap;
+}
+.rc-tag.live { background: var(--soupes); color: var(--soupes-ink); }
+.rc-tag.live::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.rcard > .rc:first-child { padding-top: 12px; }   /* 14 → 12 */
+.rc-state { color: var(--ink); }
+.rc-state b { overflow-wrap: anywhere; } /* the recipe's title begins the line above the buttons */
+
+/* ---------- a photo that did not pass: a flat place with a broken picture in it — nothing to touch, nothing to wait for ---------- */
+.frame, .me.shot1 > .frame { border: 0; background: var(--hers); color: var(--muted); align-content: center; gap: 5px; }
+.frame::before {
+  content: ""; width: 32px; height: 32px; opacity: .8;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2345484e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.5 4.5h-6A2.5 2.5 0 0 0 3 7v10a2.5 2.5 0 0 0 2.5 2.5H9l1.6-4-2.4-3.2 3.2-3.6z'/%3E%3Cpath d='M15.5 4.5h3A2.5 2.5 0 0 1 21 7v10a2.5 2.5 0 0 1-2.5 2.5h-5.8l1.6-4-2.4-3.2 3.2-3.6z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.me.shot1 > .frame { height: 104px; }
+
+/* ---------- photos: the dots on a small dark ground, the edge of the next one in view, a page of a notebook on her tint ---------- */
+.dots { right: auto; left: 50%; bottom: 10px; gap: 7px; padding: 7px 10px; border-radius: 99px; background: rgb(0 0 0 / .5); transform: translateX(-50%); }
+.dots > i { width: 8px; height: 8px; background: rgb(255 255 255 / .5); box-shadow: none; }
+.strip { gap: 4px; }
+.strip > img:not(:only-child) { flex-basis: calc(100% - 26px); width: calc(100% - 26px); }
+.photos { background: var(--hers); }
+.strip > img.paper { padding: 14px; filter: drop-shadow(0 2px 6px rgb(0 0 0 / .18)); }
+/* a pale page or plate of hers never melts into the ground */
+.me.shots > img:not(:focus-visible), .me.shot1 > img:not(:focus-visible) { outline: 1px solid rgb(0 0 0 / .1); outline-offset: -1px; }
+/* whatever the rows' heights, a soft shade at the list's foot while there is more under it — the white that covers it
+   scrolls with the rows, so it is gone at the last one */
+.todo-open > .group {
+  background: linear-gradient(var(--paper), var(--paper)) bottom / 100% 20px no-repeat local, linear-gradient(to top, rgb(0 0 0 / .13), transparent) bottom / 100% 16px no-repeat scroll, var(--paper);
+}
+
+/* ---------- the last pass ---------- */
+:root { --entrees: #e4ecfa; --entrees-ink: #234a96; --live: #b3261e; --live-wash: #fbebe9; }
+.tag.entrees { background: var(--entrees); color: var(--entrees-ink); }
+.rcard:has(.tag.entrees) { --tint: var(--entrees); --tint-ink: var(--entrees-ink); }
+
+/* her chosen photos: each « × » lies inside its own photo — a 27 px disc ringed in white, its 48 px of touch inside the tile too, so no
+   two touch areas ever meet. Five tiles fit the line of her words. */
+.band .tray { gap: 9px; padding: 4px 0 10px; }
+.tile, .tile > img { width: 58px; height: 58px; }
+.tile > img { border-radius: 12px; }
+.tile.going::before { border-radius: 12px; }
+.ring { top: 17px; left: 17px; }
+.unpick { top: 0; right: 0; place-items: start end; padding: 2px; }
+.unpick > svg { width: 27px; height: 27px; padding: 8px; box-shadow: 0 0 0 2px #fff; }
+@media (max-width: 380px) {
+  .tile, .tile > img { width: 54px; height: 54px; }
+  .ring { top: 15px; left: 15px; }
+}
+@media (max-width: 359px) { /* five of them, the last one's cross on the glass */
+  .band .tray { gap: 3px; }
+  .tile, .tile > img { width: 48px; height: 48px; }
+  .ring { top: 12px; left: 12px; }
+}
+
+/* it listens: the box itself says so — its outline and a mark beside « Je t'écoute… » in a calm red that nothing else
+   here wears. « Arrêter » is red on a pale wash, never the near-black of « Publier ». The mark breathes; under reduced
+   motion it is still, and as plain. (A pulse, not a sound level: the level would need the microphone a second time.) */
+.band > .boxcard:has(.mic.on), .band > .boxcard:focus-within:has(.mic.on) { border-color: var(--live); box-shadow: 0 0 0 1px var(--live), var(--box-shadow); }
+.band .composer { position: relative; }
+.boxcard:has(.mic.on) .composer textarea { padding-left: 28px; }
+.boxcard:has(.mic.on) .composer textarea::placeholder { color: var(--ink); font-weight: 600; }
+.boxcard:has(.mic.on) .composer::before, .boxcard:has(.mic.on) .composer::after {
+  content: ""; position: absolute; left: 2px; top: calc(10px + 13.3px * var(--type, 1) - 7px); width: 14px; height: 14px; border-radius: 50%; background: var(--live);
+}
+.boxcard:has(.mic.on) .composer::after { opacity: .3; animation: live-breathe 1.8s ease-out infinite; }
+@keyframes live-breathe { from { transform: scale(1); opacity: .45; } to { transform: scale(2); opacity: 0; } }
+.mic.on { background: var(--live-wash); border-color: var(--live); color: var(--live); }
+.mic.on .stop { background: var(--live); }
+.mic.on::after { content: none; }
+@media (prefers-reduced-motion: reduce) { .boxcard:has(.mic.on) .composer::after { animation: none; transform: scale(1.6); opacity: .22; } }
+
+/* a standing photo on her card: 260 px at most on an iPhone, so that its name stays in view with it */
+@media (max-width: 699px) { .rcard .strip { width: 100%; max-height: 240px; } }
+
+
+/* the smallest iPhones (375 px wide, less than 700 px tall): the box a little closer */
+@media (max-width: 380px) and (max-height: 700px) {
+  .band { padding-top: 6px; padding-bottom: calc(6px + var(--safe-bottom, env(safe-area-inset-bottom))); }
+  .band > .boxcard { padding: 6px 20px 10px; }
+  .band-row { margin-top: 2px; }
+  .size-normal :is(.photo-btn, .mic, .send) { min-height: 48px; }
+  .band .notice { margin-top: -6px; }
+}
+
+/* ---------- The thumbs under the chat's latest reply (design/decisions.md, v2.48; look.md v2.50) — at the sizes of the
+   panel's final version: 19 px to read, 17 px for what is secondary, 48 px to touch ---------- */
+.flow > li.avis { align-items: stretch; margin-top: -8px; }
+.avis-row { display: flex; align-items: center; gap: 8px; margin-left: -12px; }   /* the glyphs on the shared left edge, their touch reaching out */
+.thumb {
+  flex: none; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted);
+}
+/* the drawing only: 28 px and a line of 2.25, in the muted ink it already had; what she touches stays 48 px */
+.thumb svg { position: relative; left: 2px;   /* its ink level with the text's left edge, at 20 px: the glyph moves inside its 48 px, not the touch */
+  width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.thumb.down svg { transform: rotate(180deg); }
+.thumb.given { background: var(--hers); color: var(--ink); }   /* a pale disc behind the filled glyph. No green, no red */
+.thumb.given svg { fill: currentColor; }
+.avis-line { font-size: 17px; line-height: 1.4; color: var(--muted); }
+.avis-why { margin-top: 8px; border-radius: 20px; background: var(--paper); border: 1px solid var(--rule); box-shadow: var(--shadow); overflow: hidden; }
+.avis-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 8px 0 18px; }
+.avis-ask { font-size: 19px; line-height: 1.3; font-weight: 600; }
+.avis-close { min-height: 48px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--link); font-size: 18px; font-weight: 600; }
+.avis-choice {
+  display: flex; align-items: center; width: 100%; min-height: 54px; padding: 8px 18px; border: 0; border-top: 1px solid var(--rule);
+  background: none; color: var(--ink); font-size: 19px; line-height: 1.35; text-align: left;
+}
+.avis-choice:focus-visible, .avis-close:focus-visible { outline-offset: -3px; }
+
+
+/* A card's quiet line is touchable: the question, with the microphone's small glyph at its left — a touch does
+   what « Parler » does. Quiet still: muted words, no outline of its own; 48 px to touch. */
+button.rc-gap {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; margin: 0 0 8px; padding: 4px 0;
+  border: 0; border-radius: 12px; background: none; color: var(--muted); font: inherit; font-size: 17px; line-height: 1.4; text-align: left;
+}
+.rc-gap-mic { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* « Mes souhaits »: a row of « Menu » since v2.136.
+   Its page: four groups; a wish is one short line and its day, opened on her own words; a hair line between two. */
+/* A page that scrolls as pages do: her kitchen's own frame — the screen's height, nothing past it — is not
+   this one's, or the wishes below the fold, and the words to touch on them, could never be reached. */
+body.elle.souhaits { height: auto; overflow: visible; overflow-x: clip; }
+body.souhaits .shell { display: block; height: auto; min-height: 100dvh; }
+/* and its bar stays, « Menu » in it, while the page goes by (design/product.md); under the demo's band where there is one */
+body.souhaits .ehead { position: sticky; top: var(--demo-band, 0px); }
+.wishes { max-width: 720px; margin: 0 auto; padding: 8px var(--right) calc(32px + env(safe-area-inset-bottom)) var(--left); }
+.w-group { margin-top: 20px; }
+.w-group h2 { margin: 0; font-family: var(--book); font-size: 22px; line-height: 1.2; font-weight: 600; }
+.w-group.w-old { margin-top: 8px; }   /* its row is 48 px to touch and brings the rest: to the eye, the same space as above the others */
+.w-group.w-look { padding: 16px; border-radius: 20px; background: var(--hers); }
+.w-list { list-style: none; margin: 0; padding: 0; }
+.w-list > li { padding: 4px 0; }
+.w-list > li + li { border-top: 1px solid var(--rule); }
+/* the whole closed row is the summary: the short line, its day under it, and at the right the small arrow */
+.w-list summary, .w-old > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; column-gap: 14px; min-height: 48px; padding: 8px 0; border-radius: 4px; list-style: none; cursor: pointer; }
+.w-list summary::-webkit-details-marker, .w-old > summary::-webkit-details-marker { display: none; }
+.w-list summary::after, .w-old > summary::after { content: ""; grid-column: 2; grid-row: 1 / span 2; width: 9px; height: 9px; margin: -4px 4px 0 0; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.w-list details[open] > summary::after, .w-old[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
+/* after her touch the page comes back on that wish: clear of the bar, which stays */
+.w-list details { scroll-margin-top: calc(72px + var(--demo-band, 0px) + env(safe-area-inset-top)); }
+/* on a narrow phone with larger text, « Menu », its number and the title take two lines: a bar of 93 px, not 60 */
+@media (max-width: 380px) { :is(.size-grand, .size-tres-grand) .w-list details { scroll-margin-top: calc(105px + var(--demo-band, 0px) + env(safe-area-inset-top)); } }
+.w-line { grid-column: 1; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; font-size: 19px; line-height: 1.3; font-weight: 600; color: var(--ink); }
+.w-list details[open] > summary > .w-line { display: block; }
+.w-day { grid-column: 1; margin-top: 2px; font-size: 17px; line-height: 1.35; color: var(--muted); }
+.w-said { margin: 6px 0 8px; padding-left: 14px; border-left: 2px solid var(--rule); font-size: 18px; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+.w-see { margin: 4px 0 8px; }
+/* the soft box ends 16 px under its last button, as it begins above its heading */
+.w-group.w-look li:last-child { padding-bottom: 0; }
+.w-group.w-look li:last-child > .w-see { margin-bottom: 0; }
+/* the quiet words to touch inside an open row — « Je n'en veux plus », « Finalement, je le veux »: words,
+   underlined, 48 px to touch, never broken, never shrunk. */
+.w-form { margin: 0; }
+.w-act { min-height: 48px; margin: 0; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 17px; white-space: nowrap; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.w-act:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 4px; }
+.w-empty { margin: 24px 0; color: var(--muted); line-height: 1.4; }
+/* « Mes souvenirs », in the same frame: each memory whole, never folded, her words the first thing of its row. */
+.souvenirs .wishes { overflow-wrap: anywhere; }
+.m-lead, .m-how { margin: 12px 0 0; line-height: 1.4; }
+.m-how { margin-top: 24px; }
+.souvenirs .w-list > li { padding: 10px 0 4px; }
+.souvenirs .w-said { margin: 0 0 8px; }
+.w-old > h3 { margin: 14px 0 0; font-size: 19px; line-height: 1.3; font-weight: 700; }
+.souvenirs :is(.w-group, .w-list > li) { scroll-margin-top: calc(72px + var(--demo-band, 0px) + env(safe-area-inset-top)); }
+@media (max-width: 380px) { :is(.size-grand, .size-tres-grand).souvenirs :is(.w-group, .w-list > li) { scroll-margin-top: calc(105px + var(--demo-band, 0px) + env(safe-area-inset-top)); } }
+/* On the recipe's card in her chat: the line above « Publier », and the quiet way to the page. */
+.m-public { margin-top: 10px; font-size: 17px; line-height: 1.4; font-weight: 600; color: var(--ink); text-wrap: pretty; }
+.m-of { margin-top: 8px; }
+.m-of a { display: inline-flex; align-items: center; min-height: 48px; font-size: 17px; line-height: 1.4; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+/* ---------- the Chrome pass's second batch ---------- */
+/* (1) « Corriger »'s line: her recipe's own title in a small quiet tag above it */
+.them > .about { display: table; max-width: 100%; margin: 0 0 8px; padding: 3px 10px; border-radius: 999px; background: var(--press); color: var(--muted); font-size: 17px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+/* (2) the look's card: heading, preview and both buttons in 520 px at most — the preview 220 px on a phone, 320 px from 700 px up */
+.lframe { height: 220px; }
+.lframe > iframe { width: 100%; height: 220px; transform: none; }   /* the page sets its width to her screen's and scales it (3) */
+@media (min-width: 700px) { .lframe { height: 320px; } }
+/* (6) a published card's three buttons: two share the first row, equal; « Corriger » beneath at its own width, outlined, not stretched */
+.rc-acts.three:not(.one):not(.none) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.rc-acts.three:not(.one):not(.none) > .btn { min-width: 0; padding-left: 14px; padding-right: 14px; }
+.rc-acts.three:not(.one):not(.none) > .btn.under { grid-column: 1 / -1; justify-self: start; min-width: 0; padding-left: 20px; padding-right: 20px; }
+
+/* ---------- page batch 1 ---------- */
+/* (1) the third tag, « Changement à publier »: never shrunk, never cut — at the largest text it takes a line of its own above the title */
+.rc-tag { white-space: nowrap; flex: none; max-width: 100%; }
+.rc-tag.changed { background: var(--tint); color: var(--tint-ink); }
+/* a card that is no longer the one — replaced, or its recipe withdrawn: the quietest of the tags, an outline and muted words */
+.rc-tag.old { background: none; color: var(--muted); box-shadow: inset 0 0 0 1px var(--rule); }
+/* (4) a look she declined: one quiet line on the ground where the card stood */
+li.card.declined { padding: 0 var(--right) 0 var(--left); }
+li.card.declined > .rc-state { margin: 0; color: var(--muted); }
+
+/* ---------- v2.85 ---------- */
+/* the way out of « Corriger »: the title's chip, with a cross at its right end — drawn as the photo tile's (27 px, ringed),
+   its touch area 50 px square (48 on a 375 px phone), reaching outside the chip so the chip stays small */
+/* While it waits — the chip with its cross — it is seen: paper, an outline in the look's accent, her
+   title in ink. Its padding gives up the outline's 2 px, so its height is what it was. An older label, with no cross,
+   keeps the quiet grey above. */
+.them > .about.open { display: inline-flex; align-items: center; gap: 6px; padding: 1px 2px 1px 8px; position: relative; border: 2px solid var(--link); background: var(--paper); color: var(--ink); }
+.about-x { position: relative; flex: none; width: 27px; height: 27px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: var(--ink); color: #fff; box-shadow: 0 0 0 2px #fff; }
+.about-x::after { content: ""; position: absolute; top: 50%; left: 50%; width: 50px; height: 50px; transform: translate(-50%, -50%); }
+.about-x > svg { display: block; width: 27px; height: 27px; padding: 8px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+@media (max-width: 380px) { .about-x::after { width: 48px; height: 48px; } }
+/* one inset under every landing: the fade's 32 px and 12 px more — a card that arrives, « Aller en bas » and « Corriger »
+   all leave the last thing drawn clear of the grey (her box stands under the thread, not over it) */
+.flow { padding-bottom: 44px; }
+.thread { scroll-padding-bottom: 44px; }
+
+/* ---------- v2.89 ---------- */
+/* K6: the recall is one line, touchable — her touch shows that recipe's card */
+.them.recall { min-height: 48px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; }
+.them.recall:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+
+/* ---------- « Belle photo »: three steps, two quiet lines, the (i) ---------- */
+.belle .wishes { padding-top: 20px; line-height: 1.45; overflow-wrap: anywhere; }
+.b-steps { list-style: decimal; margin: 24px 0 0; padding: 0 0 0 1.5em; }
+.b-steps > li + li { margin-top: 24px; }
+.b-steps > li::marker { font-weight: 600; }
+.b-steps .btn { max-width: 100%; margin-top: 12px; padding: 8px 20px; }
+.b-steps .btn[hidden] { display: none; }
+.b-ask { margin: 12px 0; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper); font-size: 17px; white-space: pre-line; -webkit-user-select: text; user-select: text; }
+.b-note { margin-top: 24px; font-size: 17px; color: var(--muted); }
+.b-note + .b-note { margin-top: 8px; }
+.b-tips { margin-top: 16px; }
+.b-tips > summary { display: flex; align-items: center; gap: 10px; min-height: 48px; font-weight: 600; line-height: 1.3; cursor: pointer; list-style: none; }
+.b-tips > summary::-webkit-details-marker { display: none; }
+.b-i { flex: none; display: grid; place-items: center; width: 1.6em; height: 1.6em; border: 2px solid; border-radius: 50%; font-size: 17px; line-height: 1; }
+.b-tips li { margin-top: 10px; }
+
+/* (design/decisions.md) It follows the theme, as the recipe's own page does: the steps' discs and the category's label
+   on the tint of her words, in ink, whatever the category. */
+.rcard .steps > li::before { background: var(--hers); color: var(--ink); }
+.rcard .tag { background: var(--hers); color: var(--ink); }
+/* A mark of state has one colour for its state, the same on every dish: what waits for her — « Changement à publier »,
+   is amber; « Sur ton site » stays green, « Brouillon » as it is. It took the category's tint, which only four
+   categories set: on any other dish it had no ground at all. */
+.rc-tag.changed { background: var(--plats); color: var(--plats-ink); }
+
+/* ---------- « À compléter »: its list under the bar, opened by the menu's first row (design/product.md, v2.152) ---------- */
+:root { --book: ui-serif, Georgia, "Times New Roman", serif; }
+.hbar > .todo { flex: none; margin: 0; border: 0; border-radius: 12px; box-shadow: none; background: none; overflow: visible; }
+.hbar > .todo[hidden] { display: none; }
+.todo > summary[hidden] { display: none; }
+#todo-title { margin: 14px 0 10px; font-family: var(--book); font-size: 22px; line-height: 1.25; font-weight: 600; }
+/* open, her list lies over the thread, under the line: the line does not move, the thread does not either; and over
+   « Aller en bas », which keeps its place in the page */
+.ehead:has(.todo[open]) { z-index: 4; }
+.hbar .todo-open {
+  position: absolute; top: 100%; right: 0; left: 0; padding: 0 var(--right) 14px var(--left); border-top: 0;
+  background: var(--paper); border-bottom: 1px solid var(--rule); box-shadow: var(--shadow);
+}
+.hbar .todo-open > .group { margin: 0 calc(-1 * var(--right)) 0 calc(-1 * var(--left)); max-height: max(122px, calc(100dvh - var(--kb, 0px) - 300px)); }
+/* the keyboard come up after the list: « !important » because the script writes the list's height on the element itself
+   when it opens, and does not write it again */
+.kb .hbar .todo-open > .group { max-height: max(122px, calc(100dvh - var(--kb, 0px) - 300px)) !important; }
+
+/* ---------- a touch on « À compléter »: the question held above her box, the part it asks for marked on the card ---------- */
+.asking { margin: 0 0 8px; padding: 0 0 10px; border-bottom: 1px solid var(--rule); }
+.asking[hidden] { display: none; }
+.asking-about { display: flex; }
+.asking .about { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; margin: 0 0 6px; padding: 1px 2px 1px 8px; position: relative; border: 2px solid var(--link); border-radius: 18px; background: var(--paper); color: var(--ink); font-size: 17px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+/* the recipe's name, touched: its card. Underlined; 44 px of touch at least, both its lines, to 8 px before the cross as drawn */
+.about-see { position: relative; min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 4px; background: none; text-align: left; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 3px; }
+.about-see::after { content: ""; position: absolute; top: 50%; left: -8px; right: 2px; height: max(100%, 44px); transform: translateY(-50%); }
+.asking-words { font-size: 18px; line-height: 1.4; color: var(--ink); overflow-wrap: anywhere; text-wrap: pretty; }
+.rc-lack { font-size: 18px; line-height: 1.4; }
+.rc .rc-figure { background: var(--doubt); border-radius: 4px; box-shadow: 0 0 0 3px var(--doubt); }
+.rc-figure .doubt { background: none; padding: 0; }
+/* held until the answer: both are disabled meanwhile, which the touch's own rule leaves out */
+.todo-item.going, .rc-acts .btn.going, .btn.retry.going { background: var(--touch, var(--press)); }
+.rc-acts .btn.main.going { background: color-mix(in srgb, var(--main) 78%, white); }
+.todo-lack.ready { color: var(--ink); font-weight: 600; }
+.left, .older { margin: 0; border: 0; background: none; font-family: inherit; text-align: left; min-height: 48px; padding: 6px 0; font-size: 17px; line-height: 1.4; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- her page about her agent (design/product.md) ---------- */
+/* Sizes of type are written apart from their weight: `scaled` (dress.ts) reads « font-size », and not a size inside « font: 600 … ». */
+.agent .wishes { padding-top: 12px; line-height: 1.46; overflow-wrap: anywhere; }
+.agent .wishes :is(h1, h2, h3, p, ol, ul, dl, dd, blockquote, figure) { margin: 0; }
+.agent .wishes :is(ol, ul) { padding: 0; list-style: none; }
+.agent .wishes h1 { font-family: var(--book); font-size: 34px; line-height: 1.1; font-weight: 600; text-wrap: balance; margin-bottom: 14px; }
+.agent .wishes h2 { font-family: var(--book); font-size: 26px; line-height: 1.16; font-weight: 600; text-wrap: balance; margin-bottom: 14px; }
+.agent .wishes h3, .agent .wishes dt { font-size: 19px; line-height: 1.35; font-weight: 600; }
+.agent .wishes h3 { margin-bottom: 4px; }
+.agent .wishes section { margin-top: 34px; }
+.agent .wishes p + p { margin-top: 10px; }
+.a-says { width: fit-content; max-width: 94%; margin: 0 0 18px auto !important; padding: 12px 16px; border-radius: 20px; background: var(--hers); }
+.a-pair { display: grid; gap: 16px; }
+.a-pair > div { padding-left: 14px; border-left: 3px solid var(--rule); }
+.a-pair > div + div { border-color: var(--muted); }
+.a-box { padding: 20px 16px 22px; border-radius: var(--r); background: var(--paper); }
+.a-box li { position: relative; display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 11px; }
+.a-box li + li { margin-top: 21px; }
+.a-box li:not(:last-child)::before { content: ""; position: absolute; top: 38px; bottom: -21px; left: 18px; border-left: 2px solid var(--hers); }
+.a-n { display: grid; place-items: center; align-self: start; height: 38px; border-radius: 50%; background: var(--hers); font-weight: 600; }
+.a-box li > div { padding-top: 5px; }
+.a-box .a-says { margin: 8px 0 10px auto !important; }
+.agent .wishes figure { margin-top: 12px; padding: 12px 0; border: solid var(--rule); border-width: 1px 0; }
+.a-box figcaption { font-family: var(--book); font-size: 21px; line-height: 1.22; font-weight: 600; margin-bottom: 6px; }
+.a-box mark { padding: 1px 4px; border-radius: 4px; background: var(--hers); color: var(--ink); font-weight: 600; }
+.a-lines > * { padding: 13px 0; border-top: 1px solid var(--rule); }
+.agent .wishes .btn { margin-top: 16px; }
+.agent .wishes dd { margin-top: 3px; color: var(--muted); }
+.a-out { display: flex; align-items: center; min-height: 48px; margin-top: 6px; }
+.a-hers { padding: 20px; border-radius: var(--r); background: var(--hers); }
+@media (min-width: 640px) { .a-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; } .a-box { padding: 28px; } }
+
+/* ---------- « Quoi de neuf ? » (design/decisions.md): one card a day; no colour and no icon tells the three
+   kinds, the word does. Its colour is the living dress's card where she wears it. ---------- */
+.nouveautes .wishes { padding-top: 16px; line-height: 1.45; overflow-wrap: anywhere; }
+.nouveautes .wishes :is(h2, h3, p) { margin: 0; }
+.nouveautes .n-day { padding: 18px; border-radius: 26px; background: var(--carte, var(--hers)); }
+.nouveautes .n-day + .n-day { margin-top: 14px; }
+.nouveautes .n-day > h2 { font-family: var(--book); font-size: 27px; line-height: 1.2; font-weight: 600; }
+.nouveautes .n-day > h3 { margin-top: 14px; font-size: 17px; font-weight: 700; }
+.nouveautes .n-day > h3 + p { margin-top: 4px; }
+.nouveautes .n-day > p + p { margin-top: 12px; }
+.nouveautes .n-day > p.n-see { margin-top: 0; }
+.n-see a { display: inline-flex; align-items: center; min-width: 48px; min-height: 48px; color: var(--link); font-weight: 700; text-underline-offset: 3px; }
+@media (max-width: 359px) { .nouveautes .n-day { padding: 16px 14px; } }
+
+/* ---------- « Mes vidéos » (design/product.md): a film is one block, drawn at its own shape before anything of it has
+   come, as wide as the text and never taller than 70 % of the screen — of the smallest the browser's own bars leave, so
+   that it does not change size as she scrolls ---------- */
+.videos .wishes { padding-top: 20px; line-height: 1.45; overflow-wrap: anywhere; }
+.v-film { scroll-margin-top: 96px; } /* « Voir », from « Quoi de neuf ? »: the film under the bar, not behind it */
+.v-film + .v-film { margin-top: 44px; }
+.v-film > h2 { margin: 0 0 14px; font-family: var(--book); font-size: 26px; line-height: 1.16; font-weight: 600; text-wrap: balance; }
+.v-film > video { display: block; width: min(100%, 70vh * var(--w) / var(--h)); width: min(100%, 70svh * var(--w) / var(--h)); height: auto; aspect-ratio: var(--w) / var(--h); margin: 0 auto; border-radius: var(--r); background: var(--rule); }
+.v-fail:not(:empty) { margin-top: 14px; font-weight: 600; }
+.v-long { margin-top: 10px; font-size: 17px; color: var(--muted); }
+.v-words { margin-top: 2px; }
+.v-words > summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 48px; padding: 8px 0; border-radius: 4px; font-weight: 600; line-height: 1.3; list-style: none; cursor: pointer; }
+.v-words > summary::-webkit-details-marker { display: none; }
+.v-words > summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -4px 4px 0 0; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.v-words[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.v-words > p { margin-top: 10px; }
+
+/* ---------- how to speak, above her box where « Parler » is not drawn: in ink, level with the thread's
+   text, 8 px above the box; her box keeps one line, its hint grey at 20 px ---------- */
+.band > .speak { margin: 0 0 8px; padding: 0 calc(var(--right) - 12px) 0 calc(var(--left) - 12px); color: var(--ink); font-size: 17px; line-height: 1.35; }
+.band .composer textarea::placeholder { font-size: 20px; }
+/* no room above the keyboard for two lines of hers (`roomFor`): the box's blanks give way first, then its buttons' spare height, her bar's second row and the line on five photos */
+#box.closer { padding-top: 2px; padding-bottom: 2px; }
+#box.closer > .boxcard { padding-top: 4px; padding-bottom: 2px; }
+#box.closer .notice { margin: -4px -20px 4px; padding: 6px 20px 4px; }
+#box.closer .asking { margin-bottom: 2px; padding-bottom: 4px; }
+#box.closer .about { margin-bottom: 2px; }
+#box.closer .tray { padding: 2px 0; }
+#box.closer .band-row { margin: 0 0 4px; }
+#box.closest :is(.photo-btn, .mic, .send) { min-height: 50px; line-height: 1.1; }
+#box.closest .notice.quiet { display: none; }
+#box.closest :is(.about, .about-see) > span:not(.unseen) { display: block; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* a fault told over what she is answering, with a photo, on the smallest screen: the question's words, then its label, for her one line and the buttons */
+#box.wordless .asking-words, #box.nameless .asking { display: none; }
+#box.wordless .about { margin-bottom: 0; }
+.shell:has(#box.closest) .hbar { flex-wrap: nowrap; }
+.shell:has(#box.closest) .hbar > h1 { min-width: 0; overflow: hidden; font-size: 16px; white-space: nowrap; text-overflow: ellipsis; }
+
+/* ---------- small gains on her side ---------- */
+/* C. the doubtful figure, answered under it: on the same amber, outlined; « Publier » stays the card's one dark button */
+.rc :is(.rc-list, .steps) > li:has(> .doubt-say) { margin: 4px -10px; padding: 8px 10px 12px; border-radius: 12px; background: var(--doubt); }
+.rc-list > li:has(> .doubt-say) .doubt { background: none; padding: 0; }
+.rc :is(.rc-list, .steps) > li.rc-figure:has(> .doubt-say) { box-shadow: 0 0 0 2px var(--ink); }
+.steps > li > .doubt-say { grid-column: 1 / -1; } /* under the number and the words */
+.btn.doubt-say { display: flex; align-items: center; justify-content: center; width: 100%; height: auto; min-height: 48px; margin-top: 8px; padding: 8px 14px; background: var(--paper); border-color: var(--ink); color: var(--ink); text-align: center; text-wrap: balance; }
+/* D. « La retirer de ton site », set apart: a hairline, then underlined words, never a button beside the two others */
+.takeoff { margin-top: 20px; border-top: 1px solid var(--rule); padding-top: 6px; }
+.takeoff > button { display: inline-flex; align-items: center; min-height: 48px; margin: 0; padding: 0; border: 0; background: none; font-family: inherit; font-size: 17px; line-height: 1.4; text-align: left; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+/* E. a photo's second line, under the first */
+.wait-kept { margin-top: 8px; color: var(--muted); font-size: 17px; line-height: 1.4; text-wrap: pretty; }
+
+/* ---------- a wish her agent offers to note: the question, the wish in one line, her three answers ---------- */
+.w-ask .rc-kicker { color: var(--ink); font-weight: 700; }
+.w-wish { margin-top: 4px; font-size: 21px; line-height: 1.2; font-weight: 800; text-wrap: balance; overflow-wrap: anywhere; }
+.w-ask .rc-acts { display: flex; flex-wrap: wrap; }
+.w-ask .rc-acts > .btn { flex: 1 1 auto; min-height: 48px; padding-right: 14px; padding-left: 14px; }
+.w-ask .rc-acts > .btn.main { flex-basis: 100%; min-height: 52px; }
+.w-ask .rc-state { margin-top: 10px; }

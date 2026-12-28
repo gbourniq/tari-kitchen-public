@@ -1,0 +1,78 @@
+/* Search, its look, all of it (design/decisions.md, part D; the outside expert's design). Change it here:
+   the first block holds what is most likely to be moved, and no other sheet knows of this screen. Sizes of type are
+   written before `--type`, like all of hers. Colours are the look's own (--bg, --paper, --link…), honey excepted. */
+
+.shell {
+  --find-honey: #ffdf92; --find-under: #a8740b; --find-letters: #17181a;   /* the word found, everywhere the same */
+  --find-field: 52px;       /* the field's height */
+  --find-side: 10px;        /* a row's pressed ground, past its words on each side */
+  --find-apart: 28px;       /* between « Recettes » and « Messages » */
+}
+
+/* ---------- the bar: « Menu » and the name where they are, one touch at the right ---------- */
+/* Out of the row, so that a narrow bar never sends it alone to a second line; the row keeps its width free. */
+.hbar:has(> .find-acts) { padding-right: calc(max(10px, env(safe-area-inset-right)) + 48px); }
+.find-acts { position: absolute; top: calc(6px + var(--safe-top, env(safe-area-inset-top))); right: max(10px, env(safe-area-inset-right)); display: flex; }
+.find-acts > button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 48px; min-height: 48px; padding: 0 10px; border: 0; border-radius: 12px;
+  background: none; color: var(--link); font: inherit; font-size: 18px; line-height: 1.2; font-weight: 600; white-space: nowrap;
+}
+#find-open { padding: 0; }
+.find-glyph { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+#find-back > svg { flex: none; width: 10px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.ehead[data-find="screen"] .hbar { padding-right: calc(max(10px, env(safe-area-inset-right)) + 76px * var(--type, 1) + 14px); }
+.ehead[data-find="shown"] .hbar { padding-right: calc(max(10px, env(safe-area-inset-right)) + 104px * var(--type, 1) + 26px); }
+/* a phone upright has no room for three: the chat's name leaves the eye, not the screen reader */
+@media (max-width: 480px) { .ehead[data-find="shown"] .hbar > h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+
+/* ---------- the cover: from under the bar to the keyboard; the field stays, the results go under it ---------- */
+.find { position: absolute; z-index: 3; top: var(--find-top, 60px); right: 0; bottom: var(--kb, 0px); left: 0; display: flex; flex-direction: column; background: var(--bg); }
+.find-top { flex: none; padding: 12px var(--right) 0 var(--left); }
+.find-box {
+  display: flex; align-items: center; gap: 10px; height: var(--find-field); padding: 0 2px 0 15px;
+  border: 1px solid var(--box-edge, var(--edge)); border-radius: calc(var(--find-field) / 2); background: var(--paper); color: var(--muted);
+}
+.find-box > input {
+  flex: 1 1 auto; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; outline: none; background: none; -webkit-appearance: none; appearance: none;
+  color: var(--ink); font: inherit; font-size: 19px;
+}
+.find-box > input::placeholder { color: var(--muted); opacity: 1; }
+.find-box > input::-webkit-search-cancel-button { display: none; -webkit-appearance: none; }
+:where(html:not(.hands)) .find-box:focus-within { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.find-box > button { flex: none; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); }
+.find-box > button > svg { width: 20px; height: 20px; }
+/* its line is kept when it says nothing: the results never move under her finger */
+.find-wait { min-height: 26px; padding: 3px 0 0 16px; font-size: 17px; line-height: 23px; color: var(--muted); }
+.find-out { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0 var(--right) calc(28px + var(--safe-bottom, env(safe-area-inset-bottom))) var(--left); }
+
+/* ---------- a sentence in the place of the results ---------- */
+.find-say { margin-top: 14px; font-family: var(--book); font-size: 23px; line-height: 1.25; font-weight: 600; text-wrap: balance; }
+.find-how { margin-top: 8px; font-size: 18px; line-height: 1.4; color: var(--muted); text-wrap: pretty; }
+.find-out > .btn { margin-top: 16px; }
+
+/* ---------- the results: no box, a fine line between two rows, one chevron, the whole row to touch ---------- */
+.find-group + .find-group { margin-top: var(--find-apart); }
+.find-group > h2 { margin: 6px 0 4px; font-family: var(--book); font-size: 23px; line-height: 1.25; font-weight: 600; }
+.find-group li + li { border-top: 1px solid var(--rule); }
+.find-row {
+  display: flex; align-items: center; gap: 14px; box-sizing: border-box; width: calc(100% + 2 * var(--find-side)); min-height: 56px; margin: 0 calc(-1 * var(--find-side)); padding: 12px var(--find-side);
+  border: 0; border-radius: 12px; background: none; color: var(--ink); font: inherit; font-size: 18px; line-height: 1.4; text-align: left; text-decoration: none;
+}
+.find-row:not(.still)::after { content: ""; flex: none; width: 10px; height: 10px; margin-right: 3px; border: solid var(--chev, var(--muted)); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.find-text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.find-title { display: block; font-family: var(--book); font-size: 21px; line-height: 1.25; font-weight: 600; }
+.find-title + .find-line { margin-top: 3px; }
+.find-line { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+:is(.size-grand, .size-tres-grand) .find-line { -webkit-line-clamp: 5; }   /* the word found is some 50 letters in: never past the last line shown */
+.find-state, .find-when { display: block; font-size: 17px; line-height: 1.35; color: var(--muted); }
+.find-state { margin-top: 3px; }
+.find-when { margin-bottom: 2px; }
+.find-when > b { margin-right: 6px; font-weight: 600; color: var(--ink); }
+.find-more { min-height: 48px; margin: 4px calc(-1 * var(--find-side)) 0; padding: 0 var(--find-side); border: 0; border-radius: 12px; background: none; color: var(--link); font: inherit; font-size: 18px; font-weight: 600; text-align: left; }
+
+/* ---------- the word found, in a row and in her thread ---------- */
+mark.found { padding: 0; background: var(--find-honey); color: var(--find-letters); box-shadow: inset 0 -2px 0 var(--find-under); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* ---------- while a found message is shown: the way to the end, strong ---------- */
+.to-end.found { background: var(--main); border-color: var(--main); color: #fff; }
+.to-end.found:is(:active, .going):not(:disabled) { background-color: color-mix(in srgb, var(--main) 78%, white) !important; }

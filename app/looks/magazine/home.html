@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- Candidate C « Le magazine » (design/look.md §1): the readers' home, after her tap on the clafoutis.
+     A static page, not the app. Every recipe here is a made-up example, none of them hers. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Tari Kitchen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..800&amp;family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&amp;display=swap">
+<link rel="stylesheet" href="magazine.css">
+</head>
+<body>
+
+<div class="front">
+  <header class="masthead wrap">
+    <h1 class="nameplate">Tari Kitchen</h1>
+  </header>
+
+  <section class="cover wrap">
+    <a class="cover-story" href="#">
+      <span class="doc"><img src="../shared/clafoutis-page.svg" alt="" width="1200" height="1600"></span>
+      <span class="cover-title">Clafoutis aux cerises</span>
+      <span class="category">Desserts</span>
+    </a>
+  </section>
+</div>
+
+<main class="contents wrap">
+  <section class="rubrique">
+    <h2 class="rubrique-title">Plats</h2>
+    <ul class="tiles">
+      <li>
+        <a class="tile" href="recette.html">
+          <img class="tile-photo" src="../shared/blanquette.svg" alt="" width="1600" height="1200">
+          <span class="tile-title">Blanquette de veau</span>
+          <span class="tile-serves">Pour 6 personnes</span>
+        </a>
+      </li>
+      <li>
+        <a class="tile" href="gratin.html">
+          <img class="tile-photo" src="../shared/gratin.svg" alt="" width="1600" height="1200">
+          <span class="tile-title">Gratin dauphinois</span>
+          <span class="tile-serves">Pour 6 personnes</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="rubrique">
+    <h2 class="rubrique-title">Soupes</h2>
+    <ul class="tiles">
+      <li>
+        <a class="tile" href="#">
+          <span class="plate"><span class="tile-title">Soupe de potiron</span></span>
+          <span class="tile-serves">Pour 4 personnes</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+</main>
+
+</body>
+</html>

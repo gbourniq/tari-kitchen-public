@@ -1,0 +1,127 @@
+{
+  "about": "What each page of every candidate look must show, word for word, checked by ../shoot.mjs (../README.md). Fixed strings are copied by id from design/conversation.md §7; the four recipes, their figures and the chat's reply come from design/look.md; the lines « from »: « made up here » are invented once for these pages, so that all three candidates carry the same words: the blanquette's six ingredients, five steps and story, and the clafoutis's three steps, which its paper page (clafoutis-page.svg) shows too. Every recipe is a made-up example, none of them hers.",
+  "match": "A « must » line is found when its text appears in the page's visible text, runs of white space (spaces, line breaks, no-break spaces) counting as one space and CSS text-transform set aside; every other character must be the same. where: label — in the name of a button or link (aria-label counts); where: hint — the text box's placeholder counts. min: how many times at least (1 when absent). tap: button — on a button 48 px tall at least; link — on a link, under 48 px a warning only. exact: the button's name is that text alone. « never »: that text, in any case, must not show. all_recipes: each of « recipes » shows, each inside a link. no_recipes: none of them shows. fields: [least, most] places to type into (design/look.md §13: one text box in her section; no search or login on the readers' pages).",
+  "images": {
+    "blanquette.svg": "the blanquette, a white stew in a cast-iron pot seen from above, 4:3 (1600 × 1200) — the dish photo of « Blanquette de veau »",
+    "gratin.svg": "the gratin, one portion lifted out, seen at an angle, 4:3 (1600 × 1200) — the dish photo of « Gratin dauphinois »",
+    "clafoutis-page.svg": "her lined notebook page photographed by a phone, 3:4 (1200 × 1600) — the paper photo of « Clafoutis aux cerises », shown whole, never cropped",
+    "none": "« Soupe de potiron » has no photo, on purpose"
+  },
+  "recipes": ["Blanquette de veau", "Clafoutis aux cerises", "Soupe de potiron", "Gratin dauphinois"],
+  "pages": {
+    "home": {
+      "what": "the readers' home, after her tap on the clafoutis: the four recipes grouped by category, newest first in each (design/look.md §13)",
+      "shot": "full",
+      "all_recipes": true,
+      "fields": [0, 0],
+      "must": [
+        { "id": "fam.title", "text": "Tari Kitchen" },
+        { "from": "design/look.md", "text": "Plats" },
+        { "from": "design/look.md", "text": "Desserts" },
+        { "from": "design/look.md", "text": "Soupes" },
+        { "id": "card.serves", "text": "Pour 6 personnes", "min": 2 },
+        { "id": "card.serves", "text": "Pour 4 personnes" }
+      ],
+      "never": ["Brouillon", "À compléter"]
+    },
+    "recette": {
+      "what": "the blanquette's page, the complete recipe (design/look.md §13)",
+      "shot": "full",
+      "fields": [0, 0],
+      "must": [
+        { "id": "fam.back", "text": "Toutes les recettes", "min": 2, "tap": "link" },
+        { "from": "design/look.md", "text": "Blanquette de veau" },
+        { "from": "design/look.md", "text": "Plats" },
+        { "id": "card.serves", "text": "Pour 6 personnes" },
+        { "from": "design/look.md", "text": "2 h" },
+        { "id": "card.ingredients", "text": "Ingrédients" },
+        { "from": "made up here", "text": "1,2 kg de veau en morceaux" },
+        { "from": "made up here", "text": "2 carottes" },
+        { "from": "made up here", "text": "1 oignon" },
+        { "from": "made up here", "text": "250 g de champignons de Paris" },
+        { "from": "made up here", "text": "20 cl de crème fraîche" },
+        { "from": "made up here", "text": "1 jaune d'œuf" },
+        { "id": "card.steps", "text": "Étapes" },
+        { "from": "made up here", "text": "Couvrir la viande d'eau froide, porter à ébullition et écumer." },
+        { "from": "made up here", "text": "Ajouter les carottes et l'oignon, cuire 1 h 30 à feu doux." },
+        { "from": "made up here", "text": "Ajouter les champignons et cuire encore 15 minutes." },
+        { "from": "made up here", "text": "Égoutter la viande et les légumes, garder le bouillon." },
+        { "from": "made up here", "text": "Lier le bouillon avec la crème et le jaune d'œuf, napper et servir." },
+        { "id": "fam.tip", "text": "Son astuce" },
+        { "from": "design/look.md", "text": "Exemple d'astuce : la sauce se fait au dernier moment." },
+        { "id": "card.story", "text": "Son histoire" },
+        { "from": "made up here", "text": "Exemple d'histoire : le plat des dimanches d'hiver, tout le monde à table." }
+      ],
+      "never": ["Ton astuce", "Brouillon", "À compléter"]
+    },
+    "gratin": {
+      "what": "the gratin's page, published with a gap: no steps, so no « Étapes » heading at all (design/look.md; design/conversation.md §3.5)",
+      "shot": "full",
+      "fields": [0, 0],
+      "must": [
+        { "id": "fam.back", "text": "Toutes les recettes", "min": 2, "tap": "link" },
+        { "from": "design/look.md", "text": "Gratin dauphinois" },
+        { "from": "design/look.md", "text": "Plats" },
+        { "id": "card.serves", "text": "Pour 6 personnes" },
+        { "id": "card.ingredients", "text": "Ingrédients" },
+        { "from": "design/look.md", "text": "1 kg de pommes de terre" },
+        { "from": "design/look.md", "text": "50 cl de crème" }
+      ],
+      "never": ["Étapes", "Son astuce", "Son histoire", "Ton astuce", "À compléter", "Brouillon"]
+    },
+    "elle": {
+      "what": "her section at screen height: S2's thread — her photo of the paper page sent alone, the chat's reply, the first card, before her tap (design/look.md)",
+      "shot": "screen",
+      "fields": [1, 1],
+      "must": [
+        { "id": "head.title", "text": "Ma cuisine" },
+        { "id": "head.site", "text": "Voir mon site", "tap": "link" },
+        { "id": "head.todo", "text": "À compléter · 1", "tap": "button" },
+        { "from": "design/look.md", "text": "J'ai lu ton clafoutis aux cerises, sauf la quantité de sucre. Tu me la dis ?" },
+        { "id": "card.recipe", "text": "Voici la recette" },
+        { "from": "design/look.md", "text": "Clafoutis aux cerises" },
+        { "id": "card.photo.paper", "text": "Photo de la recette sur papier" },
+        { "id": "card.category", "text": "Rangée dans : Desserts" },
+        { "id": "card.ingredients", "text": "Ingrédients" },
+        { "from": "design/look.md", "text": "500 g de cerises" },
+        { "from": "design/look.md", "text": "3 œufs" },
+        { "from": "design/look.md", "text": "sucre (à vérifier)" },
+        { "id": "card.unsure", "text": "(à vérifier)" },
+        { "from": "design/look.md", "text": "25 cl de lait" },
+        { "id": "card.steps", "text": "Étapes" },
+        { "from": "made up here", "text": "Beurrer le plat et y mettre les cerises." },
+        { "from": "made up here", "text": "Battre les œufs avec le sucre, puis ajouter le lait." },
+        { "from": "made up here", "text": "Verser sur les cerises et cuire 40 minutes à 180 °C." },
+        { "id": "state.draft", "text": "Brouillon : personne ne la voit encore." },
+        { "id": "btn.publish", "text": "Publier", "tap": "button", "exact": true },
+        { "id": "btn.correct", "text": "Corriger", "tap": "button", "exact": true },
+        { "id": "box.photo", "text": "Photo", "tap": "button", "exact": true },
+        { "id": "box.hint", "text": "Parle ou écris ici", "where": "hint" },
+        { "id": "box.send", "text": "Envoyer", "where": "label", "tap": "button" }
+      ]
+    },
+    "elle-liste": {
+      "what": "her section at screen height with « À compléter » open: its one line and « Fermer » (design/look.md)",
+      "shot": "screen",
+      "fields": [0, 1],
+      "must": [
+        { "id": "head.title", "text": "Ma cuisine" },
+        { "id": "head.site", "text": "Voir mon site", "tap": "link" },
+        { "id": "head.todo", "text": "À compléter · 1", "tap": "button" },
+        { "id": "todo.item", "text": "Gratin dauphinois — les étapes", "tap": "button" },
+        { "id": "todo.close", "text": "Fermer", "tap": "button", "exact": true }
+      ]
+    },
+    "vide": {
+      "what": "the readers' home with no recipe published: the title and one calm line (design/look.md §13)",
+      "shot": "full",
+      "no_recipes": true,
+      "fields": [0, 0],
+      "must": [
+        { "id": "fam.title", "text": "Tari Kitchen" },
+        { "id": "fam.empty", "text": "Les premières recettes arrivent bientôt." }
+      ],
+      "never": ["0 recette", "Brouillon", "À compléter"]
+    }
+  }
+}

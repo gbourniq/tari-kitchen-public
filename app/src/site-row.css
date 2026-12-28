@@ -1,0 +1,89 @@
+/* The row of recipes on the home (design/decisions.md; home-row.ts): the browser does the sliding,
+   one photo at a time. A piece of the next one is always in sight. The small line and the name stand under their photo,
+   in the room of two lines, so that the list under them never moves from one day to the next. */
+.home .page .cover.rangee { --w: min(100vw - 108px, 290px); --h: 216px; }
+.home .page:has(> .cat) > .hfind ~ .cover.rangee { margin-top: 20px; }
+.home .cover.rangee .scene { position: relative; margin: 0 calc(-1 * var(--right)) 0 calc(-1 * var(--left)); }
+.home .cover.rangee .piste {
+  display: flex; gap: 20px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding-left: var(--left); padding: 0 var(--right) 0 var(--left); scrollbar-width: none;
+}
+.home .cover.rangee .piste::-webkit-scrollbar { display: none; }
+.home .cover.rangee .carte {
+  flex: none; width: var(--w); scroll-snap-align: start; scroll-snap-stop: always;
+  color: var(--head, var(--ink)); text-decoration: none; border-radius: 18px;
+}
+/* so that the last one can stand where the first did */
+.home .cover.rangee .carte:last-child { margin-right: calc(100% - var(--w)); }
+.home .cover.rangee .carte:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+.home .cover.rangee .carte:is(:active, .going) img { opacity: .82; }
+.home .cover.rangee .ph { display: block; position: relative; height: var(--h); overflow: hidden; border-radius: 18px; background: var(--hers); }
+.home .cover.rangee .ph img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 50% 50%; border-radius: 0; }
+.home .cover.rangee .cap { display: block; }
+.home .cover.rangee :is(.cvlatest, .cvhead) { display: block; margin-top: 12px; min-height: 1.35em; font-size: calc(18px * var(--type, .95)); line-height: 1.35; color: var(--muted); }
+.home .cover.rangee .cvline { display: block; margin-top: 2px; min-height: calc(67.2px * var(--type, .95)); }
+.home .cover.rangee .cvline::after { content: none; }
+.home .cover.rangee .cvtitle { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.home .cover.rangee .cvtitle.lg { font-size: calc(22px * var(--type, .95)); }
+/* The arrow takes no place in the line: it can neither fall alone on a line nor break the last word. Borders, never a
+   mask: Safari draws a mask on an inline box as a full block. */
+.home .cover.rangee .cvtitle { position: relative; margin-right: -18px; padding-right: 22px; }
+.home .cover.rangee .carte:last-child .cvtitle { margin-right: 0; }
+.home .cover.rangee .cvtitle.lg { letter-spacing: -.01em; text-wrap: wrap; }
+.home .cover.rangee .cvtitle::after {
+  content: ""; position: absolute; box-sizing: border-box; width: 10px; height: 10px; margin: calc(.6em - 5px) 0 0 8px;
+  border: solid var(--link); border-width: 0 2.5px 2.5px 0; transform: rotate(-45deg);
+}
+@media (max-width: 359px) {
+  .home .cover.rangee .cvtitle { font-size: calc(25px * var(--type, .95)); }
+  .home .cover.rangee .cvtitle.lg { font-size: calc(20px * var(--type, .95)); }
+  .size-tres-grand .cover.rangee .cvtitle { padding-right: 0; }
+  .size-tres-grand .cover.rangee .cvtitle::after { content: none; }
+}
+/* once the script runs, the words are under the photo that has settled alone */
+.home .cover.rangee.vit .cap { opacity: 0; transition: opacity 60ms ease-out; }
+.home .cover.rangee.vit .carte.on .cap { opacity: 1; transition: opacity .15s ease-out; }
+/* The time on a large photo, on the row and on a home of one to three recipes: a pale pill at its top
+   left, dark enough on a white plate as on a dark dish. On the row it comes and goes with the words. */
+.home .cover.rangee .carte, .home .rrow:has(> .pill) { position: relative; }
+.home .pill {
+  position: absolute; left: 10px; top: 10px; padding: 5px 11px; border-radius: 99px; background: #fbf7ee; color: #38261d;
+  box-shadow: 0 0 0 1px rgb(56 38 29 / .14), 0 1px 4px rgb(56 38 29 / .22);
+  font-size: max(15px, calc(16px * var(--type, .95))); font-weight: 600; line-height: 1.25; white-space: nowrap;
+}
+.home .cover.rangee.vit .pill { opacity: 0; transition: opacity 60ms ease-out; }
+.home .cover.rangee.vit .carte.on .pill { opacity: 1; transition: opacity .15s ease-out; }
+/* a mouse's two buttons, at the middle of the photo's height */
+.home .cover.rangee .go { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .home .cover.rangee .go {
+    display: grid; place-items: center; position: absolute; z-index: 1; top: calc(var(--h) / 2 - 24px); left: 12px; width: 48px; height: 48px;
+    padding: 0; border: 0; border-radius: 50%; background: #fff; color: #6b4a35; box-shadow: 0 1px 6px rgb(56 38 29 / .28); cursor: pointer;
+  }
+  .home .cover.rangee .go.next { left: auto; right: 12px; }
+  .home .cover.rangee .go[hidden] { display: none; }
+  .home .cover.rangee .go::before { content: ""; width: 11px; height: 11px; border: solid currentColor; border-width: 0 3px 3px 0; transform: translateX(-2px) rotate(-45deg); }
+  .home .cover.rangee .go.prev::before { transform: translateX(2px) rotate(135deg); }
+  .home .cover.rangee .go:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+}
+@media (max-width: 359px) { .home .page .cover.rangee { --h: 180px; } }
+@media (min-width: 700px) {
+  .home .page .cover.rangee { --w: 62vw; }
+  .home .cover.rangee .ph { height: auto; aspect-ratio: 1.8; border-radius: 22px; }
+  .home .cover.rangee .carte:last-child { margin-right: 0; }
+  .home .cover.rangee .go { top: calc(var(--w) / 3.6 - 24px); }
+}
+@media (min-width: 1100px) {
+  .home .page .cover.rangee { --w: 700px; }
+  .home .cover.rangee .scene { margin: 0; }
+  .home .cover.rangee .piste { padding: 0; scroll-padding-left: 0; border-radius: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .home .cover.rangee.vit :is(.cap, .pill), .home .cover.rangee.vit .carte.on :is(.cap, .pill) { transition: none; } }
+/* on paper: the first recipe of the row alone */
+@media print {
+  .home .cover.rangee .go, .home .cover.rangee .carte ~ .carte { display: none !important; }
+  .home .cover.rangee .scene { margin: 0; }
+  .home .cover.rangee .piste { overflow: visible; padding: 0; }
+  .home .cover.rangee .carte:first-child { width: 100%; margin: 0; }
+  .home .cover.rangee.vit .carte :is(.cap, .pill) { opacity: 1; }
+}

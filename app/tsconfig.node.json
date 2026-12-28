@@ -1,0 +1,19 @@
+{
+  // What runs in Node: the migration, shape and scripts tests (run by `node --test`, types stripped), the browser tests,
+  // and the two test configurations. The Worker is tsconfig.json's; app/looks/ is never included.
+  "compilerOptions": {
+    "target": "es2024",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "lib": ["es2024", "dom"],
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowJs": true,
+    "checkJs": false,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true
+  },
+  "include": ["test-node/**/*.ts", "e2e/**/*.ts", "playwright.config.ts", "vitest.config.ts"]
+}

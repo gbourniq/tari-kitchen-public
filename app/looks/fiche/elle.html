@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- « La fiche », a candidate look (design/look.md §1): a static page, not the app — no chat engine, no script.
+     Her section at one moment of design/conversation.md §3.3: her photo of the paper page sent alone, the chat's reply,
+     the first card, before her tap; the keyboard closed. The clafoutis is a made-up example, not hers. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#dad5cd">
+<title>Ma cuisine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&amp;display=swap">
+<link rel="stylesheet" href="fiche.css">
+</head>
+<body class="elle">
+<div class="ecran">
+
+  <header class="barre">
+    <div class="barre-rang">
+      <h1 class="barre-titre">Ma cuisine</h1>
+      <a class="pilule" href="home.html">Voir mon site</a>
+    </div>
+    <button class="pilule a-completer" type="button" aria-expanded="false">À compléter&nbsp;·&nbsp;1</button>
+  </header>
+
+  <main class="fil">
+    <div class="fil-flux">
+
+      <figure class="bulle-elle"><img src="../shared/clafoutis-page.svg" width="1200" height="1600" alt="Photo de la recette sur papier"></figure>
+
+      <p class="parole">J'ai lu ton clafoutis aux cerises, sauf la quantité de sucre. Tu me la dis&nbsp;?</p>
+
+      <article class="tour">
+        <div class="fiche cerise onglet-gauche carte-chat">
+          <div class="onglet-rang"><span class="onglet">Voici la recette</span></div>
+          <div class="fiche-corps">
+            <div class="fiche-texte">
+              <h2 class="recette-titre">Clafoutis aux cerises</h2>
+              <div class="tete-carte">
+                <img src="../shared/clafoutis-page.svg" width="1200" height="1600" alt="">
+                <div>
+                  <p class="legende">Photo de la recette sur papier</p>
+                  <p class="rangee">Rangée dans&nbsp;: <b>Desserts</b></p>
+                </div>
+              </div>
+
+              <section class="partie">
+                <h3 class="partie-titre">Ingrédients</h3>
+                <ul class="ingredients">
+                  <li><b class="qte">500&nbsp;g</b> <span>de cerises</span></li>
+                  <li><b class="qte">3</b> <span>œufs</span></li>
+                  <li><span class="blanc"></span> <span>sucre <span class="a-verifier">(à vérifier)</span></span></li>
+                  <li><b class="qte">25&nbsp;cl</b> <span>de lait</span></li>
+                </ul>
+              </section>
+
+              <section class="partie">
+                <h3 class="partie-titre">Étapes</h3>
+                <ol class="etapes">
+                  <li><span>Beurrer le plat et y mettre les cerises.</span></li>
+                  <li><span>Battre les œufs avec le sucre, puis ajouter le lait.</span></li>
+                  <li><span>Verser sur les cerises et cuire 40&nbsp;minutes à 180&nbsp;°C.</span></li>
+                </ol>
+              </section>
+
+              <p class="etat">Brouillon&nbsp;: personne ne la voit encore.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="decision">
+          <div class="boutons">
+            <button class="publier" type="button">Publier</button>
+            <button class="corriger" type="button">Corriger</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="boite">
+    <button class="pilule photo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8.6A2.6 2.6 0 0 1 6.6 6h1.5l1.2-1.7a1.6 1.6 0 0 1 1.3-.7h2.8a1.6 1.6 0 0 1 1.3.7L15.9 6h1.5A2.6 2.6 0 0 1 20 8.6v7.8a2.6 2.6 0 0 1-2.6 2.6H6.6A2.6 2.6 0 0 1 4 16.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12.4" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/></svg>Photo</button>
+    <textarea rows="1" placeholder="Parle ou écris ici" aria-label="Parle ou écris ici"></textarea>
+    <button class="envoyer" type="button" aria-label="Envoyer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6.2 18.3 12l-5.8 5.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </footer>
+
+</div>
+</body>
+</html>

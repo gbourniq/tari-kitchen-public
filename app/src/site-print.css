@@ -1,0 +1,44 @@
+/* A recipe's page on PAPER, served last in the readers' stylesheet: the title, one photo, how many and how long, the
+   ingredients, the steps, her tip and its story — black on white, on A4. Every rule here is inside the print block, so
+   nothing on a screen can change (test-node/print.test.ts). `!important` because it must win over every width's rules,
+   the look she keeps and the marks a page carries, all of them written for a screen. */
+@media print {
+  @page { size: A4; margin: 15mm; }
+
+  html:has(> .recipe), body.recipe { background: #fff !important; }
+  .recipe, .recipe *, .recipe *::before, .recipe *::after {
+    color: #000 !important; background: transparent !important; box-shadow: none !important; text-shadow: none !important; filter: none !important;
+  }
+
+  /* what is for a screen: the bar, the demo's band and foot, every button and link to another page, the dots */
+  .recipe > .bar, .recipe > .demo-band, .recipe > .demo-foot, .recipe dialog, .recipe .going-line,
+  .recipe .acts, .recipe .backrow, .recipe .dots, .recipe .facts .tag, .recipe .awake, .recipe .awake-no, .recipe .how, .recipe .lines input, .recipe .steps input { display: none !important; }
+
+  /* one column, the whole width of the sheet */
+  .recipe .page { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+  .recipe .cols, .recipe .col-a, .recipe .col-b { display: block !important; }
+  .recipe .large { margin: 0 !important; }
+  .recipe .group { border-radius: 0 !important; overflow: visible !important; }
+  .recipe .lines.fits { position: static !important; }
+
+  /* one photo, the first, a third of the sheet's height at most */
+  .recipe .hero { margin: 4mm 0 0 !important; border: 0 !important; aspect-ratio: auto !important; break-inside: avoid; }
+  .recipe .strip { display: block !important; aspect-ratio: auto !important; overflow: visible !important; max-height: none !important; }
+  .recipe .strip > img:not(:first-child) { display: none !important; }
+  .recipe .hero img {
+    display: block; width: auto !important; height: auto !important; max-width: 100% !important; max-height: 90mm !important;
+    margin: 0 auto !important; padding: 0 !important;
+  }
+
+  /* no step, ingredient or tip cut across two sheets, and no heading left at a sheet's foot */
+  .recipe .lines > li, .recipe .steps > li, .recipe .say:not(.story) { break-inside: avoid; page-break-inside: avoid; }
+  .recipe .ghead, .recipe .awake-row { display: block !important; break-after: avoid; page-break-after: avoid; }
+  .recipe .lines label { display: block !important; min-height: 0 !important; padding: 0 !important; }
+  .recipe .lines > li { border: 0 !important; }
+  .recipe .steps { margin: 0 !important; }
+  .recipe .steps label { padding: 0 !important; }
+  .recipe .steps label::before { border: 1px solid #000; }
+  .recipe .say:not(.story) { border-color: #000 !important; }
+  .recipe .say.story { padding: 0 !important; }
+  .recipe svg { stroke: #000 !important; }
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f0f0ee">
+<title>Ma cuisine</title>
+<link rel="stylesheet" href="grand.css">
+</head>
+<!-- « Grand, as chosen », the code screen /porte after a wrong code: the circles emptied together, `door.wrong`
+     under them (design/look.md; design/conversation.md). A static picture: the keys do nothing here; no code anywhere. -->
+<body class="porte">
+<header class="bar">
+  <div class="bar-in">
+    <a class="back" href="home.html"><svg viewBox="0 0 12 21" aria-hidden="true"><path d="M10 2 2 10.5 10 19"/></svg>Toutes les recettes</a>
+  </div>
+</header>
+
+<main class="door">
+  <h1 class="large">Ma cuisine</h1>
+  <p class="door-ask" id="ask">Ton code</p>
+
+  <div class="pins shake" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="door-msg" aria-live="polite">Ce n'est pas le bon code. Essaie encore.</p>
+
+  <div class="keys" role="group" aria-labelledby="ask">
+    <button type="button" class="key">1</button>
+    <button type="button" class="key">2</button>
+    <button type="button" class="key">3</button>
+    <button type="button" class="key">4</button>
+    <button type="button" class="key">5</button>
+    <button type="button" class="key">6</button>
+    <button type="button" class="key">7</button>
+    <button type="button" class="key">8</button>
+    <button type="button" class="key">9</button>
+    <span aria-hidden="true"></span>
+    <button type="button" class="key">0</button>
+    <button type="button" class="key word">Effacer</button>
+  </div>
+
+  <p class="door-help">Code oublié&nbsp;? Demande à Guillaume.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,351 @@
+/* « La fiche » — recipe cards in a kitchen box.
+   A candidate look for design/look.md §1: static pages, not the app (app/looks/README.md).
+   One stylesheet for the readers' pages and her section, so both read as one site (design/look.md §13, « One site »). */
+
+:root {
+  --plan: #dad5cd;          /* the worktop the cards lie on: a soft warm grey */
+  --plan-ombre: #bdb5a9;    /* its shadowed edge */
+  --fiche: #fffefa;         /* the card: bristol white */
+  --encre: #1f2538;         /* blue-black ink, 15 : 1 on the card */
+  --encre-douce: #4a5068;   /* second lines, 7.9 : 1 on the card */
+  --ligne: #cbd8e8;         /* the pale blue rule of a bristol card */
+  --oui: #13623d;           /* « Publier »: the deep green of a yes, 7 : 1 with white */
+  --surligne: #ffe7a3;      /* a highlighter on « (à vérifier) » */
+  --metal: #a29b91;         /* the label holder on the front of the box */
+
+  /* one tab colour per category; white letters on each at 5 : 1 or more */
+  --cerise: #b0122c;  --cerise-pale: #f8dfe3;    /* Desserts; the pale one is its coloured bristol card */
+  --persil: #4a7a23;  --persil-pale: #e5eed9;    /* Plats */
+  --potiron: #b5530a; --potiron-pale: #fbe4cb;   /* Soupes */
+
+  --police: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", system-ui, sans-serif;
+  --rayon-fiche: 7px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--plan);
+  color: var(--encre);
+  font-family: var(--police);
+  font-size: 20px;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body { margin: 0; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
+svg { flex: none; }
+
+/* Categories: the tab's colour, and where its tab sits on the card (a third-cut tab, as in a real box) */
+.cerise  { --cat: var(--cerise);  --cat-pale: var(--cerise-pale); }
+.persil  { --cat: var(--persil);  --cat-pale: var(--persil-pale); }
+.potiron { --cat: var(--potiron); --cat-pale: var(--potiron-pale); }
+.onglet-gauche { --place: flex-start; }
+.onglet-milieu { --place: center; }
+.onglet-droite { --place: flex-end; }
+
+
+/* ---------- The readers' pages ---------- */
+
+.lecteurs {
+  min-height: 100vh;
+  padding: env(safe-area-inset-top) max(env(safe-area-inset-right), 12px) max(env(safe-area-inset-bottom), 40px) max(env(safe-area-inset-left), 12px);
+}
+
+/* The site's title, on the label of the box */
+.entete { display: flex; justify-content: center; padding: 30px 0 34px; }
+.etiquette {
+  position: relative;
+  padding: 7px 24px;
+  border-radius: 13px;
+  background: var(--metal);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / .38), inset 0 -2px 0 rgb(0 0 0 / .16), 0 2px 3px -1px rgb(31 37 56 / .35);
+}
+.etiquette::before, .etiquette::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: #827b71;
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / .5);
+}
+.etiquette::before { left: 8px; }
+.etiquette::after { right: 8px; }
+.titre-site {
+  padding: 6px 24px 9px;
+  border-radius: 6px;
+  background: var(--fiche);
+  box-shadow: inset 0 1px 3px rgb(31 37 56 / .2);
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* The box: one card per recipe, each with its tab */
+.boite-a-fiches { display: flex; flex-direction: column; gap: 22px; }
+.fiche { position: relative; }
+.onglet-rang { display: flex; justify-content: var(--place, flex-start); padding: 0 12px; }
+.onglet {
+  min-width: 36%;
+  padding: 10px 18px 8px;
+  border-radius: 11px 11px 0 0;
+  background: var(--cat);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 22px;
+  text-align: center;
+}
+.fiche-corps {
+  overflow: hidden;
+  border-top: 6px solid var(--cat);
+  border-radius: var(--rayon-fiche);
+  background: var(--fiche);
+  box-shadow: 0 1px 0 var(--plan-ombre), 0 12px 20px -16px rgb(31 37 56 / .6);
+}
+.fiche-texte { padding: 14px 18px 18px; }
+.fiche-titre { font-size: 30px; font-weight: 900; line-height: 1.15; }
+.fiche-titre a { text-decoration: none; }
+.fiche-titre a::after { content: ""; position: absolute; inset: 0; border-radius: var(--rayon-fiche); }
+.fiche-titre a:focus-visible { outline: none; }
+.fiche-titre a:focus-visible::after { outline: 3px solid var(--encre); outline-offset: 3px; }
+.pour { margin-top: 4px; color: var(--encre-douce); font-weight: 500; }
+
+/* A dish: a wide band across the top of the card. A paper page: whole, never cropped, the card grows to fit. */
+.bande { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.papier { padding: 12px 12px 0; }
+.papier img { width: 100%; border-radius: 3px; }
+
+/* No photo: a coloured bristol card, its title alone */
+.sans-photo .fiche-corps { background: var(--cat-pale); }
+.sans-photo .fiche-texte { padding: 26px 20px 28px; }
+
+/* The empty box: one blank bristol card, the line written in its head, the ruled lines waiting */
+.fiche-vierge {
+  overflow: hidden;
+  border-radius: var(--rayon-fiche);
+  background: var(--fiche);
+  box-shadow: 0 1px 0 var(--plan-ombre), 0 12px 20px -16px rgb(31 37 56 / .6);
+}
+.fiche-vierge p { padding: 26px 22px 16px; border-bottom: 2px solid var(--cerise); font-size: 22px; font-weight: 500; line-height: 1.45; }
+.lignes { height: 182px; background: repeating-linear-gradient(to bottom, transparent 0, transparent 38px, var(--ligne) 38px, var(--ligne) 40px); }
+
+/* A recipe page: the way back, the card, the way back */
+.haut { padding: max(env(safe-area-inset-top), 14px) 0 22px; }
+.bas { padding: 30px 0 0; }
+.retour {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 22px 0 20px;
+  border: 2px solid var(--encre);
+  border-radius: 999px;
+  background: var(--fiche);
+  font-size: 20px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.retour::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-bottom: 3px solid currentColor;
+  border-left: 3px solid currentColor;
+  transform: rotate(45deg);
+}
+.photo-entiere { width: 100%; }
+.recette-titre { font-size: 32px; font-weight: 900; line-height: 1.12; }
+.reperes { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 10px; color: var(--encre-douce); font-weight: 700; }
+.reperes span { display: inline-flex; align-items: center; gap: 7px; }
+.reperes svg { width: 22px; height: 22px; }
+
+.partie { margin-top: 28px; }
+.partie-titre {
+  padding-bottom: 6px;
+  border-bottom: 3px solid var(--cat);
+  color: var(--cat);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.ingredients li, .etapes li {
+  display: grid;
+  grid-template-columns: 3.7em 1fr;
+  column-gap: 6px;
+  padding: 11px 0 10px;
+  border-bottom: 2px solid var(--ligne);
+}
+.qte { font-weight: 800; }
+.etapes { counter-reset: etape; }
+.etapes li { grid-template-columns: 1.6em 1fr; column-gap: 8px; counter-increment: etape; }
+.etapes li::before { content: counter(etape); color: var(--cat); font-size: 26px; font-weight: 900; line-height: 1.1; }
+.astuce { padding: 16px 18px 18px; border-radius: 10px; background: var(--cat-pale); }
+.astuce .partie-titre { padding-bottom: 4px; border-bottom: 0; }
+.histoire p { padding-top: 10px; }
+
+
+/* ---------- Her section: the same cards, in her chat ---------- */
+
+.elle { height: 100vh; height: 100dvh; overflow: hidden; }
+.ecran { display: flex; flex-direction: column; height: 100%; }
+
+.barre {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  padding: max(env(safe-area-inset-top), 10px) max(env(safe-area-inset-right), 12px) 12px max(env(safe-area-inset-left), 12px);
+  border-bottom: 2px solid var(--plan-ombre);
+  background: var(--plan);
+}
+.barre-rang { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.barre-titre { font-size: 28px; font-weight: 900; line-height: 1.1; }
+.pilule {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 2px solid var(--encre);
+  border-radius: 999px;
+  background: var(--fiche);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-decoration: none;
+}
+.a-completer { margin-top: 10px; }
+.a-completer[aria-expanded="true"] { background: var(--encre); color: var(--fiche); }
+
+.fil { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.fil-flux { display: flex; flex-direction: column; gap: 16px; padding: 16px 10px 18px; }
+
+.bulle-elle {
+  align-self: flex-end;
+  width: 140px;
+  padding: 6px;
+  border-radius: 20px 20px 6px 20px;
+  background: var(--fiche);
+  box-shadow: 0 1px 0 var(--plan-ombre);
+}
+.bulle-elle img { border-radius: 14px; }
+.parole { padding: 0 6px; font-size: 22px; font-weight: 500; line-height: 1.4; }
+
+.tour { display: flex; flex-direction: column; }
+.carte-chat .recette-titre { font-size: 28px; }
+.tete-carte { display: grid; grid-template-columns: 96px 1fr; column-gap: 14px; align-items: start; margin-top: 12px; }
+.tete-carte img { border-radius: 4px; }
+.legende { color: var(--encre-douce); font-size: 18px; font-weight: 500; line-height: 1.35; }
+.rangee { margin-top: 10px; font-weight: 500; line-height: 1.35; }
+.rangee b { color: var(--cat); font-weight: 800; }
+.blanc { align-self: center; width: 3em; height: 0; border-bottom: 3px dotted var(--encre-douce); }
+.a-verifier { padding: 0 4px; border-radius: 4px; background: var(--surligne); color: var(--encre); font-weight: 700; }
+/* The state line closes the card: dashed while it is a draft */
+.etat {
+  margin-top: 22px;
+  padding: 10px 14px;
+  border: 2px dashed #a39b90;
+  border-radius: 10px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Its two buttons, under the card; they stay in view while the card is on the screen */
+.decision {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  padding: 12px 0 6px;
+  background: var(--plan);
+  box-shadow: 0 -12px 14px -14px rgb(31 37 56 / .7);
+}
+.boutons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.publier, .corriger { min-height: 56px; border-radius: 14px; font-size: 21px; font-weight: 800; }
+.publier { border: 2px solid var(--oui); background: var(--oui); color: #fff; }
+.corriger { border: 2px solid var(--encre); background: var(--fiche); color: var(--encre); }
+
+/* The box: « Photo », the one place to type, the send arrow */
+.boite {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px max(env(safe-area-inset-right), 10px) max(env(safe-area-inset-bottom), 12px) max(env(safe-area-inset-left), 10px);
+  border-top: 2px solid var(--plan-ombre);
+  background: var(--fiche);
+}
+.boite .photo { min-height: 52px; padding: 0 14px 0 12px; }
+.boite .photo svg { width: 22px; height: 22px; }
+.boite textarea {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  padding: 12px 14px;
+  border: 2px solid var(--encre-douce);
+  border-radius: 26px;
+  background: #fff;
+  font-size: 20px;
+  line-height: 24px;
+  resize: none;
+}
+.boite textarea::placeholder { color: #5d6375; opacity: 1; }
+.envoyer {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--encre);
+  color: var(--fiche);
+}
+.envoyer svg { width: 26px; height: 26px; }
+
+/* « À compléter », open: its list hangs from the bar, over the thread */
+.volet {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 12px 16px;
+  border-radius: 0 0 18px 18px;
+  background: var(--fiche);
+  box-shadow: 0 20px 30px -18px rgb(31 37 56 / .65);
+}
+.manque {
+  display: block;
+  width: 100%;
+  min-height: 60px;
+  padding: 12px 16px;
+  border: 2px solid var(--plan-ombre);
+  border-top: 6px solid var(--cat);
+  border-radius: 8px;
+  background: var(--fiche);
+  font-size: 20px;
+  line-height: 1.3;
+  text-align: left;
+}
+.manque b { font-weight: 800; }
+.voile { position: fixed; inset: 0; z-index: 2; background: rgb(31 37 56 / .4); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+}

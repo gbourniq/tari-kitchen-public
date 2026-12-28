@@ -1,0 +1,82 @@
+// Tari kitchen's one Wrangler file, three blocks (design/architecture.md §2, « The configuration »): the top block is
+// live (`tari-kitchen`), `env.test` the test copy (`tari-kitchen-test`), `env.restore` a block never deployed that only
+// names `tari-db-restore`, so the restore and the migrations reach it by the binding `DB`, as every database is reached. Bindings
+// are not inherited, so env.test repeats every one with the test stores. A
+// deploy now fails on a Worker without the key, and `secrets` is not inherited either, so env.test names it again;
+// www.your-domain.example is sent on to your-domain.example by the Worker itself (§3, §4). test-node/shape.test.ts reads this file:
+// env.test may differ from the top block only in the stores, `workers_dev`, `routes`, the values of TARI_ENV, of the
+// limit's four settings and of `TELL_HIM`, and the demo's two settings (its alone, design/decisions.md v2.91, v2.92);
+// env.restore holds the one binding `DB` and nothing else.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "tari-kitchen",
+  "account_id": "<YOUR_CLOUDFLARE_ACCOUNT_ID>",
+  "main": "src/index.ts",
+  // A stylesheet is imported as text.
+  // So is her page's script, served as it is (src/her-page.ts): no bundler, no build step.
+  // The examples' pictures are bytes beside the script (src/examples/pictures.ts): no bucket, no binding. A glob is held
+  // against the import as it is written there (« ./pictures/… »), not against the file's path.
+  "rules": [
+    { "type": "Text", "globs": ["**/*.css", "**/page/*.mjs"], "fallthrough": true },
+    { "type": "Data", "globs": ["**/pictures/*.jpg"], "fallthrough": true }
+  ],
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  "workers_dev": false,
+  // No version has an address of its own, here or on the test copy: one door, one count.
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "your-domain.example", "custom_domain": true },
+    { "pattern": "www.your-domain.example", "custom_domain": true }
+  ],
+  "triggers": { "crons": ["0 2 * * *"] },
+  // The day's spending limit, in millionths of a dollar, and one dated raise that ends by itself (cap.ts); and the
+  // owner is told by a message of what stops her (him.ts).
+  "vars": {
+    "TARI_ENV": "live", "DAILY_CAP_MICRO": 4000000,
+    "DAILY_CAP_RAISED_MICRO": 8000000, "DAILY_CAP_RAISED_FROM": "2026-01-01", "DAILY_CAP_RAISED_TO": "2026-01-02",
+    "TELL_HIM": "oui"
+  },
+  "secrets": { "required": ["ANTHROPIC_API_KEY"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "tari-db", "database_id": "<YOUR_ID_OF_tari-db>", "migrations_dir": "migrations" }
+  ],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "tari-files", "jurisdiction": "eu" }],
+  // Cloudflare's Images, for the small copies of the photos (src/small.ts): it holds no store and names none.
+  // Whether it works on this account is not known: the test copy says so first. Until it does, or whenever it refuses, the
+  // large photo is served in the small one's place.
+  "images": { "binding": "IMAGES" },
+  "durable_objects": { "bindings": [{ "name": "TURNS", "class_name": "TurnObject" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["TurnObject"] }],
+  "env": {
+    "test": {
+      "workers_dev": true,
+      "preview_urls": false,
+      "routes": [],
+      // The test copy is also the demo. Its limit is $1 a day, with a dated raise for a run of tests (cap.ts).
+      // The demo's two settings, here and in no other block: `DEMO` shows its marks, `BOT_CALLS` says whose
+      // address the bot calls. Deployed only once the live deploy is checked: until then this copy shows
+      // exactly what goes live.
+      "vars": {
+        "TARI_ENV": "test", "DAILY_CAP_MICRO": 1000000,
+        "DAILY_CAP_RAISED_MICRO": 2000000, "DAILY_CAP_RAISED_FROM": "2026-01-03", "DAILY_CAP_RAISED_TO": "2026-01-03",
+        "DEMO": "oui", "BOT_CALLS": "test",
+        // He is told from here of ONE thing: what the chat noted does not work, headed « (demo) » (him.ts).
+        "TELL_HIM": "problème"
+      },
+      "secrets": { "required": ["ANTHROPIC_API_KEY"] },
+      "d1_databases": [
+        { "binding": "DB", "database_name": "tari-db-test", "database_id": "<YOUR_ID_OF_tari-db-test>", "migrations_dir": "migrations" }
+      ],
+      "r2_buckets": [{ "binding": "FILES", "bucket_name": "tari-files-test", "jurisdiction": "eu" }],
+      "images": { "binding": "IMAGES" },
+      "durable_objects": { "bindings": [{ "name": "TURNS", "class_name": "TurnObject" }] },
+      "migrations": [{ "tag": "v1", "new_sqlite_classes": ["TurnObject"] }]
+    },
+    "restore": {
+      "d1_databases": [
+        { "binding": "DB", "database_name": "tari-db-restore", "database_id": "<YOUR_ID_OF_tari-db-restore>", "migrations_dir": "migrations" }
+      ]
+    }
+  }
+}

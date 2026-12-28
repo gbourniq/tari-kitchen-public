@@ -1,0 +1,59 @@
+/* A recipe's page, a tool for the stove (design/decisions.md), after « carnet »: an ingredient's line begins
+   with its quantity and is ticked, the step in hand lies on an amber band, the bar holds the two parts once the photo has
+   gone up. The four looks alike: only the names of colours. Nothing here moves a word: ticked or lit, a line keeps its
+   ink and its height. Paper has none of it (site-print.css). */
+:has(> :is(.home,.recipe)) .recipe .page .ghead:has(+ .how) { margin-bottom:4px }
+:has(> :is(.home,.recipe)) .recipe .page .how { margin:0 0 10px; color:var(--muted); font-size:calc(17px * var(--type,.95)); line-height:1.4 }
+:has(> :is(.home,.recipe)) .recipe .page :is(.lines,.steps) > li { display:block; line-height:1.4; font-size:calc(21px * var(--type,.95)) }
+:has(> :is(.home,.recipe)) .recipe :is(.lines,.steps) label { display:grid; align-content:center; column-gap:14px; cursor:pointer; touch-action:manipulation }
+:has(> :is(.home,.recipe)) .recipe :is(.lines,.steps) label > span { min-width:0; overflow-wrap:anywhere }
+
+:has(> :is(.home,.recipe)) .recipe .steps > li:is(li)::before, :has(> :is(.home,.recipe)) .recipe .steps > li + li::after { content:none }
+
+/* the ingredients */
+:has(> :is(.home,.recipe)) .recipe .page .lines > li + li { border-top:1px solid var(--rule) }
+:has(> :is(.home,.recipe)) .recipe .lines label { grid-template-columns:28px minmax(0,1fr); min-height:52px; padding:10px 0 }
+:has(> :is(.home,.recipe)) .recipe .lines b { font-weight:700 }
+:has(> :is(.home,.recipe)) .recipe .lines input {
+  -webkit-appearance:none; appearance:none; width:28px; height:28px; margin:calc((1.4em - 28px) / 2) 0 0; border:2px solid var(--edge); border-radius:50%; background:none; font:inherit; cursor:pointer;
+}
+:has(> :is(.home,.recipe)) .recipe .lines input:checked { border-color:var(--link); background:var(--link) }
+:has(> :is(.home,.recipe)) .recipe .lines input:checked::before { content:""; display:block; width:7px; height:13px; margin:3px auto 0; border:solid var(--paper); border-width:0 3px 3px 0; transform:rotate(45deg) }
+
+/* the steps: the band goes from one edge of the phone to the other */
+:has(> :is(.home,.recipe)) .recipe .page .steps { margin:0 calc(-1 * var(--right)) 0 calc(-1 * var(--left)) }
+:has(> :is(.home,.recipe)) .recipe .page .steps > li { line-height:1.45 }
+:has(> :is(.home,.recipe)) .recipe .steps label { position:relative; grid-template-columns:auto minmax(0,1fr); padding:12px var(--right) 12px var(--left) }
+:has(> :is(.home,.recipe)) .recipe .steps input { position:absolute; width:1px; height:1px; margin:0; opacity:0 }
+:has(> :is(.home,.recipe)) .recipe .steps label::before {
+  content:counter(step); display:grid; place-items:center; min-width:36px; height:max(36px,1.65em); padding-inline:6px; border-radius:99px;
+  margin-top:calc((1.45 * 21px * var(--type,.95) - max(36px,1.65em)) / 2); background:var(--hers); color:var(--ink); font-size:calc(19px * var(--type,.95)); font-weight:600; line-height:1;
+}
+:has(> :is(.home,.recipe)) .recipe .steps label:has(:checked) { background:#f7cb85; color:#17181a }
+:has(> :is(.home,.recipe)) .recipe .steps label:has(:checked)::before { background:var(--link); color:var(--paper) }
+html:not(.hands):has(> .recipe) .steps label:has(:focus-visible) { outline:3px solid var(--link); outline-offset:-3px }
+@media(min-width:700px) {
+  :has(> :is(.home,.recipe)) .recipe .page .steps { margin-inline:-12px }
+  :has(> :is(.home,.recipe)) .recipe .steps label { padding-inline:12px; border-radius:12px }
+}
+
+/* the bar: today's until the photo has gone up, then the two parts, on one line */
+:has(> :is(.home,.recipe)) .recipe .bar .parts { display:none }
+:has(> :is(.home,.recipe)) .recipe .bar.up .bar-in { flex-wrap:nowrap }
+:has(> :is(.home,.recipe)) .recipe .bar.up .menu ~ .back { display:none }
+:has(> :is(.home,.recipe)) .recipe .bar.up .back { flex:none; white-space:nowrap }
+:has(> :is(.home,.recipe)) .recipe .bar.up .parts { display:flex; flex:none; gap:4px; margin-left:auto }
+:has(> :is(.home,.recipe)) .recipe .hbar .parts { align-self:flex-start } /* beside « Menu », which never moves, where the bar is taller */
+:has(> :is(.home,.recipe)) .recipe .parts button {
+  min-height:48px; margin:0; padding:0 14px; border:0; border-radius:24px; background:none; color:var(--link);
+  font:inherit; font-size:clamp(18px,calc(18px * var(--type,.95)),19.8px); font-weight:600; line-height:1.2; white-space:nowrap;
+}
+:has(> :is(.home,.recipe)) .recipe .parts button[aria-current] { background:var(--link); color:var(--paper) }
+:has(> :is(.home,.recipe)) .recipe .bar.up.tight .bar-in { gap:0 }
+:has(> :is(.home,.recipe)) .recipe .bar.up.tight .waits { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap } /* no room for the number: still spoken */
+:has(> :is(.home,.recipe)) .recipe .bar.up.tight .parts { gap:0 }
+:has(> :is(.home,.recipe)) .recipe .bar.up.tight .parts button { padding:0 10px }
+:has(> :is(.home,.recipe)) .recipe .page .ghead:focus { outline:none }
+
+/* « Garder l'écran allumé »: its words take two lines beside « Étapes » before the switch goes under it */
+:has(> :is(.home,.recipe)) .recipe .page .awake { flex:1 1 calc(6.8em + 64px); max-width:max-content }

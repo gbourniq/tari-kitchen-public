@@ -1,0 +1,4 @@
+# Where the nightly backup lives: ONE line, a folder OUTSIDE this repository, its own private repository. Read from the
+# repository's top by pull.py, beside this file. It refuses a folder inside this repository or around it. Replace the
+# placeholder below (left as it is, the run is refused).
+<PATH_TO_YOUR_BACKUP_REPOSITORY>

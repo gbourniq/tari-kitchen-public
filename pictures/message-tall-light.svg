@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1584" width="640" height="1584" role="img" aria-labelledby="t d"><title id="t">One message, step by step</title><desc id="d">She picks a photo; she speaks and sends; a turn opens; the price is set aside; Claude answers, up to six calls; a card appears; she reads it; she taps Publier.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#8b8172" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="h" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#b5331f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<text x="320" y="40" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="24" fill="#5a5348" text-anchor="middle" font-weight="600">She speaks</text>
+<rect x="18" y="62" width="604" height="150" rx="16" fill="#ffffff" stroke="#e5d9c1" stroke-width="1.5"/>
+<circle cx="58.1" cy="100.1" r="22.1" fill="#e27d4a"/>
+<text x="58.1" y="108.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="23.22" fill="#2b1006" text-anchor="middle" font-weight="700">1</text>
+<text x="94.28" y="109.3" font-family="Georgia, 'Times New Roman', 'Noto Serif', serif" font-size="27" fill="#17181a" text-anchor="start" font-weight="700">A photo</text>
+<text x="38" y="155.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="23" fill="#5a5348" text-anchor="start" font-weight="400">It goes up as soon as she picks it.</text>
+<text x="38" y="186.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="23" fill="#5a5348" text-anchor="start" font-weight="400">Location and camera data are removed.</text>
+<rect x="18" y="234" width="604" height="150" rx="16" fill="#ffffff" stroke="#e5d9c1" stroke-width="1.5"/>
+<circle cx="58.1" cy="272.1" r="22.1" fill="#e27d4a"/>
+<text x="58.1" y="280.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="23.22" fill="#2b1006" text-anchor="middle" font-weight="700">2</text>
+<text x="94.28" y="281.3" font-family="Georgia, 'Times New Roman', 'Noto Serif', serif" font-size="27" fill="#17181a" text-anchor="start" font-weight="700">A few words</text>
+<text x="38" y="327.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="23" fill="#5a5348" text-anchor="start" font-weight="400">Stored before anything else happens.</text>
+<text x="38" y="358.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="23" fill="#5a5348" text-anchor="start" font-weight="400">Whatever fails next, they are kept.</text>
+<path d="M320 213V231" fill="none" stroke="#8b8172" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1" y="419" width="638" height="746" rx="24" fill="#faf4e8" stroke="#e5d9c1" stroke-width="1.5"/>
+<text x="320" y="458" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="24" fill="#5a5348" text-anchor="middle" font-weight="600">Her phone can be locked now</text>
+<rect x="18" y="480" width="604" height="150" rx="16" fill="#ffffff" stroke="#e5d9c1" stroke-width="1.5"/>
+<circle cx="58.1" cy="518.1" r="22.1" fill="#b5331f"/>
+<text x="58.1" y="526.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="23.22" fill="#fff4ea" text-anchor="middle" font-weight="700">3</text>
+<text x="94.28" y="527.3" font-family="Georgia, 'Times New Roman', 'Noto Serif', serif" font-size="27" fill="#17181a" text-anchor="start" font-weight="700">One turn opens</text>
+<text x="38" y="573.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="23" fill="#5a5348" text-anchor="start" font-weight="400">Never two: a unique index in the</text>
+<text x="38" y="604.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="23" fill="#5a5348" text-anchor="start" font-weight="400">database refuses the second.</text>
+<rect x="18" y="652" width="604" height="150" rx="16" fill="#ffffff" stroke="#e5d9c1" stroke-width="1.5"/>
+<circle cx="58.1" cy="690.1" r="22.1" fill="#b5331f"/>
+<text x="58.1" y="698.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="23.22" fill="#fff4ea" text-anchor="middle" font-weight="700">4</text>
+<text x="94.28" y="699.3" font-family="Georgia, 'Times New Roman', 'Noto Serif', serif" font-size="27" fill="#17181a" text-anchor="start" font-weight="700">The price is set aside</text>
+<text x="38" y="745.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="23" fill="#5a5348" text-anchor="start" font-weight="400">The worst case, before the call.</text>
+<text x="38" y="776.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="23" fill="#5a5348" text-anchor="start" font-weight="400">Over the day's limit, no call is made.</text>
+<path d="M320 631V649" fill="none" stroke="#8b8172" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="18" y="824" width="604" height="150" rx="16" fill="#ffffff" stroke="#e5d9c1" stroke-width="1.5"/>
+<circle cx="58.1" cy="862.1" r="22.1" fill="#211c17"/>
+<text x="58.1" y="870.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="23.22" fill="#fbf3e4" text-anchor="middle" font-weight="700">5</text>
+<text x="94.28" y="871.3" font-family="Georgia, 'Times New Roman', 'Noto Serif', serif" font-size="27" fill="#17181a" text-anchor="start" font-weight="700">Claude answers</text>
+<text x="38" y="917.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="23" fill="#5a5348" text-anchor="start" font-weight="400">If it asks for a tool, back to step 4.</text>
+<text x="38" y="948.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="23" fill="#5a5348" text-anchor="start" font-weight="400">Six calls, five minutes at most.</text>
+<path d="M320 803V821" fill="none" stroke="#8b8172" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M560 823V805" fill="none" stroke="#8b8172" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="18" y="996" width="604" height="150" rx="16" fill="#ffffff" stroke="#e5d9c1" stroke-width="1.5"/>
+<circle cx="58.1" cy="1034.1" r="22.1" fill="#b5331f"/>
+<text x="58.1" y="1042.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="23.22" fill="#fff4ea" text-anchor="middle" font-weight="700">6</text>
+<text x="94.28" y="1043.3" font-family="Georgia, 'Times New Roman', 'Noto Serif', serif" font-size="27" fill="#17181a" text-anchor="start" font-weight="700">A card appears</text>
+<text x="38" y="1089.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="23" fill="#5a5348" text-anchor="start" font-weight="400">The draft, then the reply that ends</text>
+<text x="38" y="1120.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="23" fill="#5a5348" text-anchor="start" font-weight="400">the turn. Nothing is on the site yet.</text>
+<path d="M320 975V993" fill="none" stroke="#8b8172" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="320" y="1220" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="24" fill="#5a5348" text-anchor="middle" font-weight="600">She decides</text>
+<rect x="18" y="1242" width="604" height="150" rx="16" fill="#ffffff" stroke="#e5d9c1" stroke-width="1.5"/>
+<circle cx="58.1" cy="1280.1" r="22.1" fill="#e27d4a"/>
+<text x="58.1" y="1288.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="23.22" fill="#2b1006" text-anchor="middle" font-weight="700">7</text>
+<text x="94.28" y="1289.3" font-family="Georgia, 'Times New Roman', 'Noto Serif', serif" font-size="27" fill="#17181a" text-anchor="start" font-weight="700">She reads it</text>
+<text x="38" y="1335.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="23" fill="#5a5348" text-anchor="start" font-weight="400">What is missing is asked, one thing</text>
+<text x="38" y="1366.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="23" fill="#5a5348" text-anchor="start" font-weight="400">at a time. A gap may stay a gap.</text>
+<rect x="18" y="1414" width="604" height="150" rx="16" fill="#ffffff" stroke="#b5331f" stroke-width="1.5"/>
+<circle cx="58.1" cy="1452.1" r="22.1" fill="#e27d4a"/>
+<text x="58.1" y="1460.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="23.22" fill="#2b1006" text-anchor="middle" font-weight="700">8</text>
+<text x="94.28" y="1461.3" font-family="Georgia, 'Times New Roman', 'Noto Serif', serif" font-size="27" fill="#a42c1a" text-anchor="start" font-weight="700">« Publier »</text>
+<text x="38" y="1507.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="23" fill="#5a5348" text-anchor="start" font-weight="400">No model in this step. A pointer moves</text>
+<text x="38" y="1538.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="23" fill="#5a5348" text-anchor="start" font-weight="400">to the new version: readers see it.</text>
+<path d="M320 1393V1411" fill="none" stroke="#8b8172" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+</svg>

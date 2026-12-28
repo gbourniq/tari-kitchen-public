@@ -1,0 +1,66 @@
+/* « Menu » (design/product.md, v2.145): the bar it stands in, at the top left of every page of hers, the panel, and the
+   page of the same rows. One sheet for two places: her stylesheet takes it in (her-page.ts), and a page of the readers'
+   shown on her signed-in phone carries it inside itself (menu.ts, `menuStyle`). A visitor's page never has it. */
+
+/* ---------- the bar ---------- */
+/* a row that may go to a second line: no width is written. The safe area is counted once: `--safe-top` is 0 where
+   something above it has already left that room (the demo's band; the readers' bar, `.bar`). */
+.hbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 0 6px;
+  min-height: calc(60px + var(--safe-top, env(safe-area-inset-top)));
+  padding: calc(6px + var(--safe-top, env(safe-area-inset-top))) max(10px, env(safe-area-inset-right)) 6px max(10px, calc(var(--left) - 10px));
+  background: var(--bg);
+}
+.hbar > .menu {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 10px; border-radius: 12px;
+  color: var(--link); font-size: 18px; line-height: 1.2; font-weight: 600; text-decoration: none; white-space: nowrap;
+}
+.hbar > .menu > svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+/* (design/product.md, v2.152) how many recipes wait on « À compléter »: a filled disc, after « Menu » and in the place of its row's icon */
+/* the dot of « Quoi de neuf ? », while a line is unread: after « Menu » and after its row */
+.neuf { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--feu, #b5331f); }
+.waits { display: flex; }
+.wait-n {
+  display: inline-grid; place-items: center; min-width: 1.55em; height: 1.55em; padding: 0 .45em; border-radius: 1em; background: var(--link); color: #fff;
+  font-size: 17px; line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+/* its 10 px are « Menu »'s own: on a second line, and alone on the page of the rows, it starts under the strokes. On one line
+   « Menu » gives them back, so the title does not move, and stays over it (`relative`): it is whole to touch */
+.hbar > h1 { flex: 0 1 auto; min-width: 0; padding-left: 10px; font-family: var(--book); font-size: 22px; line-height: 1.2; font-weight: 600; }
+.hbar > .menu:has(+ h1) { position: relative; margin-right: -10px; }
+
+/* ---------- the panel, and the page of the same rows ---------- */
+.panel {
+  position: fixed; inset: 0 auto 0 0; width: min(360px, 90vw); max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0;
+  border: 0; border-radius: 0 var(--r, 20px) var(--r, 20px) 0; background: var(--bg); color: var(--ink); overflow-y: auto; overscroll-behavior: contain;
+}
+.panel::backdrop { background: rgb(0 0 0 / .18); }
+.panel-in { min-height: 100%; padding: calc(env(safe-area-inset-top) + 6px) 20px calc(20px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+.panel-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; min-height: 60px; }
+.panel-top h2 { margin: 0; font-family: var(--book); font-size: 26px; line-height: 1.2; font-weight: 600; }
+.panel-top button { min-height: 48px; margin: 0 -10px 0 auto; padding: 0 10px; border: 0; border-radius: 12px; background: none; color: var(--link); font: inherit; font-size: 18px; font-weight: 600; }
+.rows-menu { list-style: none; margin: 0; padding: 0; }
+.rows-menu > li { position: relative; border-top: 1px solid var(--rule); }
+.rows-menu > li:has(> a[hidden]) { display: none; }
+/* « À compléter », first and set apart: 16 px of free ground, then the others; its disc centred on the icons' column */
+.rows-menu > .row-waits { margin-bottom: 16px; }
+.rows-menu > .row-waits > a { font-size: 20px; font-weight: 700; }
+.rows-menu > .row-waits .wait-n { padding: 0 .25em; /* two figures stay clear of the words */ position: absolute; top: 50%; left: 11px; transform: translate(-50%, -50%); }
+/* on the page, the head's own line stands there */
+.wishes > .rows-menu > li:first-child, .wishes > .rows-menu > .row-waits:has(> a[hidden]) + li { border-top: 0; }
+/* the page she is on: the ground of her own words, from one side of the panel to the other */
+.rows-menu > li:has(> a[aria-current])::before { content: ""; position: absolute; inset: 0 -20px; z-index: -1; background: var(--hers); }
+.rows-menu svg { position: absolute; top: 21px; left: 0; width: 22px; height: 22px; fill: none; stroke: var(--link); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.rows-menu a {
+  display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 0 10px; min-height: 64px; margin: 0; padding: 10px 0 10px 36px;
+  color: var(--ink); font-size: 19px; line-height: 1.3; font-weight: 600; text-decoration: none; overflow-wrap: anywhere;
+}
+.rows-menu a[hidden] { display: none; }
+/* under her finger, its ground goes from edge to edge as that of the page she is on: a shadow, so nothing moves */
+.rows-menu a:is(:active, .going) { box-shadow: -20px 0 0 var(--touch), 20px 0 0 var(--touch); }
+.rows-menu a > small { flex-basis: 100%; font-size: 17px; line-height: 1.35; font-weight: 400; color: var(--muted); }
+.rows-menu .todo-n {
+  display: grid; place-items: center; min-width: 28px; height: 28px; padding: 0 8px; border-radius: 14px; background: var(--hers);
+  font-size: 17px; line-height: 1; font-variant-numeric: tabular-nums;
+}
+.rows-menu a[aria-current] .todo-n { background: var(--paper); }

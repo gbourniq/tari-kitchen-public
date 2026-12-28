@@ -1,0 +1,11 @@
+# app/ — never tracked: installed packages, Wrangler's local state (the sealed HOME, the local databases, the
+# browsers), local secrets files, generated types and test output. Anchored to app/ so app/looks/ keeps its own rules.
+/node_modules/
+/.wrangler/
+/.dev.vars*
+/.env*
+/src/worker-configuration.d.ts
+/test-results/
+/e2e-results/
+/e2e-report/
+/dist/

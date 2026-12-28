@@ -1,0 +1,215 @@
+/* « Carnet » (design/look.md, v2.120). Served last in the one stylesheet, after « Grand », site-wide.css and the settings; a
+   wish's variant is still drawn after it, and wins when its rules begin with body:is(#v, .home) or body:is(#v, .recipe); written plainly it loses to the weight of these. Her kitchen and the code screen take nothing of it. Its mark [data-tari] is
+   written « the page whose body is one of the two », of the same weight. Four changes to what it supplied: the category's
+   column grows with the text (256 where it was 248, so that Georgia too holds the longest name: v2.122 (5));
+   on a wide window the ingredients stay beside the steps, as v2.56 has them, where it let them go; an
+   ingredient's second line is set in; one scroll-behavior:auto, the default, is left out. */
+html:has(> :is(.home,.recipe)), html:has(> :is(.home,.recipe)) body {
+  --bg:#f5f4f1; --link:#1d4ed8; --hers:#e4e4e0; --rule:#d8d6d0;
+  --ink:#17181a; --muted:#45484e; --paper:#fff; --edge:#777870;
+  --press:var(--hers);
+  --book:ui-serif, Georgia, "Times New Roman", serif;
+  --plain:ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+html:has(> :is(.home,.recipe)):has(> .theme-creme), html:has(> :is(.home,.recipe)) body.theme-creme {
+  --bg:#f8f3e7; --link:#8a4b08; --hers:#e9e1d0; --rule:#ddd4c0;
+}
+html:has(> :is(.home,.recipe)):has(> .theme-sauge), html:has(> :is(.home,.recipe)) body.theme-sauge {
+  --bg:#eef3eb; --link:#1f6b3d; --hers:#dbe4d6; --rule:#cfdacb;
+}
+html:has(> :is(.home,.recipe)):has(> .theme-brique), html:has(> :is(.home,.recipe)) body.theme-brique {
+  --bg:#f7eeea; --link:#9b2c1f; --hers:#ebdfd9; --rule:#dfcfc8;
+}
+:has(> :is(.home,.recipe)) body {
+  --title:32px; --section:24px; --pic:88px; --between:14px;
+  --side:20px; --left:max(var(--side),env(safe-area-inset-left));
+  --right:max(var(--side),env(safe-area-inset-right));
+  font-family:var(--plain);
+}
+@media(min-width:700px) {
+  :has(> :is(.home,.recipe)) body { --title:36px; --section:26px; --pic:104px; --between:18px; --side:32px }
+}
+@media(min-width:1100px) {
+  :has(> :is(.home,.recipe)) body { --title:40px; --section:26px; --pic:112px; --between:20px; --side:40px }
+}
+:has(> :is(.home,.recipe)) :is(.home,.recipe) :is(.large,.ghead) {
+  font-family:var(--book); font-weight:600; overflow-wrap:anywhere;
+}
+:has(> :is(.home,.recipe)) .home .titleline .large, :has(> :is(.home,.recipe)) .recipe .page .large {
+  font-size:calc(var(--title) * var(--type,.95)); line-height:1.15; letter-spacing:-.015em;
+}
+:has(> :is(.home,.recipe)) .home .titleline .large.long { font-size:calc((var(--title) - 4px) * var(--type,.95)) }
+:has(> :is(.home,.recipe)) :is(.home,.recipe) .ghead {
+  font-size:calc(var(--section) * var(--type,.95)); line-height:1.2; letter-spacing:0;
+}
+:has(> :is(.home,.recipe)) :is(.home,.recipe) :is(.rrow,.backrow,.act,.back,.strip,.dots i) {
+  transition:none; animation:none;
+}
+/* Home */
+:has(> :is(.home,.recipe)) .home .page { max-width:1160px; padding-top:calc(16px + env(safe-area-inset-top)) }
+:has(> :is(.home,.recipe)) .home .titleline { min-height:52px; flex-wrap:wrap-reverse; row-gap:0 }
+:has(> :is(.home,.recipe)) .home .titleline .large { min-height:52px }
+/* (design/decisions.md, v2.151) The big picture says what it is: the photo, then under it, never on it, « Dernière
+   recette » when it is, the recipe's title, the size of a name under a large photo, and a chevron that no title pushes away. */
+:has(> :is(.home,.recipe)) .home .cover { margin:12px 0 0 }
+:has(> :is(.home,.recipe)) .home .cover > a { display:block; color:var(--head,var(--ink)); text-decoration:none; border-radius:18px }
+:has(> :is(.home,.recipe)) .home .cover > a:focus-visible { outline:3px solid var(--ink); outline-offset:3px }
+:has(> :is(.home,.recipe)) .home .cover img { display:block; width:100%; height:auto; aspect-ratio:5/3; object-fit:cover; object-position:var(--focus,50% 50%); border-radius:18px }
+:has(> :is(.home,.recipe)) .home .cvlatest { display:block; margin-top:12px; font-size:calc(18px * var(--type,.95)); line-height:1.35; color:var(--muted) }
+:has(> :is(.home,.recipe)) .home .cvline { display:flex; align-items:center; gap:10px; margin-top:12px }
+:has(> :is(.home,.recipe)) .home .cvlatest + .cvline { margin-top:2px }
+:has(> :is(.home,.recipe)) .home .cvtitle { min-width:0; overflow-wrap:anywhere; text-wrap:pretty; font-family:var(--book); font-size:calc(28px * var(--type,.95)); font-weight:600; line-height:1.2 }
+/* A turned square draws in its right half alone: 5 px back, and the 10 px are what is seen; 2 px at the right for its point. */
+:has(> :is(.home,.recipe)) .home .cvline::after { content:""; flex:none; width:10px; height:10px; margin:0 2px 0 -5px; border:solid var(--link); border-width:0 2.5px 2.5px 0; transform:rotate(-45deg) }
+:has(> :is(.home,.recipe)) .home.cards-ligne .cat { margin-top:32px; padding:0; border:0 }
+:has(> :is(.home,.recipe)) .home.cards-ligne .cat > .ghead { margin:0 0 14px }
+:has(> :is(.home,.recipe)) .home.cards-ligne .rows,
+:has(> :is(.home,.recipe)) .home.cards-ligne .rows > li {
+  background:none; border:0; box-shadow:none; border-radius:0; overflow:visible;
+}
+:has(> :is(.home,.recipe)) .home.cards-ligne .rows {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:var(--between) 32px;
+}
+:has(> :is(.home,.recipe)) .home.cards-ligne .rrow::after,
+:has(> :is(.home,.recipe)) .home.cards-ligne .rows > li + li::before { content:none }
+:has(> :is(.home,.recipe)) .home.cards-ligne .rrow {
+  min-height:var(--pic); height:100%; padding:0; gap:14px; border-radius:14px;
+  color:var(--ink); text-decoration:none;
+}
+:has(> :is(.home,.recipe)) .home.cards-ligne .rrow:active { background:var(--hers) }
+:has(> :is(.home,.recipe)) .home.cards-ligne .rrow:focus-visible { outline:2px solid var(--ink); outline-offset:3px }
+/* (design/decisions.md, v2.166, D) Under a mouse, where a click opens a recipe: the photo grows a little inside its frame
+   and the name takes the link's colour; the frame, the name and the rest do not move. Motion reduced: the colour alone.
+   A phone has none of it. `!important`: the names of a home of one to three recipes are coloured by a far heavier rule. */
+.home .pz { overflow:hidden; isolation:isolate }
+.home .thumb.dish { display:block; padding:0 }
+.home .thumb.dish > img { display:block; width:100%; height:100%; max-width:none; object-fit:cover; border-radius:0 }
+.home .cover > a > .pz { display:block; border-radius:18px }
+@media(hover:hover) and (pointer:fine) {
+  .home a:hover :is(.rtitle,.cvtitle) { color:var(--link) !important }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .home .pz img { transition:transform .45s cubic-bezier(.2,.7,.2,1) }
+  .home a:hover .pz img { transform:scale(1.04) }
+}
+:has(> :is(.home,.recipe)) .home.cards-ligne .rrow > .thumb {
+  position:static; flex:none; width:var(--pic); height:var(--pic); object-fit:cover;
+  background:var(--hers); color:var(--muted); border-radius:14px;
+}
+:has(> :is(.home,.recipe)) .home.cards-ligne .rrow > .thumb.paper img {
+  width:100%; height:var(--pic); padding:6px; object-fit:contain; box-shadow:none;
+}
+:has(> :is(.home,.recipe)) .home.cards-ligne .rtext { gap:4px; overflow-wrap:anywhere }
+:has(> :is(.home,.recipe)) .home.cards-ligne .rtitle {
+  font-size:calc(19px * var(--type,.95)); font-weight:600; line-height:1.28; text-wrap:pretty;
+}
+:has(> :is(.home,.recipe)) .home.cards-ligne .rsub {
+  font-size:calc(17px * var(--type,.95)); font-weight:400; line-height:1.35; color:var(--muted);
+}
+@media(min-width:700px) {
+  :has(> :is(.home,.recipe)) .home .cover { margin-top:16px }
+  :has(> :is(.home,.recipe)) .home .cover img { aspect-ratio:2/1; border-radius:22px }
+  .home .cover > a > .pz { border-radius:22px }
+  :has(> :is(.home,.recipe)) .home.cards-ligne .cat { margin-top:40px }
+  :has(> :is(.home,.recipe)) .home.cards-ligne .cat > .ghead { margin-bottom:18px }
+  :has(> :is(.home,.recipe)) .home.cards-ligne .rows { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  :has(> :is(.home,.recipe)) .home.cards-ligne .rrow { gap:16px }
+}
+@media(min-width:1100px) {
+  :has(> :is(.home,.recipe)) .home .cover img { aspect-ratio:21/9 }
+  :has(> :is(.home,.recipe)) .home .cat { grid-template-columns:max(240px,calc(256px * var(--type,.95))) minmax(0,1fr) }
+  :has(> :is(.home,.recipe)) .home.cards-ligne .cat { column-gap:32px }
+  :has(> :is(.home,.recipe)) .home.cards-ligne .cat > .ghead { margin:0; position:static; -webkit-hyphens:auto; hyphens:auto }
+}
+/* Recipe */
+:has(> :is(.home,.recipe)) .recipe .bar { background:var(--bg); backdrop-filter:none; -webkit-backdrop-filter:none }
+:has(> :is(.home,.recipe)) .recipe .bar-in { flex-wrap:wrap; padding-left:max(10px,calc(var(--left) - 10px)) }
+:has(> :is(.home,.recipe)) .recipe .bar-in .back { max-width:100%; overflow-wrap:anywhere }
+:has(> :is(.home,.recipe)) .recipe .hero { border:0; box-shadow:none }
+:has(> :is(.home,.recipe)) .recipe .facts { gap:6px 16px; margin-top:10px }
+:has(> :is(.home,.recipe)) .recipe .facts > span { max-width:100%; overflow-wrap:anywhere }
+:has(> :is(.home,.recipe)) .recipe .facts .tag {
+  background:none; color:var(--muted); font:inherit; white-space:normal; padding:0; min-height:0;
+}
+:has(> :is(.home,.recipe)) .recipe .page .ghead { margin:30px 0 14px }
+:has(> :is(.home,.recipe)) .recipe .page :is(.lines,.steps,.say) {
+  background:none; box-shadow:none; border:0; border-radius:0; overflow:visible;
+}
+:has(> :is(.home,.recipe)) .recipe .page :is(.lines,.steps) > li {
+  padding:0; line-height:1.48; overflow-wrap:anywhere;
+}
+:has(> :is(.home,.recipe)) .recipe .lines > li + li::before,
+:has(> :is(.home,.recipe)) .recipe .steps > li + li::after { content:none }
+:has(> :is(.home,.recipe)) .recipe .page .say { padding:0; line-height:1.5; overflow-wrap:anywhere }
+:has(> :is(.home,.recipe)) .recipe .page .say:not(.story) { padding-left:16px; border-left:3px solid var(--muted) }
+@media(min-width:700px) and (max-width:1099px) {
+  :has(> :is(.home,.recipe)) .recipe :is(.page,.bar-in) { max-width:744px }
+}
+@media(min-width:1100px) {
+  :has(> :is(.home,.recipe)) .recipe .page .col-b > .ghead:first-child { margin-top:22px }}
+/* Keep both columns readable at the narrow edge of the tablet range. */
+@media(min-width:700px) and (max-width:779px) {
+  :has(> :is(.home,.recipe)) .home.cards-ligne { --pic:88px; --side:20px }
+  :has(> :is(.home,.recipe)) .home.cards-ligne .rows { column-gap:24px }
+  :has(> :is(.home,.recipe)) .home.cards-ligne .rrow { gap:14px }
+  :has(> :is(.home,.recipe)) .home.cards-ligne.size-tres-grand .rows { grid-template-columns:minmax(0,1fr) }
+}
+:has(> :is(.home,.recipe)) .recipe .page .act { max-width:100%; overflow-wrap:anywhere }
+:has(> :is(.home,.recipe)) .recipe .page .backrow { max-width:100%; overflow-wrap:anywhere; padding-block:6px }
+:has(> :is(.home,.recipe)) .recipe .page .large { overflow-wrap:anywhere }
+:has(> :is(.home,.recipe)) .recipe .page .hero { min-width:0 }
+
+/* « Garder l'écran allumé »: at the right of « Étapes », or under it when the width lacks; made by
+   page/awake.mjs where the phone can do it. The row takes the heading's place and room; under both, the
+   switch's line (`.awake-no`): the hour, or that the phone refuses. It stands before « Bold », which
+   can leave alone. */
+:has(> :is(.home,.recipe)) .recipe .page .awake-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; column-gap:16px; margin:22px 0 6px }
+:has(> :is(.home,.recipe)) .recipe .page .awake-row > .ghead { margin:0 }
+:has(> :is(.home,.recipe)) .recipe .page .awake {
+  display:flex; align-items:center; gap:12px; max-width:100%; min-height:48px; margin:0; padding:0;
+  border:0; border-radius:12px; background:none; color:var(--muted); font:inherit; font-size:calc(19px * var(--type,.95)); line-height:1.35; text-align:left;
+}
+:has(> :is(.home,.recipe)) .recipe .page .awake-no { flex-basis:100%; margin:0; color:var(--ink); font-size:calc(17px * var(--type,.95)) }
+:has(> :is(.home,.recipe)) .recipe .awake-word { min-width:0; overflow-wrap:anywhere }
+:has(> :is(.home,.recipe)) .recipe .awake-track { flex:none; position:relative; width:52px; height:32px; border-radius:99px; background:var(--hers); box-shadow:inset 0 0 0 2px var(--edge) }
+:has(> :is(.home,.recipe)) .recipe .awake-track::after { content:""; position:absolute; top:4px; left:4px; width:24px; height:24px; border-radius:50%; background:var(--edge) }
+:has(> :is(.home,.recipe)) .recipe .awake[aria-checked="true"] .awake-track { background:var(--link); box-shadow:none }
+:has(> :is(.home,.recipe)) .recipe .awake[aria-checked="true"] .awake-track::after { left:24px; background:var(--paper) }
+@media(min-width:1100px) { :has(> :is(.home,.recipe)) .recipe .page .col-b > .awake-row:first-child { margin-top:14px } }
+
+/* ===== « Bold » (design/look.md, v2.126, point 9): a last layer over « carnet », removable alone — everything from this
+   line to the end of the file. Photographs of 96 px on a phone, more air between two
+   categories, her story on the tint in a larger serif. No markup, no script. */
+@media(min-width:360px) and (max-width:699px) { :has(> :is(.home,.recipe)) body { --pic:96px } }
+:has(> :is(.home,.recipe)) .home.cards-ligne .cat + .cat { margin-top:44px }
+@media(min-width:700px) { :has(> :is(.home,.recipe)) .home.cards-ligne .cat + .cat { margin-top:52px } }
+:has(> :is(.home,.recipe)) .recipe .page .say.story {
+  padding:22px 20px 24px; background:var(--hers); border-radius:14px;
+  font-family:var(--book); font-weight:400; font-size:calc(22px * var(--type,.95)); line-height:1.45;
+}
+/* While the home holds THREE recipes or fewer and no cover is chosen, the photo of a
+   dish takes its column's width, its name under it in the large serif: the same single link. The home is the list from the
+   fourth recipe: 4, 3 + 1, 2 + 2, 2 + 1 + 1, 1 + 1 + 1 + 1, the five shapes the long selector leaves out. A recipe with no
+   photo of its dish keeps its row, its name in the same serif, smaller. The 640 px column is for a home that holds a single recipe. */
+:has(> :is(.home,.recipe)) .home.cards-ligne:has(.cat:only-of-type .rows > li:only-child .thumb.dish):not(:has(.cover)) .rows { grid-template-columns:minmax(0,640px) }
+:has(> :is(.home,.recipe)) .home.cards-ligne:not(:has(.cover), :has(.rows > li:nth-child(4)), :has(.cat:nth-of-type(4)), :has(.rows > li:nth-child(3)):has(.cat:nth-of-type(2)), :has(.rows > li:nth-child(2)):has(.cat:nth-of-type(3)), :has(.cat:nth-of-type(1) li:nth-child(2)):has(.cat:nth-of-type(2) li:nth-child(2))) .rows { align-items:start; row-gap:32px }
+:has(> :is(.home,.recipe)) .home.cards-ligne:not(:has(.cover), :has(.rows > li:nth-child(4)), :has(.cat:nth-of-type(4)), :has(.rows > li:nth-child(3)):has(.cat:nth-of-type(2)), :has(.rows > li:nth-child(2)):has(.cat:nth-of-type(3)), :has(.cat:nth-of-type(1) li:nth-child(2)):has(.cat:nth-of-type(2) li:nth-child(2))) .rtitle { font-family:var(--book); font-size:calc(var(--small-name,22px) * var(--type,.95)); line-height:1.25 }
+@media(max-width:359px) { :has(> :is(.home,.recipe)) body { --small-name:19px } }
+:has(> :is(.home,.recipe)) .home.cards-ligne:not(:has(.cover), :has(.rows > li:nth-child(4)), :has(.cat:nth-of-type(4)), :has(.rows > li:nth-child(3)):has(.cat:nth-of-type(2)), :has(.rows > li:nth-child(2)):has(.cat:nth-of-type(3)), :has(.cat:nth-of-type(1) li:nth-child(2)):has(.cat:nth-of-type(2) li:nth-child(2))) .rrow:has(> .thumb.dish) {
+  flex-direction:column; align-items:stretch; gap:14px; border-radius:18px;
+}
+:has(> :is(.home,.recipe)) .home.cards-ligne:not(:has(.cover), :has(.rows > li:nth-child(4)), :has(.cat:nth-of-type(4)), :has(.rows > li:nth-child(3)):has(.cat:nth-of-type(2)), :has(.rows > li:nth-child(2)):has(.cat:nth-of-type(3)), :has(.cat:nth-of-type(1) li:nth-child(2)):has(.cat:nth-of-type(2) li:nth-child(2))) .rrow > .thumb.dish {
+  width:100%; height:auto; aspect-ratio:4/3; border-radius:18px;
+}
+:has(> :is(.home,.recipe)) .home.cards-ligne:not(:has(.cover), :has(.rows > li:nth-child(4)), :has(.cat:nth-of-type(4)), :has(.rows > li:nth-child(3)):has(.cat:nth-of-type(2)), :has(.rows > li:nth-child(2)):has(.cat:nth-of-type(3)), :has(.cat:nth-of-type(1) li:nth-child(2)):has(.cat:nth-of-type(2) li:nth-child(2))) .rrow:has(> .thumb.dish) .rtitle {
+  font-family:var(--book); font-size:calc(28px * var(--type,.95)); line-height:1.2;
+}
+/* The expert's final call. In cream alone, a very dark brown for the headings, for the names while the home
+   holds one to three recipes, and at 40 % for the tip's line. The way back at a recipe's foot is its words and its chevron. */
+:has(> :is(.home,.recipe)) body.theme-creme { --head:#38261d; --tip:rgb(56 38 29 / .4) }
+:has(> :is(.home,.recipe)) :is(.home,.recipe) :is(.large,.ghead) { color:var(--head,var(--ink)) }
+:has(> :is(.home,.recipe)) .home.cards-ligne:not(:has(.cover), :has(.rows > li:nth-child(4)), :has(.cat:nth-of-type(4)), :has(.rows > li:nth-child(3)):has(.cat:nth-of-type(2)), :has(.rows > li:nth-child(2)):has(.cat:nth-of-type(3)), :has(.cat:nth-of-type(1) li:nth-child(2)):has(.cat:nth-of-type(2) li:nth-child(2))) .rtitle { color:var(--head,var(--ink)) }
+:has(> :is(.home,.recipe)) .recipe .page .say:not(.story) { border-left-color:var(--tip,var(--muted)) }
+:has(> :is(.home,.recipe)) .recipe .page:not(.nothing) .backrow:not(:active) { background:none }
+:has(> :is(.home,.recipe)) .recipe .page:not(.nothing) .backrow { border:0; box-shadow:none }
+@media(min-width:1100px) { :has(> :is(.home,.recipe)) .recipe .page > .cols ~ .backrow { margin-left:-18px } }

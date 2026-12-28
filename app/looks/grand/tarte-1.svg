@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+  <title>Placeholder photo, drawn in code: a whole lemon tart on a wooden table, seen from above, a folded cloth at one corner. A made-up example for the « Grand » pictures, not one of her photos.</title>
+  <defs>
+    <filter id="wood" x="0" y="0" width="1600" height="1200" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0018 0.035" numOctaves="4" seed="21" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.2  0 0 0 0 0.1  0 0 0 0 0.04  2.2 0 0 0 -0.9" result="ink"/>
+      <feComposite in="ink" in2="SourceGraphic" operator="in" result="grain"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="grain"/></feMerge>
+    </filter>
+    <filter id="curd" x="300" y="100" width="1000" height="1000" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="4" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.86  0 0 0 0 0.56  0 0 0 0 0.05  1.6 0 0 0 -0.78" result="ink"/>
+      <feComposite in="ink" in2="SourceGraphic" operator="in" result="patch"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="patch"/></feMerge>
+    </filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="26"/></filter>
+    <filter id="blur6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    <radialGradient id="curdFill" cx="42%" cy="38%" r="70%">
+      <stop offset="0" stop-color="#fbe36a"/><stop offset=".7" stop-color="#f3c93a"/><stop offset="1" stop-color="#e0a92a"/>
+    </radialGradient>
+    <radialGradient id="light" cx="28%" cy="18%" r="95%">
+      <stop offset="0" stop-color="#fff6dc" stop-opacity=".34"/><stop offset=".55" stop-color="#fff6dc" stop-opacity="0"/><stop offset="1" stop-color="#1a0d04" stop-opacity=".34"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="1200" fill="#9b6a3f" filter="url(#wood)"/>
+  <path d="M0 402h1600M0 806h1600" stroke="#4a2c14" stroke-opacity=".55" stroke-width="5"/>
+
+  <!-- the cloth -->
+  <g transform="rotate(-14 1380 1010)">
+    <rect x="1150" y="860" width="560" height="420" fill="#eef1f2"/>
+    <path d="M1150 930h560M1150 960h560M1230 860v420M1260 860v420" stroke="#5f86a8" stroke-opacity=".7" stroke-width="10"/>
+    <rect x="1150" y="860" width="560" height="26" fill="#000" fill-opacity=".08"/>
+  </g>
+
+  <!-- the tart -->
+  <ellipse cx="826" cy="632" rx="430" ry="424" fill="#1c0e05" fill-opacity=".55" filter="url(#soft)"/>
+  <circle cx="800" cy="600" r="418" fill="#b9772f"/>
+  <circle cx="800" cy="600" r="404" fill="none" stroke="#d9a253" stroke-width="30" stroke-dasharray="46 20" stroke-linecap="round"/>
+  <circle cx="800" cy="600" r="404" fill="none" stroke="#8f561c" stroke-opacity=".5" stroke-width="4" stroke-dasharray="6 60" stroke-dashoffset="-50"/>
+  <circle cx="800" cy="600" r="372" fill="#a9661f"/>
+  <circle cx="800" cy="600" r="364" fill="url(#curdFill)" filter="url(#curd)"/>
+  <ellipse cx="690" cy="470" rx="170" ry="96" fill="#fffbe0" fill-opacity=".5" filter="url(#soft)" transform="rotate(-28 690 470)"/>
+  <path d="M560 420q60-70 150-92" fill="none" stroke="#fffdf0" stroke-opacity=".75" stroke-width="12" stroke-linecap="round" filter="url(#blur6)"/>
+
+  <!-- three thin slices of lemon on top -->
+  <g id="slice">
+    <circle cx="800" cy="600" r="74" fill="#f6dc55" stroke="#e8b730" stroke-width="9"/>
+    <circle cx="800" cy="600" r="58" fill="#fbef9c"/>
+    <path d="M800 546v108M746 600h108M762 562l76 76M838 562l-76 76" stroke="#f3d64c" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="800" cy="600" r="9" fill="#f7e27a"/>
+  </g>
+  <use href="#slice" transform="translate(-92 -30) rotate(18 800 600)"/>
+  <use href="#slice" transform="translate(70 62) rotate(-25 800 600)"/>
+
+  <rect width="1600" height="1200" fill="url(#light)"/>
+</svg>

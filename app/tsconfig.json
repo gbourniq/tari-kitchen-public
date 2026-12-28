@@ -1,0 +1,19 @@
+{
+  // The Worker and its tests in the Workers runtime; types from `wrangler types` (scripts/gate.sh) and the Vitest
+  // plugin. The browser tests and the scripts' tests are tsconfig.node.json's; app/looks/ is never included.
+  "compilerOptions": {
+    "target": "es2024",
+    "module": "es2022",
+    "moduleResolution": "bundler",
+    "lib": ["es2024"],
+    "types": ["@cloudflare/vitest-plugin/types"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "verbatimModuleSyntax": false
+  },
+  "include": ["src/**/*.ts", "test/**/*.ts"]
+}

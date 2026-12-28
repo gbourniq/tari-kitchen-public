@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ma cuisine</title>
+<link rel="stylesheet" href="clair.css">
+</head>
+<body>
+<!-- Candidate look « Clair », round 2 — a static page, not the app: her section at S2, the moment the reply arrives,
+     before her tap. The clafoutis is a made-up example, not hers. -->
+<header class="bar">
+  <div class="bar-row">
+    <span class="me-name">Ma cuisine</span>
+    <a class="to-site" href="home.html">Voir mon site</a>
+  </div>
+  <div class="todo-row">
+    <button class="todo" type="button" aria-expanded="false">À compléter&nbsp;·&nbsp;1<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button>
+  </div>
+</header>
+
+<main class="thread">
+  <div class="mine"><img src="../shared/clafoutis-page.svg" alt="Photo de la recette sur papier" width="1200" height="1600"></div>
+
+  <p class="said">J'ai lu ton clafoutis aux cerises, sauf la quantité de sucre. Tu me la dis&nbsp;?</p>
+
+  <article class="card">
+    <p class="card-head">Voici la recette</p>
+    <h2 class="card-title">Clafoutis aux cerises</h2>
+    <div class="frame paper c-desserts"><img src="../shared/clafoutis-page.svg" alt="" width="1200" height="1600"></div>
+    <p class="ptag">Photo de la recette sur papier</p>
+    <p class="cat c-desserts">Rangée dans&nbsp;: <span class="tag">Desserts</span></p>
+
+    <h3>Ingrédients</h3>
+    <ul class="ings">
+      <li><span class="q">500&nbsp;g</span> de cerises</li>
+      <li><span class="q">3</span> œufs</li>
+      <li><mark class="unsure">sucre (à vérifier)</mark></li>
+      <li><span class="q">25&nbsp;cl</span> de lait</li>
+    </ul>
+
+    <h3>Étapes</h3>
+    <ol class="steps">
+      <li><span>Beurrer le plat et y mettre les cerises.</span></li>
+      <li><span>Battre les œufs avec le sucre, puis ajouter le lait.</span></li>
+      <li><span>Verser sur les cerises et cuire 40&nbsp;minutes à 180&nbsp;°C.</span></li>
+    </ol>
+
+    <p class="state">Brouillon&nbsp;: personne ne la voit encore.</p>
+    <div class="acts">
+      <button class="btn main" type="button">Publier</button>
+      <button class="btn" type="button">Corriger</button>
+    </div>
+  </article>
+</main>
+
+<form class="box">
+  <div class="box-row">
+    <label class="photo"><input type="file" accept="image/*" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5A1.5 1.5 0 0 1 5 7h2.2l1.4-2h6.8l1.4 2H19a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/><circle cx="12" cy="13" r="3.3"/></svg>Photo</label>
+    <textarea class="field" rows="1" placeholder="Parle ou écris ici"></textarea>
+    <button class="send" type="submit" aria-label="Envoyer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.5M6 11.5l6-6 6 6"/></svg></button>
+  </div>
+</form>
+</body>
+</html>

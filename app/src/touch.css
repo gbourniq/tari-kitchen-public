@@ -1,0 +1,29 @@
+/* Every touch is seen, at once, and a wait has one sign (design/decisions.md), on the readers' pages and in
+   her kitchen: the ground a control takes under the finger, held by `going` until the new page or the answer
+   (src/page/touch.mjs), and the line of a wait. `--touch` is mixed on the body, from the ground of the page and of its
+   theme. The ground is `!important` because it is the one answer to a finger: no look, no part of a page, says another. */
+body { --touch: color-mix(in srgb, var(--bg) 88%, var(--ink)); }
+/* The phone's own flash, given to what answers a touch and to nothing else: the title of her site is the hidden door. */
+html { -webkit-tap-highlight-color: transparent; }
+a, button, summary, label.photo-btn, [role="button"], .w-text { -webkit-tap-highlight-color: rgb(23 24 26 / .14); }
+:is(a, button, summary, label.photo-btn, [role="button"], .w-text):is(:active, .going):not(:disabled) { background-color: var(--touch) !important; transition: none !important; }
+.btn.main:is(:active, .going):not(:disabled) { background-color: color-mix(in srgb, var(--main) 78%, white) !important; }
+.cover > a:is(:active, .going) img { opacity: .82; }
+/* its ground goes 10 px past its words on every side: a shadow, so nothing moves and the letters stay on the page's edge */
+.cover > a:is(:active, .going) { box-shadow: 0 0 0 10px var(--touch) !important; }
+/* The place of a photo still on its way has a ground on the home's cover and at the top of a recipe too, as a row's has. */
+.hero img:not(.paper), .cover img { background-color: var(--hers); }
+
+/* After 0.3 s: a line of 3 px in the colour of the links, under the safe area, over everything, moving nothing. */
+.going-line {
+  position: fixed; z-index: 2147483647; top: env(safe-area-inset-top); left: 0; right: 0; height: 3px;
+  overflow: hidden; pointer-events: none; background: color-mix(in srgb, var(--link) 25%, transparent);
+}
+.going-line::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; background: var(--link); animation: going 1.2s linear infinite; }
+@keyframes going { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@media (prefers-reduced-motion: reduce) { .going-line::before { width: 100%; animation: none; } }
+
+/* No ring after a touch, on any control (design/product.md, v2.152): it is for a real keyboard, and `hands` says there is
+   none (src/page/touch.mjs). One rule, for every place that draws one: a control's own, and a label's for the field inside
+   it. The edge of her box while she writes is in src/page/cuisine.css. */
+.hands :is(:focus-visible, .photo-btn:focus-within, :focus-visible + .w-text) { outline: none !important; }

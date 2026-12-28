@@ -1,0 +1,137 @@
+[
+ {
+  "id": "exemple-aperitif",
+  "title": "Exemple d'apéritif",
+  "category": "Apéritifs",
+  "serves": "4",
+  "time": "10 min",
+  "ingredients": [
+   "2 ingrédients inventés",
+   "100 g d'un autre"
+  ],
+  "steps": [
+   "Une première étape inventée.",
+   "Une seconde étape inventée."
+  ]
+ },
+ {
+  "id": "exemple-entree",
+  "title": "Exemple d'entrée",
+  "category": "Entrées",
+  "serves": "4",
+  "time": "10 min",
+  "ingredients": [
+   "2 ingrédients inventés",
+   "100 g d'un autre"
+  ],
+  "steps": [
+   "Une première étape inventée.",
+   "Une seconde étape inventée."
+  ]
+ },
+ {
+  "id": "exemple-soupe",
+  "title": "Exemple de soupe",
+  "category": "Soupes",
+  "serves": "4",
+  "time": "10 min",
+  "ingredients": [
+   "2 ingrédients inventés",
+   "100 g d'un autre"
+  ],
+  "steps": [
+   "Une première étape inventée.",
+   "Une seconde étape inventée."
+  ]
+ },
+ {
+  "id": "exemple-plat",
+  "title": "Exemple de plat",
+  "category": "Plats",
+  "serves": "4",
+  "time": "10 min",
+  "ingredients": [
+   "2 ingrédients inventés",
+   "100 g d'un autre"
+  ],
+  "steps": [
+   "Une première étape inventée.",
+   "Une seconde étape inventée."
+  ]
+ },
+ {
+  "id": "exemple-accompagnement",
+  "title": "Exemple d'accompagnement",
+  "category": "Accompagnements",
+  "serves": "4",
+  "time": "10 min",
+  "ingredients": [
+   "2 ingrédients inventés",
+   "100 g d'un autre"
+  ],
+  "steps": [
+   "Une première étape inventée.",
+   "Une seconde étape inventée."
+  ]
+ },
+ {
+  "id": "exemple-sauce",
+  "title": "Exemple de sauce",
+  "category": "Sauces",
+  "serves": "4",
+  "time": "10 min",
+  "ingredients": [
+   "2 ingrédients inventés",
+   "100 g d'un autre"
+  ],
+  "steps": [
+   "Une première étape inventée.",
+   "Une seconde étape inventée."
+  ]
+ },
+ {
+  "id": "exemple-dessert",
+  "title": "Exemple de dessert",
+  "category": "Desserts",
+  "serves": "4",
+  "time": "10 min",
+  "ingredients": [
+   "2 ingrédients inventés",
+   "100 g d'un autre"
+  ],
+  "steps": [
+   "Une première étape inventée.",
+   "Une seconde étape inventée."
+  ]
+ },
+ {
+  "id": "exemple-confiture",
+  "title": "Exemple de confiture",
+  "category": "Confitures",
+  "serves": "4",
+  "time": "10 min",
+  "ingredients": [
+   "2 ingrédients inventés",
+   "100 g d'un autre"
+  ],
+  "steps": [
+   "Une première étape inventée.",
+   "Une seconde étape inventée."
+  ]
+ },
+ {
+  "id": "exemple-boisson",
+  "title": "Exemple de boisson",
+  "category": "Boissons",
+  "serves": "4",
+  "time": "10 min",
+  "ingredients": [
+   "2 ingrédients inventés",
+   "100 g d'un autre"
+  ],
+  "steps": [
+   "Une première étape inventée.",
+   "Une seconde étape inventée."
+  ]
+ }
+]

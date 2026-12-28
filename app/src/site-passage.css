@@ -1,0 +1,14 @@
+/* The photo that travels to its recipe, and back (design/decisions.md; page/passage.mjs): the photo
+   alone moves, cropped as it grows and never stretched; the rest of the page changes at once. */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+::view-transition { pointer-events: none; }
+::view-transition-old(root) { display: none; }
+::view-transition-new(root) { animation: none; }
+::view-transition-group(plat) { animation-duration: .32s; animation-timing-function: cubic-bezier(.4, 0, .1, 1); }
+::view-transition-image-pair(plat) { overflow: clip; border-radius: var(--vers, 0); animation: coins .32s cubic-bezier(.4, 0, .1, 1); }
+@keyframes coins { from { border-radius: var(--de, 0); } }
+::view-transition-old(plat), ::view-transition-new(plat) { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; animation: none; }
+/* going, the recipe's own photo comes over the small one, which holds the place until it is there; back, it is the one that shrinks */
+::view-transition-new(plat) { animation: arrive .2s linear both; }
+@keyframes arrive { from { opacity: 0; } }
+:has(> .home)::view-transition-new(plat) { display: none; }

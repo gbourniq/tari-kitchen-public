@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ma cuisine</title>
+<link rel="stylesheet" href="vitrine.css">
+</head>
+<!-- « Vitrine », her section as in elle.html, scrolled to the card's end (« Publier », « Corriger »), with « À compléter » open: its one line and « Fermer ».
+     A made-up example, not hers. -->
+<body>
+<div class="app">
+  <header class="k-head">
+    <div class="k-bar">
+      <h1 class="k-title">Ma cuisine</h1>
+      <a class="k-site" href="home.html">Voir mon site</a>
+    </div>
+    <button class="todo-pill" type="button" aria-expanded="true" aria-controls="todo-list">À compléter&nbsp;·&nbsp;1<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button>
+
+    <div class="todo-panel" id="todo-list">
+      <button class="todo-item" type="button"><span><b>Gratin dauphinois</b> — les étapes</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
+      <div class="todo-close-row"><button class="btn todo-close" type="button">Fermer</button></div>
+    </div>
+  </header>
+
+  <div class="scrim" aria-hidden="true"></div>
+
+  <main class="thread at-end">
+    <div class="msgs">
+      <figure class="msg-photo"><img src="../shared/clafoutis-page.svg" alt="" width="1200" height="1600"></figure>
+
+      <p class="msg-chat">J'ai lu ton clafoutis aux cerises, sauf la quantité de sucre. Tu me la dis&nbsp;?</p>
+
+      <article class="rcard cat-desserts">
+        <div class="rcard-head">
+          <p class="rcard-kicker">Voici la recette</p>
+          <h2 class="rcard-title">Clafoutis aux cerises</h2>
+        </div>
+        <figure class="rcard-photo"><img src="../shared/clafoutis-page.svg" alt="" width="1200" height="1600"></figure>
+        <div class="rcard-body">
+          <span class="tag tag-plain">Photo de la recette sur papier</span>
+          <p class="rcard-cat">Rangée dans&nbsp;: <span class="tag">Desserts</span></p>
+
+          <h3 class="rcard-h">Ingrédients</h3>
+          <ul class="ingredients">
+            <li>500 g de cerises</li>
+            <li>3 œufs</li>
+            <li><mark class="doubt">sucre (à vérifier)</mark></li>
+            <li>25 cl de lait</li>
+          </ul>
+
+          <h3 class="rcard-h">Étapes</h3>
+          <ol class="steps">
+            <li>Beurrer le plat et y mettre les cerises.</li>
+            <li>Battre les œufs avec le sucre, puis ajouter le lait.</li>
+            <li>Verser sur les cerises et cuire 40 minutes à 180&nbsp;°C.</li>
+          </ol>
+
+          <div class="rcard-foot">
+            <p class="rcard-state">Brouillon&nbsp;: personne ne la voit encore.</p>
+            <div class="rcard-actions">
+              <button class="btn btn-tomato" type="button">Publier</button>
+              <button class="btn" type="button">Corriger</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <div class="box">
+    <button class="box-photo" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.6A2.6 2.6 0 0 1 6.6 6h1.5l1.5-2.2h4.8L15.9 6h1.5A2.6 2.6 0 0 1 20 8.6v8a2.6 2.6 0 0 1-2.6 2.6H6.6A2.6 2.6 0 0 1 4 16.6z"/><circle cx="12" cy="12.4" r="3.4"/></svg>Photo</button>
+    <textarea class="box-text" rows="1" placeholder="Parle ou écris ici"></textarea>
+    <button class="box-send" type="button" aria-label="Envoyer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.5M6 11.5l6-6 6 6"/></svg></button>
+  </div>
+</div>
+</body>
+</html>
