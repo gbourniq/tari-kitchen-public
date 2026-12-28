@@ -168,29 +168,39 @@ export class TurnObject extends DurableObject<Env> {
     // `relayed`: her message for him is noted, and the site says so FIRST in the reply that closes the turn,
     // once, so that a question about a memory ends it.
     // `noted`: a step on her memories left her agent something to say or to do beside its sentence.
-    let relayed = false, noted = false;
+    // `done`: a step of this turn, of this answer or an earlier one, did something she must be told of; reading a recipe or a list is not one.
+    // `failed`: the last such step was refused, or could not be written.
+    let relayed = false, noted = false, done = false, failed = false;
+    // The reply this turn may already end on, its steps all made, while her agent is asked for a sentence more: a call that
+    // fails then, or has nothing to say, never undoes it.
+    let ready: { text: string; fixedId: string | null; opening: boolean; corrected: boolean } | null = null;
     const withRelay = (text: string) => (relayed ? [WORDS["wish.relay"], text.replace(WORDS["wish.relay"], "").trim()].filter(Boolean).join("\n\n") : text);
     let closing = false; // the same save refused twice: one more call, for her reply only
     for (let n = 1; n <= MAX_CALLS; n++) {
-      const reply = await this.call(state, toolResults);
+      const reply = await this.call(state, toolResults).catch((e) => { if (ready) return null; throw e; });
+      if (!reply) return ready!;
       const stopped: string | null = reply.stop_reason;
+      if (ready && stopped !== "tool_use" && (stopped !== "end_turn" || !textOf(reply.content))) return ready;
       // An output the provider could not hold to a tool's schema: discarded whole — no tool run, no
       // word shown — and the turn fails in passing: her message kept, « Réessayer », one alerte; no loop of ours.
       if (stopped === "schema_enforcement_failed") throw refused("schema_enforcement_failed");
       lastText = textOf(reply.content) || lastText;
       if (stopped === "tool_use") {
         if (n === MAX_CALLS || closing) break; // the sixth call asked for more, or a tool again after the same save refused twice: below
+        ready = null; // what follows is a new step: its own end
         // Every step of the answer is run, a memory kept or corrected first, so that what the others write is compared
         // with it; the rest in the order asked — `to_recipe` after a save written ahead of it, or that save would undo
         // the copy. The results go back in the order they were asked for.
         const asked = reply.content.filter((block) => block.type === "tool_use"), results = new Map<string, Anthropic.ToolResultBlockParam>();
         const hers = (block: Anthropic.ToolUseBlock) => block.name === "her_memories" && ["keep", "change"].includes(String((block.input as { action?: unknown } | null)?.action));
+        const reads = (block: Anthropic.ToolUseBlock) => block.name === "find_recipe" || (["her_memories", "example_recipes"].includes(block.name) && (block.input as { action?: unknown } | null)?.action === "list");
         let ends = false, asks = false;
         for (const block of [...asked.filter(hers), ...asked.filter((b) => !hers(b))]) {
           const outcome = await runTool(env, block, facts4tools);
           results.set(block.id, outcome.result);
           if (outcome.end) ends = relayed = true;
-          else if (!outcome.closed) asks = true;
+          else if (!outcome.closed) { asks = true; done ||= !reads(block); }
+          if (!outcome.end && !reads(block)) failed = outcome.result.is_error === true;
           if (outcome.closed === "noted") noted = true;
           if (outcome.last) closing = true;
         }
@@ -198,10 +208,12 @@ export class TurnObject extends DurableObject<Env> {
         // `wish.relay` ends the turn with no further call, before the sentence on a memory if there is one: only when every
         // other step of this answer is one on her memories that gave its sentence and nothing more to do. A search, a list,
         // a save, a step that failed, a memory still to leave its recipe, two sentences: her agent then speaks, and the
-        // relay opens its reply. No step is lost without a word.
+        // relay opens its reply. The same when a step of an earlier answer did something (`done`): a quantity put in a
+        // recipe and then a word for him are both told. No step is lost without a word.
         const said = [...new Set(facts4tools.sentences?.values())];
-        if (ends && !asks && !noted && said.length <= 1 && said[0] !== null) {
-          return { text: said[0] ? withRelay(said[0]) : WORDS["wish.relay"], fixedId: said[0] ? null : "wish.relay", opening:facts.firstSinceOpening, corrected: corrected !== null };
+        if (ends && !asks && !noted && !failed && said.length <= 1 && said[0] !== null) {
+          ready = { text: said[0] ? withRelay(said[0]) : WORDS["wish.relay"], fixedId: said[0] ? null : "wish.relay", opening:facts.firstSinceOpening, corrected: corrected !== null };
+          if (!done) return ready;
         }
         continue;
       }
@@ -213,6 +225,7 @@ export class TurnObject extends DurableObject<Env> {
       if (!lastText) throw refused("empty reply");
       return { text: withRelay(lastText), fixedId: null, opening: facts.firstSinceOpening, corrected: corrected !== null };
     }
+    if (ready) return ready;
     // The six-call cap (§6): the reply the model had, or err.chat with no button; an alerte either way.
     // The same end for a turn that would not stop asking for a save refused twice: it never runs on to the cap.
     const cause = closing ? "sauvegarde refusée" : "six appels";

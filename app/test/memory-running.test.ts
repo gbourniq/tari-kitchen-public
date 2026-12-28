@@ -11,7 +11,7 @@ import { herMemories } from "../src/memory-tool";
 import type { TurnObject } from "../src/turn";
 import { WORDS } from "../src/words";
 import { ME, addHerKey, chatLines, ended, post, rows, send, toolResult, turns } from "./helpers";
-import { message, saveDraft, stubModel, text, tool, type Step } from "./stub-model";
+import { apiError, message, saveDraft, stubModel, text, tool, type Step } from "./stub-model";
 import { stubTelegram, unstubTelegram, withBot } from "./stub-telegram";
 import { FAILED, addHisKey, claim, result, seedWish, states } from "./wish-helpers";
 
@@ -286,6 +286,30 @@ describe("which step ends the turn, and which comes first", () => {
     const alone = stubModel([ask(him())]), { turn } = await send("Un mot inventé.");
     expect(alone.sent).toHaveLength(1);
     expect(await chatLines(turn)).toEqual([{ text: RELAY, fixed_id: "wish.relay" }]);
+  });
+  it("a step made BEFORE the message for him is said too: a save, then his message alone; a search alone before it is not", async () => {
+    const id = await dish(), search = () => tool("find_recipe", "toolu_find", { words: null, recipe_id: id }), save = () => saveDraft("toolu_save", { recipe_id: id, time: "2 h" });
+    const stub = stubModel([ask(search()), ask(save()), ask(him()), say("La recette inventée a son temps.")]), { turn } = await send("Mets 2 h, et dis-lui bonjour.");
+    expect(stub.sent).toHaveLength(4);
+    expect(await chatLines(turn)).toEqual([{ text: `${RELAY}\n\nLa recette inventée a son temps.`, fixed_id: null }]);
+    // Her agent finds nothing to add: his line is the reply, and never a turn that failed after what it did.
+    const mute = stubModel([ask(saveDraft("toolu_again", { recipe_id: id, time: "3 h" })), ask(him()), say("")]), quiet = await send("Mets 3 h, et dis-lui bonjour.");
+    expect(mute.sent).toHaveLength(3);
+    expect(await ended(quiet.turn)).toEqual({ status: "fait", error_kind: null });
+    expect(await chatLines(quiet.turn)).toEqual([{ text: RELAY, fixed_id: "wish.relay" }]);
+    // The call for that sentence fails, or is cut: what was done stays said by his line, and the turn has not failed.
+    for (const last of [apiError(400, "invalid_request_error", "made up"), { body: message([text("Une réponse inventée, cou")], "max_tokens") }]) {
+      stubModel([ask(saveDraft("toolu_more", { recipe_id: id, time: "4 h" })), ask(him()), last]);
+      const { turn: t } = await send("Mets 4 h, et dis-lui bonjour.");
+      expect(await ended(t)).toEqual({ status: "fait", error_kind: null });
+      expect(await chatLines(t)).toEqual([{ text: RELAY, fixed_id: "wish.relay" }]);
+    }
+    // A save that was refused, then his message, and no word: never closed as if all was done.
+    stubModel([ask(saveDraft("toolu_no", { recipe_id: "0".repeat(32), time: "5 h" })), ask(him()), say("")]);
+    expect((await ended((await send("Mets 5 h, et dis-lui bonjour.")).turn)).status).toBe("échoué");
+    const only = stubModel([ask(search()), ask(him())]), asked = await send("Dis-lui bonjour, pour cette recette inventée.");
+    expect(only.sent).toHaveLength(2);
+    expect(await chatLines(asked.turn)).toEqual([{ text: RELAY, fixed_id: "wish.relay" }]);
   });
   it("two memories, one said for her and one not, with a message for him: two sentences, so her agent speaks", async () => {
     const id = await dish(), one = "La rebouteuse Eudoxie Tranchemontagne soignait les poules au tilleul.", two = "Le facteur Isidore Pampelune livrait le courrier sur des échasses.";

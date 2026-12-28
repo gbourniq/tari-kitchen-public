@@ -189,9 +189,9 @@ read from the router's own code, so a new route fails the test until someone has
 
 ## How it is tested
 
-**1,950 automated tests** run on your computer against a stand-in for the model. No key, no account, no cost.
+**1,951 automated tests** run on your computer against a stand-in for the model. No key, no account, no cost.
 
-- **1,234** run in Cloudflare's own runtime, with a real local database and bucket.
+- **1,235** run in Cloudflare's own runtime, with a real local database and bucket.
 - **242** check the configuration, the migrations and the deploy scripts.
 - **474** open the pages in a real browser at a phone's size: touch, keyboard, slow network.
 

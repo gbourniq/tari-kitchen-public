@@ -89,7 +89,8 @@ prompt, or read the private repository's history, so with this copy's stand-ins 
 `window`, `agent-words` and `release-news`; in `app/e2e/` `photo-out` and `wish-card`. One Node test
 more skips itself, since the copy has no picture of the site. Five browser tests skip themselves, since they
 are for another setting. Every layer was run on this copy at release 7, with nothing failing: 1,227 unit tests, 238 Node
-tests and 467 browser tests pass, on a Mac with Google Chrome.
+tests and 467 browser tests pass, on a Mac with Google Chrome. The small release after it added one unit test, run in the
+private repository only.
 
 ## Reading the code
 

@@ -224,7 +224,7 @@ Run from the repository's top. First, once and after `package-lock.json` changes
 
 ### Tests
 
-1,234 unit tests in 95 files, 242 Node tests in 29 files and 474 browser tests in 51 files. All data is made up.
+1,235 unit tests in 95 files, 242 Node tests in 29 files and 474 browser tests in 51 files. All data is made up.
 
 | Path | What it holds |
 |---|---|

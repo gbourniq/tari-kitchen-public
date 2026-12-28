@@ -558,7 +558,7 @@ Alerts that are not sent this way are still rows, counted on the owner's state p
 
 | Layer | Where | Size at release 7, in this copy |
 |---|---|---|
-| Unit and integration, in the Workers runtime with local D1, R2 and the object; the model is a strict stub | `app/test/` | 95 test files, 1,234 tests |
+| Unit and integration, in the Workers runtime with local D1, R2 and the object; the model is a strict stub | `app/test/` | 95 test files, 1,235 tests |
 | Node tests: configuration shape, migrations, texts, scripts | `app/test-node/` | 29 test files, 242 tests |
 | Browser, Chromium at a 393-wide phone viewport with an Android user agent, against local `wrangler dev` and a model stub; includes accessibility checks | `app/e2e/` | 51 test files, about 480 cases |
 | WebKit, on the test copy, real model | `app/scripts/webkit-check.sh` | one script |

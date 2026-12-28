@@ -364,7 +364,7 @@ const noteWish: Runner = async (env, input, run) => {
   if (kind === "souhait") return wishStep(env, input, run, words as string, summary);
   await recipes.addWish(env, run.turnId, run.messageId, kind, words as string, summary);
   // The note is read only when the turn goes on, for another step of the same answer (turn.ts).
-  if (kind === "pour Guillaume") return { noted: true, note: "The site tells her so itself, before your reply: do not say it.", end: "wish.relay" };
+  if (kind === "pour Guillaume") return { noted: true, note: "The site tells her so itself, before your reply: do not say it. Say what else you did for her in this turn, in a sentence, and end as end_your_reply_with says where a step gave one.", end: "wish.relay" };
   // Something that does not work: as for a wish, the chat speaks again — the help first, then this
   // sentence. A message for him ends the turn on its line, with no room for help. He is told from him.ts.
   return { noted: true, end_your_reply_with: WORDS["wish.problem"] };

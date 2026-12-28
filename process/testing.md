@@ -8,7 +8,7 @@ What these layers caught is in [lessons.md](lessons.md).
 
 | Layer | Where | Runs on | What it is for | Cost |
 |---|---|---|---|---|
-| Unit tests | [app/test](../app/test/), 95 test files, 1,234 tests | `vitest` in the Workers runtime, local D1, R2 and Durable Object, stub model | Routes, turns, data, money limits, privacy between features | none |
+| Unit tests | [app/test](../app/test/), 95 test files, 1,235 tests | `vitest` in the Workers runtime, local D1, R2 and Durable Object, stub model | Routes, turns, data, money limits, privacy between features | none |
 | Node tests | [app/test-node](../app/test-node/), 29 test files, 242 tests | `node --test` | Configuration shape, migrations, French strings, scripts against fakes, page scripts | none |
 | Browser tests | [app/e2e](../app/e2e/), 51 test files, 474 tests | Playwright, Chromium at 393 × 852, `wrangler dev --local` and a stub model | What a person sees and touches | none |
 | Apple-engine check | [app/scripts/webkit-check.sh](../app/scripts/webkit-check.sh) | The desktop's WKWebView against the test copy | What Chromium cannot show: photo encoding, cookies, the door | one model call |

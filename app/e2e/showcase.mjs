@@ -76,6 +76,7 @@ function paperPage(width, height, seed) {
 const TABLES = [[196, 164, 128], [222, 214, 198], [120, 128, 136], [176, 190, 170], [210, 186, 160]];
 /** The photos the book needs, by name: [kind, width, height, the food's colour]. A file of that name in the folder is used as it is. */
 const NEEDED = {
+  // Larger than the others: small-photos.spec.ts weighs its 1,200 px copy against it.
   "tarte-tatin-1": ["plat", 2048, 1536, [190, 110, 40]], "tarte-tatin-2": ["plat", 900, 1200, [176, 98, 36]], "tarte-tatin-3": ["plat", 1200, 900, [204, 128, 52]],
   "tarte-tatin-4": ["plat", 1200, 900, [168, 90, 30]], "tarte-tatin-papier": ["recette papier", 900, 1200, null],
   "daube-1": ["plat", 1200, 900, [170, 96, 40]], "basquaise-1": ["plat", 1200, 900, [214, 176, 80]], "ratatouille-1": ["plat", 1200, 900, [190, 70, 50]],
