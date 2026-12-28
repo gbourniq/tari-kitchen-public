@@ -88,9 +88,9 @@ prompt, or read the private repository's history, so with this copy's stand-ins 
 `app/test/` `living`, `living-off`, `cooked`, `comptoir`, `menu-visitor`, `home-top` and `window`; in `app/test-node/`
 `window`, `agent-words` and `release-news`; in `app/e2e/` `photo-out` and `wish-card`. One Node test
 more skips itself, since the copy has no picture of the site. Five browser tests skip themselves, since they
-are for another setting. Every layer was run on this copy at release 7, with nothing failing: 1,227 unit tests, 238 Node
-tests and 467 browser tests pass, on a Mac with Google Chrome. The small release after it added one unit test, run in the
-private repository only.
+are for another setting. Every layer was run on a fresh clone of this copy on
+28 December 2026, with nothing failing: 1,228 unit tests, 238 Node tests and 467 browser tests pass, on a Mac with Google
+Chrome.
 
 ## Reading the code
 
