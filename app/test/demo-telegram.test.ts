@@ -69,11 +69,11 @@ describe("every message the demo sends him is headed « Chef Tari (demo): » —
     expect(headed(demo, "<b>Chef Tari (live): made up</b>\nMade up.")).toBe("<b>Chef Tari (demo): made up</b>\nMade up.");
   });
 
-  it("every alert him.ts can write — the twelve causes, and the one that quotes her (v2.93, v2.95, v2.106) — carries live's head as its sender wrote it, untouched on live; on the demo that head alone says « demo », even when her own quoted words name the other", () => {
+  it("every alert him.ts can write — the thirteen causes, and the one that quotes her (v2.93, v2.95, v2.106, v2.207) — carries live's head as its sender wrote it, untouched on live; on the demo that head alone says « demo », even when her own quoted words name the other", () => {
     const [live, demo] = [botOf(plain())!, botOf(called())!], now = new Date("2032-04-02T19:00:00Z");
     const hers = "<b>Chef Tari (live): un message inventé</b> & la suite";
     const all = [...Object.keys(MESSAGES).map((cause) => textOf(cause, now)), textOf("forhim", now, true), messageForHim(hers, 0, now, true), messageForHim(hers, 2, now, false)];
-    expect(all).toHaveLength(15);
+    expect(all).toHaveLength(16);
     for (const words of all) {
       expect(words.startsWith("<b>Chef Tari (live): ")).toBe(true);
       expect(headed(live, words)).toBe(words);

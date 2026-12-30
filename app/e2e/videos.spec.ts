@@ -106,7 +106,7 @@ for (const serve of ["missing", "cut"] as const) test(`a film ${serve}: the one 
   const lines = page.locator(".v-fail");
   await expect(lines.first()).toHaveText(WORDS["videos.fail"]);
   await expect(lines.nth(1)).toHaveText("");
-  expect(await page.locator("video").first().evaluate((v: HTMLVideoElement) => [v.paused, v.error, v.controls])).toEqual([true, null, true]);
+  await expect.poll(() => page.locator("video").first().evaluate((v: HTMLVideoElement) => [v.paused, v.error, v.controls])).toEqual([true, null, true]);
   now.serve = "whole";
   await play(page);
   await expect.poll(() => playing(page)).toBe(true);

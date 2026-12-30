@@ -188,7 +188,7 @@ describe("the night's export", () => {
 });
 
 describe("his key's routes, /o/<key>/…", () => {
-  it("his key reads the night's files and any photo, an original included; nothing is written", async () => {
+  it("his key reads the night's files and any photo, an original included; nothing is written but that he came for the night (pull-missed.test.ts)", async () => {
     const manifest = (await nightlyExport(env, night(27)))!;
     const events = await count("SELECT count(*) AS n FROM event");
     const got = await call(`${O}export/2026-12-27/manifest.json`);
@@ -200,7 +200,7 @@ describe("his key's routes, /o/<key>/…", () => {
     expect(new Uint8Array(await (await call(`${O}photo/${DISH}`)).arrayBuffer())).toEqual(dish);
     const kept = await call(`${O}photo/${ORIGINAL}`);
     expect([kept.headers.get("content-type"), new Uint8Array(await kept.arrayBuffer())]).toEqual(["image/heic", original]);
-    expect(await count("SELECT count(*) AS n FROM event")).toBe(events);
+    expect(await count("SELECT count(*) AS n FROM event")).toBe(events + 1);
   });
 
   it("a wrong key, a key of hers, her sign-in's token, a revoked key, another method or a path that is not a night's file: 404, and no event or key row", async () => {

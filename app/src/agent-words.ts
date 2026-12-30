@@ -87,6 +87,7 @@ export type News = { day: string; kind: "nouveau" | "mieux" | "réparé"; words:
  */
 // The days are set to the release's own day before the gate.
 export const NEWS: News[] = [
+  { day: "2026-12-30", kind: "mieux", words: "Ton agent écrit moins d'étapes dans tes recettes. Pour une recette que tu as déjà, dis-lui « Regroupe les étapes de… » et le nom de la recette." },
   { day: "2026-12-28", kind: "nouveau", words: "Raconte à ton agent un souvenir autour d'un plat : il le garde dans « Mes souvenirs », et pas sur ton site." },
   { day: "2026-12-28", kind: "nouveau", words: "Tu as envoyé une photo par erreur ? Si elle n'est dans aucune recette, ouvre-la en grand, puis touche « Retirer cette photo »." },
   { day: "2026-12-28", kind: "mieux", words: "Quand tu corriges une recette, touche son nom au-dessus de la case pour la revoir." },
@@ -96,7 +97,6 @@ export const NEWS: News[] = [
   { day: "2026-12-27", kind: "nouveau", words: "En bas de chaque recette de ton site, touche « Poser une question » : ton agent te répond sur cette recette." },
   { day: "2026-12-27", kind: "nouveau", words: "De petites vidéos te montrent comment faire, une chose à la fois.", see: "videos" },
   { day: "2026-12-27", kind: "mieux", words: "Quand tu ne connais pas une quantité, réponds « je ne sais pas » : ton agent ne te la redemande plus." },
-  { day: "2026-12-27", kind: "mieux", words: "Dans une recette, touche la photo d'une page de ton cahier : elle s'ouvre sur tout l'écran." },
 ];
 
 /**
@@ -104,4 +104,4 @@ export const NEWS: News[] = [
  * messages it is given. When one of them changes the test is red and gives the new print: READ THE PAGE AGAIN, correct
  * it if needed, and only then renew this.
  */
-export const MARK = "ad009a9ae7a9d19f";
+export const MARK = "62fb9bf8c4d4b87b";

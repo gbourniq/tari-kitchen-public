@@ -137,14 +137,14 @@ async function paced(bot: Bot, method: string, body: Record<string, unknown> | F
 }
 
 /** A text to his chat, in HTML mode — whatever is not this code's own words must have gone through `esc` — with at
- * most one row of buttons. `preview` false: an address in it is not opened by Telegram to show what is behind it. */
-export function sendText(bot: Bot, html: string, buttons: Button[] = [], preview = true): Promise<Sent> {
+ * most one row of buttons. `preview` false: an address in it is not opened by Telegram to show what is behind it. `silent`: his phone does not ring. */
+export function sendText(bot: Bot, html: string, buttons: Button[] = [], preview = true, silent = false): Promise<Sent> {
   // On the demo a button goes out only while a tap can come back to this copy; otherwise the text alone.
   const shown = bot.demo && !bot.demo.buttons ? [] : buttons;
   // …and a message that would have carried buttons says so in its last line: no button is drawn that nothing would answer.
   const text = shown.length < buttons.length ? `${html}\n\n${NO_BUTTONS}` : html;
   const keyboard = { inline_keyboard: [shown.map((b) => ({ text: b.text, callback_data: b.data }))] };
-  return paced(bot, "sendMessage", { chat_id: Number(bot.owner), text: headed(bot, text), parse_mode: "HTML", ...(preview ? {} : { link_preview_options: { is_disabled: true } }), ...(shown.length > 0 ? { reply_markup: keyboard } : {}) });
+  return paced(bot, "sendMessage", { chat_id: Number(bot.owner), text: headed(bot, text), parse_mode: "HTML", ...(silent ? { disable_notification: true } : {}), ...(preview ? {} : { link_preview_options: { is_disabled: true } }), ...(shown.length > 0 ? { reply_markup: keyboard } : {}) });
 }
 
 /** Two to ten pictures to his chat as one album, each uploaded in the same form with its plain caption. */

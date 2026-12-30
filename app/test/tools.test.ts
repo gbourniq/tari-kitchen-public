@@ -384,7 +384,7 @@ describe("save_draft", () => {
     expect(refused.is_error).toBe(true);
     expect(refused.value).toBe("Refused: nothing was saved. This save drops or rewords lines that remove does not name: "
       + "Battre les made-up eggs avec la crème et verser. · Cuire 35 min à 180 °C. "
-      + "— call save_draft again with each of them back exactly as written here; only a line she asked to take out or to change goes in remove, as written here.");
+      + "— call save_draft again with each of them back exactly as written here; only a line she asked to take out or to change goes in remove, as written here. To join steps, copy each old step whole, one after the other in their order, a full stop between two, nothing changed or added; any other change goes in a second save.");
     const saved = toolResult(stub.sent[2]!).value;
     expect(saved).not.toHaveProperty("removed");
     expect(saved).not.toHaveProperty("changed");
@@ -401,6 +401,34 @@ describe("save_draft", () => {
     await send("made-up: the time only");
     expect(toolResult(kept.sent[1]!).is_error).toBeUndefined();
     expect(await versions()).toBe(before + 2);
+  });
+
+  it("steps copied whole into one lose nothing and need no naming; a figure, a time, a thing or a « sans » missing is still refused (v2.208)", async () => {
+    const steps = ["Préparation : couper les carottes en rondelles.", "Préparation : couper les navets en dés.", "Cuisson : dorer le lard 5 minutes.", "Cuisson : verser 2 l d'eau.", "Cuisson : cuire 1 h, sans remuer."];
+    const { id } = await draft({ title: "Made-up potée", steps });
+    const save = async (now: string[], remove: string[] = []) => {
+      const stub = stubModel([ask(saveDraft("toolu_j", { recipe_id: id, steps: now, remove })), say("Made up.")]);
+      await send("made-up: regroupe les étapes");
+      return toolResult(stub.sent[1]!);
+    };
+    const cut = "Couper les carottes en rondelles. Couper les navets en dés.", cook = "Verser 2 l d'eau. Cuire 1 h, sans remuer.";
+    // Each of these loses one thing she gave, and names that line.
+    for (const [now, line] of [
+      [["Couper les carottes. Couper les navets en dés.", "Dorer le lard 5 minutes.", cook], steps[0]],
+      [[cut, "Dorer le lard. Verser 2 l d'eau. Cuire 1 h, sans remuer."], steps[2]],
+      [[cut, "Dorer le lard 5 minutes. Verser 3 l d'eau. Cuire 1 h, sans remuer."], steps[3]],
+      [[cut, "Dorer le lard 5 minutes. Verser 2 l d'eau. Cuire 1 h."], steps[4]],
+      [["Couper les carottes en rondelles. Griller les navets en dés.", "Dorer le lard 5 minutes. Verser 2 l d'eau. Cuire 1 h, sans remuer."], steps[1]],
+    ] as [string[], string][]) {
+      const refused = await save(now);
+      expect(refused.is_error).toBe(true);
+      expect(refused.value).toContain(line);
+    }
+    const joined = await save([cut, "Dorer le lard 5 minutes. Verser 2 l d'eau. Cuire 1 h, sans remuer."]);
+    expect(joined.is_error).toBeUndefined();
+    for (const said of ["removed", "changed", "note"]) expect(joined.value).not.toHaveProperty(said);
+    // One step alone, reworded or grown, is no joining.
+    expect((await save([cut, "Dorer le lard 5 minutes. Verser 2 l d'eau. Cuire 1 h, sans remuer, à couvert."])).is_error).toBe(true);
   });
 
   it("the same save refused twice: the second refusal says to reply in words, and the turn ends on that reply — three calls, nothing written, no alerte (v2.25's caution)", async () => {

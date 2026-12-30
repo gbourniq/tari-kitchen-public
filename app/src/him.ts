@@ -1,11 +1,12 @@
-// He is told by a message, from live only (design/decisions.md, v2.87, v2.93, v2.106). Twelve causes, each
+// He is told by a message, from live only (design/decisions.md, v2.87, v2.93, v2.106). Thirteen causes, each
 // read from an `alerte` the app already writes. Nine stop her: the day's limit, a cut answer, an answer that failed
 // with no button, several answers failed in passing within the hour, the door's pause, a button of hers that did not
 // work, a message or a photo of hers the site refused, a key that is missing. Two wait for him: a message she left for him,
 // a wish about her site (what note_wish writes, by its kind). One is a new phone signed in with her code.
-// A thirteenth, something that does not work for her, goes at once and has limits of its own: `tellProblems`, below.
-// Three limits on the twelve, each held here:
-//   · ONCE A PARIS DAY FOR EACH OF THE NINE, AGAIN AT SOMETHING NEWER FOR THE THREE, AND ONE MESSAGE AN HOUR OVER ALL
+// One is not hers at all: nobody has come for the nightly copy of the site in two days, told by the cron itself.
+// One more, something that does not work for her, goes at once and has limits of its own: `tellProblems`, below.
+// Three limits on the thirteen, each held here:
+//   · ONCE A PARIS DAY FOR EACH OF THE NINE AND THE COPY, AGAIN AT SOMETHING NEWER FOR THE THREE, AND ONE MESSAGE AN HOUR OVER ALL
 //     CAUSES — the hour held by one conditional insert of an event (`prévenu`), as the door's tries are, and each
 //     telling by a key the database holds once (migration 0006), so two requests at once cannot both send; a cause held back by the hour goes once the hour has passed;
 //   · THE TEXT IS FIXED AND HOLDS NOTHING OF HERS — no word, no title, no photo. ONE
@@ -17,7 +18,7 @@
 //     (turn.ts), after her writes; a send that
 //     fails writes one event and is otherwise swallowed, and is tried again after its hour.
 // WHO SENDS WHAT is the setting `TELL_HIM`, one value a copy (test-node/wish-site.test.ts reads the configuration):
-// « oui » on live, everything here; « problème » on the test copy, which is also the demo — the twelfth
+// « oui » on live, everything here; « problème » on the test copy, which is also the demo — that last one
 // alone, so that he can see one arrive, headed « (demo) » from the copy's own name; every other cause stays silent
 // there. Absent, or anything else: nothing.
 
@@ -46,6 +47,8 @@ export const MESSAGES: Record<string, [string, string]> = {
   // else happens by itself either: what she left waits for him. What she was told of her message goes before this one: `TOLD`, or `NOT_TOLD`.
   forhim: ["she left a message for you", "Nothing else happens by itself: ask Claude to read you what she left today."],
   wish: ["she asked for a change to her site", "It is noted in « Mes souhaits », where she can see it. Nothing else happens by itself: ask Claude to read you what she asked today."],
+  // Its text begins with the day the copy last left (`textOf`).
+  copy: ["the nightly copy of her site is no longer collected", "Nothing is lost on the site, but no new copy is being kept outside Cloudflare. Check that the computer that collects it is on, then its nightly job."],
 };
 /** What she knows of the message she left him: this alert may leave while her answer is still being written, or after it failed. */
 export const TOLD = "She was told it is noted, and to call you if it is urgent.";
@@ -58,6 +61,7 @@ const CAUSE = `CASE
   WHEN json_extract(a.data, '$.cause') = 'porte fermée' THEN 'door'
   WHEN json_extract(a.data, '$.cause') = 'nouvelle connexion' THEN 'signin'
   WHEN json_extract(a.data, '$.cause') = 'tap échoué' THEN 'tap'
+  WHEN json_extract(a.data, '$.cause') = 'copie non reprise' THEN 'copy'
   WHEN json_extract(a.data, '$.cause') = 'message refusé' THEN 'message'
   WHEN json_extract(a.data, '$.cause') = 'photo refusée' THEN 'photo'
   WHEN json_extract(a.data, '$.cause') = 'clé absente' AND a.turn_id IS NULL THEN 'nokey'
@@ -88,9 +92,10 @@ const HER_TOUCHES = `SELECT 'wish' AS cause, a.id, a.at, NULL AS wish FROM event
 /** The causes he is told of AGAIN at something newer (as amended): what she leaves, and a new phone signed in; the others are once a Paris day. */
 const AGAIN = new Set(["forhim", "wish", "signin"]);
 
-/** `told`: read for a message to him alone (`heard`); a caller that does not know says so to him. */
-export function textOf(cause: string, now: Date, told = false): string {
-  const [what, then] = MESSAGES[cause]!;
+/** `told`: read for a message to him alone (`heard`); a caller that does not know says so to him. `since`: for the copy alone, when it was last collected. */
+export function textOf(cause: string, now: Date, told = false, since: string | null = null): string {
+  const [what, after] = MESSAGES[cause]!;
+  const then = since === null ? after : `It was last collected on ${new Date(since).toLocaleDateString("en-GB", { timeZone: "Europe/Paris", day: "numeric", month: "long" })}. ${after}`;
   return [`<b>Chef Tari (live): ${telegram.esc(what)}</b>`, telegram.esc(cause === "forhim" ? `${told ? TOLD : NOT_TOLD} ${then}` : then), `${parisTime(now.toISOString()).slice(11)} in Paris`].join("\n");
 }
 
@@ -258,7 +263,7 @@ async function heard(env: Env, turnId: string | null): Promise<boolean> {
 }
 
 /** One message at most: the oldest cause of today (Paris) he was not yet told of, if none was sent within the hour. */
-export async function tellHim(env: Env, now: Date = new Date()): Promise<"sent" | "failed" | "nothing"> {
+export async function tellHim(env: Env, now: Date = new Date(), silent = false): Promise<"sent" | "failed" | "nothing"> {
   if (env.TELL_HIM !== "oui") return "nothing";
   const bot = telegram.botOf(env);
   if (!bot) return "nothing";
@@ -321,6 +326,10 @@ export async function tellHim(env: Env, now: Date = new Date()): Promise<"sent" 
     const asked = await env.DB.prepare(`SELECT w.text, ${UNSETTLED("w.turn_id")} AS unsettled FROM wish w WHERE w.id = ?`).bind(waiting.wish).first<{ text: string; unsettled: number }>();
     text = tookBack(asked?.text ?? "", now, (await quoting(env))(asked?.text ?? "") ?? (asked?.unsettled ? NOT_CHECKED : null));
   }
+  if (waiting.cause === "copy") {
+    const last = await env.DB.prepare("SELECT json_extract(data, '$.since') AS since FROM event WHERE kind = 'alerte' AND at <= ? AND json_extract(data, '$.cause') = 'copie non reprise' ORDER BY id DESC LIMIT 1").bind(now.toISOString()).first<{ since: string }>();
+    text = textOf("copy", now, false, last?.since ?? null);
+  }
   if (waiting.cause === "forhim") {
     const last = reached.filter((r) => r.cause === "forhim").at(-1)?.at ?? from;
     const { results } = await env.DB.prepare(`SELECT w.text, w.turn_id, ${UNSETTLED("w.turn_id")} AS unsettled FROM wish w WHERE w.kind = 'pour Guillaume' AND w.at > ?1 AND w.at <= ?2 ORDER BY w.at DESC, w.id DESC`)
@@ -331,7 +340,7 @@ export async function tellHim(env: Env, now: Date = new Date()): Promise<"sent" 
       text = textOf("forhim", now, await heard(env, noted?.turn_id ?? null));
     }
   }
-  const sent = await telegram.sendText(bot, text).catch((e): telegram.Sent => ({ ok: false, why: e instanceof Error ? e.message.slice(0, 200) : "thrown" }));
+  const sent = await telegram.sendText(bot, text, [], true, silent).catch((e): telegram.Sent => ({ ok: false, why: e instanceof Error ? e.message.slice(0, 200) : "thrown" }));
   if (sent.ok) return "sent";
   await env.DB.prepare("INSERT INTO event (kind, data, at) VALUES ('prévenu échoué', ?, ?)").bind(JSON.stringify({ cause: waiting.cause, day, key, why: sent.why }), now.toISOString()).run();
   return "failed";

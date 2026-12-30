@@ -13,7 +13,7 @@ import { capMicro } from "./cap";
 import * as data from "./data";
 import { tellHim, tellProblems } from "./him";
 import { newId, sha256Hex } from "./ids";
-import { isPassing } from "./kinds";
+import { SIX_KEPT, isPassing } from "./kinds";
 import { forContext } from "./memory-held";
 import { RETRY_WAITS_MS, callModel, costMicro, failureOf, reservationMicro, type Failure } from "./model";
 import { MAX_TOKENS, MODEL, SYSTEM_PROMPT, contextText, settings } from "./prompt";
@@ -170,7 +170,8 @@ export class TurnObject extends DurableObject<Env> {
     // `noted`: a step on her memories left her agent something to say or to do beside its sentence.
     // `done`: a step of this turn, of this answer or an earlier one, did something she must be told of; reading a recipe or a list is not one.
     // `failed`: the last such step was refused, or could not be written.
-    let relayed = false, noted = false, done = false, failed = false;
+    // `wrote`: a step of any answer did it, not only tried: a save refused is none.
+    let relayed = false, noted = false, done = false, failed = false, wrote = false;
     // The reply this turn may already end on, its steps all made, while her agent is asked for a sentence more: a call that
     // fails then, or has nothing to say, never undoes it.
     let ready: { text: string; fixedId: string | null; opening: boolean; corrected: boolean } | null = null;
@@ -200,6 +201,7 @@ export class TurnObject extends DurableObject<Env> {
           results.set(block.id, outcome.result);
           if (outcome.end) ends = relayed = true;
           else if (!outcome.closed) { asks = true; done ||= !reads(block); }
+          wrote ||= !reads(block) && outcome.result.is_error !== true;
           if (!outcome.end && !reads(block)) failed = outcome.result.is_error === true;
           if (outcome.closed === "noted") noted = true;
           if (outcome.last) closing = true;
@@ -226,10 +228,13 @@ export class TurnObject extends DurableObject<Env> {
       return { text: withRelay(lastText), fixedId: null, opening: facts.firstSinceOpening, corrected: corrected !== null };
     }
     if (ready) return ready;
-    // The six-call cap (§6): the reply the model had, or err.chat with no button; an alerte either way.
+    // The six-call cap (§6; v2.206): the tool the sixth asked for was never run, so what it wrote beside it may say as done
+    // what is not. Her message is kept, with « Réessayer »; what was saved stays; an alerte.
     // The same end for a turn that would not stop asking for a save refused twice: it never runs on to the cap.
     const cause = closing ? "sauvegarde refusée" : "six appels";
-    await data.addEvent(env, "alerte", { cause }, null, turnId);
+    if (closing) await data.addEvent(env, "alerte", { cause }, null, turnId); // the other end is told by the turn's own alerte
+    // Stopped there again with nothing done: no third try of the same, or this message would weigh on each later one.
+    if (!closing) throw refused(wrote || !(await data.stoppedAtSix(env, turnId)) ? SIX_KEPT : cause);
     if (!lastText) throw refused(cause);
     return { text: withRelay(lastText), fixedId: null, opening: facts.firstSinceOpening, corrected: corrected !== null };
   }

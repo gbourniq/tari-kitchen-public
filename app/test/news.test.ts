@@ -32,13 +32,14 @@ describe("the page", () => {
 
   it("this release's lines, as she reads them", () => {
     expect(cards(newsPage(newsLines([])))).toEqual([
+      ["30 décembre", "Mieux", "Ton agent écrit moins d&#39;étapes dans tes recettes. Pour une recette que tu as déjà, dis-lui « Regroupe les étapes de… » et le nom de la recette."],
       ["28 décembre", "Nouveau", "Raconte à ton agent un souvenir autour d'un plat : il le garde dans « Mes souvenirs », et pas sur ton site.",
         "Tu as envoyé une photo par erreur ? Si elle n'est dans aucune recette, ouvre-la en grand, puis touche « Retirer cette photo ».", "Une recette sans photo peut maintenant montrer un petit dessin.",
         "Ceux qui lisent tes recettes peuvent maintenant te dire qu'ils en ont fait une. Quand ça arrive, ton agent te l'annonce.",
         "Quand ton agent ne sait pas faire quelque chose, il te propose de le noter pour Guillaume. C'est toi qui dis oui ou non.",
         "Mieux", "Quand tu corriges une recette, touche son nom au-dessus de la case pour la revoir."].map((w) => w.replace(/'/g, "&#39;")),
       ["27 décembre", "Nouveau", "En bas de chaque recette de ton site, touche « Poser une question » : ton agent te répond sur cette recette.", "De petites vidéos te montrent comment faire, une chose à la fois.",
-        "Mieux", "Quand tu ne connais pas une quantité, réponds « je ne sais pas » : ton agent ne te la redemande plus.", "Dans une recette, touche la photo d&#39;une page de ton cahier : elle s&#39;ouvre sur tout l&#39;écran."],
+        "Mieux", "Quand tu ne connais pas une quantité, réponds « je ne sais pas » : ton agent ne te la redemande plus."],
     ]);
   });
 

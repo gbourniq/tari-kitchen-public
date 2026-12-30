@@ -4,7 +4,8 @@
 // `tables/<table>.<part>.jsonl` (the restore's input, in parts of about 4 MiB so no table is ever held whole),
 // `recettes/<slug or id>.md` (a file a person can open) and, last, `manifest.json`. Photos are not copied: the
 // manifest lists them, and the owner's computer's pull fetches those it has not got through `/o/<his key>/…`. The one thing of
-// hers it changes is a turn left running, frozen as every reader freezes it (§6); a night once begun is never begun again. A photo taken out of her thread has its row and its events exported and its file not listed, so
+// hers it changes is a turn left running, frozen as every reader freezes it (§6); a night once begun is never begun again.
+// (§13, v2.207) A night's manifest read under his key leaves a `copie reprise`; two days without one, and the cron says it. A photo taken out of her thread has its row and its events exported and its file not listed, so
 // no new copy of it is made; under his key he takes one out, or puts it back, as she does.
 
 import { addEvent, freezeStuckTurns, lastPhotos, movePhoto, photosOut } from "./data";
@@ -150,6 +151,35 @@ export async function lastExport(env: Env): Promise<string | null> {
   return row?.night ?? null;
 }
 
+// --- somebody came for the copy, or nobody did (§13; design/decisions.md, v2.207)
+
+/** His pull has read this night's manifest: one record a night, however often it is asked. A fault is said in the log, and never costs the pull. */
+async function collected(env: Env, night: string, now: Date): Promise<void> {
+  try {
+    await env.DB.prepare(`INSERT INTO event (kind, who, data, at) SELECT 'copie reprise', 'lui', json_object('night', ?1), ?2
+      WHERE NOT EXISTS (SELECT 1 FROM event e WHERE e.kind = 'copie reprise' AND json_extract(e.data, '$.night') = ?1)`).bind(night, now.toISOString()).run();
+  } catch (e) {
+    console.error("copy collected", e instanceof Error ? e.message : String(e));
+  }
+}
+
+const UNCOLLECTED_MS = 48 * 3_600_000;
+/**
+ * At the cron: when the newest record is more than 48 hours old, one alerte — once a silence, since none is written
+ * while one follows that record. With no record at all, nothing. True while a silence that was said lasts: a message
+ * that could not leave is then tried again the next night.
+ */
+export async function uncollected(env: Env, at: Date): Promise<boolean> {
+  const LAST = "(SELECT max(id) FROM event WHERE kind = 'copie reprise')";
+  const SAID = `SELECT 1 FROM event a WHERE a.kind = 'alerte' AND json_extract(a.data, '$.cause') = 'copie non reprise' AND a.id > ${LAST}`;
+  const [, said] = await env.DB.batch([
+    env.DB.prepare(`INSERT INTO event (kind, data, at) SELECT 'alerte', json_object('cause', 'copie non reprise', 'since', r.at), ?1
+      FROM event r WHERE r.id = ${LAST} AND r.at < ?2 AND NOT EXISTS (${SAID})`).bind(at.toISOString(), new Date(at.getTime() - UNCOLLECTED_MS).toISOString()),
+    env.DB.prepare(`${SAID} LIMIT 1`),
+  ]);
+  return said!.results.length > 0;
+}
+
 // --- recettes/<slug or id>.md: its title, state, the fields of its latest and published versions, its photos named
 
 type RecipeFile = {
@@ -191,7 +221,7 @@ function fields(b: Body, keys: Map<string, string | null>): string[] {
 }
 
 // --- /o/<key>/… (§3, §4): the owner's computer's pull, and his command on a photo (tools/photo_out.py). A wrong key, a wrong method or
-// anything not there is a 404 and writes nothing.
+// anything not there is a 404 and writes nothing; a night's manifest leaves its one record (`collected`).
 
 async function isHisKey(env: Env, key: string): Promise<boolean> {
   if (!/^[A-Za-z0-9_-]{43}$/.test(key)) return false;
@@ -208,7 +238,7 @@ async function isHisKey(env: Env, key: string): Promise<boolean> {
  * night no manifest names it, so nothing asks. `GET /o/<key>/photos`: her last photos, by id, hour and size;
  * `POST /o/<key>/photo/<id>/out` or `/back`: his touch, the same event as hers with his name on it.
  */
-export async function ownerSection(request: Request, env: Env, parts: string[]): Promise<Response> {
+export async function ownerSection(request: Request, env: Env, parts: string[], now = new Date()): Promise<Response> {
   const [key = "", what, ...rest] = parts;
   const [id = "", way] = rest;
   const moves = request.method === "POST" && what === "photo" && rest.length === 2 && isId(id) && (way === "out" || way === "back");
@@ -229,6 +259,7 @@ export async function ownerSection(request: Request, env: Env, parts: string[]):
     if (row) object = await env.FILES.get(row.original ? `originals/${rest[0]}` : `photos/${row.sha256}.jpg`);
   }
   if (!object) return notFound();
+  if (what === "export" && rest[1] === "manifest.json") await collected(env, id, now);
   return new Response(object.body, {
     headers: { "content-type": object.httpMetadata?.contentType ?? "application/octet-stream", "content-length": String(object.size), "cache-control": "private, no-store" },
   });

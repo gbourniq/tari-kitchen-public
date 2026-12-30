@@ -104,7 +104,7 @@ test("at 320 × 700 and normal text the whole panel fits, every row in it, « À
 test("the page at 320, 375 and 390 px in the three text sizes: the cards, their days and headings, nothing sideways or cut, its size following her text", async ({ browser, baseURL }) => {
   const { context, page } = await phone(browser, baseURL!, 2);
   await page.goto(HERE);
-  await expect(page.locator(".n-day")).toHaveCount(2);
+  await expect(page.locator(".n-day")).toHaveCount(3);
   for (const [width, height] of [[320, 700], [375, 667], [390, 844]] as const) for (const [size, figure] of SIZES) {
     await page.setViewportSize({ width, height });
     await sized(page, size);

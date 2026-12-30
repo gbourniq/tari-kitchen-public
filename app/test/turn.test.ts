@@ -262,19 +262,19 @@ describe("when the model fails (§6, the failures' table)", () => {
     }));
     stubModel(asks);
     const { turn } = await send("made-up words");
-    expect(await ended(turn)).toEqual({ status: "échoué", error_kind: "six appels" });
+    expect(await ended(turn)).toEqual({ status: "échoué", error_kind: "six appels, message gardé" });
     expect(await rows("SELECT 1 FROM recipe_version WHERE turn_id = ?", turn)).toHaveLength(5);
-    expect(await alertes(turn)).toEqual([{ cause: "six appels" }]);
+    expect(await alertes(turn)).toEqual([{ cause: "six appels, message gardé", passing: true }]);
   });
 
-  it("the six-call cap with a reply: the turn is fait with the reply the model had, and an alerte", async () => {
+  it("the six-call cap with words beside the tools: they are not shown as a reply, what the sixth asked for was never done (v2.206; what comes next: six-calls.test.ts)", async () => {
     const asks = Array.from({ length: 6 }, (_, i): Step => ({
       body: message([text(`Made-up text ${i}.`), saveDraft(`toolu_${i}`, { title: `Made-up ${i}` })], "tool_use"),
     }));
     stubModel(asks);
     const { turn } = await send("made-up words");
-    expect(await ended(turn)).toEqual({ status: "fait", error_kind: null });
-    expect(await chatLines(turn)).toEqual([{ text: "Made-up text 5.", fixed_id: null }]);
-    expect(await alertes(turn)).toEqual([{ cause: "six appels" }]);
+    expect(await ended(turn)).toEqual({ status: "échoué", error_kind: "six appels, message gardé" });
+    expect((await chatLines(turn)).map((l) => l.fixed_id)).toEqual(["err.chat"]);
+    expect(await alertes(turn)).toEqual([{ cause: "six appels, message gardé", passing: true }]);
   });
 });

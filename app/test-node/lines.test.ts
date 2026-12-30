@@ -10,7 +10,7 @@ registerHooks({ resolve: (name, context, next) => next(/^\.\.?\/.*\/?[\w-]+$/.te
 type Body = { title: string; serves: string; time: string; ingredients: { text: string; unsure: boolean }[]; steps: string[] };
 
 const load = async <T>(path: string) => (await import(new URL(path, import.meta.url).href)) as T;
-const { differences } = await load<{ differences: (page: Body, now: Body) => string[] }>("../src/lines.ts");
+const { differences, standing } = await load<{ differences: (page: Body, now: Body) => string[]; standing: (was: string[], now: string[]) => { at: Map<number, number> } }>("../src/lines.ts");
 const { contextText } = await load<{ contextText: (f: object) => string }>("../src/prompt.ts");
 
 type Part = Partial<Omit<Body, "ingredients">> & { ingredients?: string[] };
@@ -34,6 +34,30 @@ test("a line that goes, one that comes, one that has lost its figure or grown; a
 test("two lines of the same thing are each paired with its own: never one new figure given for both", () => {
   assert.deepEqual(between({ ingredients: ["100 g de sucre", "50 g de sucre"] }, { ingredients: ["120 g de sucre", "60 g de sucre"] }), ["ingredient: 100 g de sucre → 120 g de sucre", "ingredient: 50 g de sucre → 60 g de sucre"]);
   assert.deepEqual(between({ ingredients: ["100 g de sucre", "100 g de sucre"] }, { ingredients: ["100 g de sucre"] }), ["ingredient: 100 g de sucre → not there"]);
+});
+
+test("steps copied whole into one lose nothing: a number, « Préparation : » and a part's name said again aside (v2.208; what is refused: steps-attack.test.ts)", () => {
+  const lost = (was: string[], ...now: string[]) => { const { at } = standing(was, now); return was.flatMap((_, i) => (at.has(i) ? [] : [i])); };
+  assert.deepEqual(lost(["Préparation : couper l'ail.", "Préparation : couper les navets.", "Cuisson : cuire 1 h."], "Couper l'ail. Couper les navets.", "Cuire 1 h."), []);
+  assert.deepEqual(lost(["Préparation : couper l'ail.", "Préparation : couper les navets."], "Préparation : couper l'ail. Préparation : couper les navets."), []);
+  assert.deepEqual(lost(["Sauce : fondre le beurre.", "Sauce : ajouter la farine."], "Sauce : fondre le beurre. Ajouter la farine."), []);
+  assert.deepEqual(lost(["Sauce : fondre le beurre.", "Pâte : ajouter la farine."], "Sauce : fondre le beurre. Ajouter la farine."), [0, 1]);
+  // Of two steps alike, each keeps its own place; one left is one lost.
+  const twice = ["Cuire 10 minutes.", "Retourner.", "Saler.", "Cuire 10 minutes."];
+  assert.deepEqual(lost(twice, "Cuire 10 minutes. Retourner.", "Saler.", "Cuire 10 minutes."), []);
+  assert.deepEqual(lost(twice, "Cuire 10 minutes.", "Retourner. Saler."), [3]);
+  assert.deepEqual(lost(twice, "Cuire 10 minutes.", "Retourner.", "Saler."), [3]);
+  // Only what is not joined is named.
+  assert.deepEqual(lost(["Dorer l'ail.", "Saler.", "Cuire 1 h."], "Dorer l'ail. Saler.", "Cuire 1 h 30."), [2]);
+  // No joining: steps that only change places still stand, as before.
+  assert.deepEqual(lost(["Saler.", "Poivrer."], "Poivrer.", "Saler."), []);
+});
+
+test("steps joined with nothing added are no difference for a question asked on her page; with something added, they are", () => {
+  const steps = ["Couper l'ail.", "Dorer l'ail 5 minutes.", "Saler."];
+  assert.deepEqual(between({ steps }, { steps: ["Couper l'ail. Dorer l'ail 5 minutes.", "Saler."] }), []);
+  assert.deepEqual(between({ steps }, { steps: ["Couper l'ail. Dorer l'ail 5 minutes à couvert.", "Saler."] }),
+    ["step: Couper l'ail. → Couper l'ail. Dorer l'ail 5 minutes à couvert.", "step: Dorer l'ail 5 minutes. → not there"]);
 });
 
 const LAST = "If your answer rests on one of these, answer from what it is now, and say in one short sentence that her site still shows the other until she touches « Publier » on its card.";

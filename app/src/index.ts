@@ -11,7 +11,7 @@ import * as data from "./data";
 import * as door from "./door";
 import { forgetPast, learnAddress } from "./door-count";
 import { doorRoute, pressedForLink, tellDoor } from "./door-link";
-import { nightlyExport, ownerSection } from "./export";
+import { nightlyExport, ownerSection, uncollected } from "./export";
 import * as readers from "./readers";
 import { health, healthUnderHisKey } from "./health";
 import { herSection } from "./her";
@@ -108,6 +108,9 @@ export default {
     // The door's counts of the days before, forgotten. A fault is said, and never costs the night either.
     await forgetPast(env, at).catch((e) => data.addEvent(env, "alerte", { cause: "export", night: at.toISOString().slice(0, 10), step: "comptage", message: e instanceof Error ? e.message : String(e) }))
       .catch((e) => console.error("counts", e instanceof Error ? e.message : String(e)));
+    // Nobody has come for the copy in two days: said, and told to him from here, since nobody may open her
+    // section for days. It is the night: his phone does not ring. Before the export, so that this night holds it; a fault never costs the night.
+    await uncollected(env, at).then((late) => (late ? tellHim(env, at, true) : null)).catch((e) => console.error("copy not collected", e instanceof Error ? e.message : String(e)));
     await nightlyExport(env, at);
   },
 } satisfies ExportedHandler<Env>;

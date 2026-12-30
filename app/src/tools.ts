@@ -9,7 +9,7 @@ import * as data from "./data";
 import { EXAMPLES, exampleOf, type Example } from "./examples/index";
 import * as kept from "./examples/kept";
 import { isId } from "./ids";
-import { PHOTOS_IN_HER_ORDER, thing, unmarked } from "./lines";
+import { PHOTOS_IN_HER_ORDER, standing, thing, unmarked } from "./lines";
 import * as memories from "./memories";
 import { heldBySiteTitle, newlyHeld, refusal } from "./memory-held";
 import { LONGEST, afterSave, herMemories } from "./memory-tool";
@@ -128,8 +128,12 @@ function lostLines(before: Body, after: Body): Loss {
     ["steps", before.steps, after.steps],
   ];
   for (const [name, was, now] of lists) {
-    for (const line of was) {
-      if (now.some((n) => unmarked(n) === unmarked(line))) continue; // there still, marked or unmarked: nothing lost
+    // Steps joined into one, their words kept (« regroupe les étapes »): nothing lost, nothing to name.
+    const together = name === "steps" ? standing(was, now).at : null;
+    for (const [i, line] of was.entries()) {
+      if (together?.has(i)) continue;
+      // There still, marked or unmarked: nothing lost.
+      if (!together && now.some((n) => unmarked(n) === unmarked(line))) continue;
       // The same thing with another figure — or the same line grown (« 1 gousse de vanille » → « 1 gousse de vanille
       // fendue »): changed, said with what it is now, never « removed » (the verification of the run of an earlier commit).
       const held = recipes.fold(unmarked(line));
@@ -157,7 +161,8 @@ function guard(before: Body, after: Body, remove: string[]): void {
   const unnamed = [...Object.values(removed).flat(), ...changed.map((c) => c.was)].filter((line) => !stated.has(named(line)));
   if (!unnamed.length) return;
   throw new Unnamed(`Refused: nothing was saved. This save drops or rewords lines that remove does not name: ${unnamed.join(" · ")} `
-    + "— call save_draft again with each of them back exactly as written here; only a line she asked to take out or to change goes in remove, as written here.");
+    + "— call save_draft again with each of them back exactly as written here; only a line she asked to take out or to change goes in remove, as written here. "
+    + "To join steps, copy each old step whole, one after the other in their order, a full stop between two, nothing changed or added; any other change goes in a second save.");
 }
 
 /**

@@ -67,7 +67,7 @@ describe("the failure kinds", () => {
     for (const f of kinds) expect([f.kind, f.passing]).toEqual([f.kind, (PASSING_KINDS as readonly string[]).includes(f.kind)]);
     expect(PASSING_KINDS.filter((k) => !isPassing(k))).toEqual([]);
     expect(LIMIT_KINDS.filter((k) => isPassing(k))).toEqual([]);
-    expect([...PASSING_KINDS]).toEqual(["overloaded", "server_error", "rate_limit", "timeout", "network", "error", "cut", "turn object", "schema_enforcement_failed", "sauvegarde refusée"]);
+    expect([...PASSING_KINDS]).toEqual(["overloaded", "server_error", "rate_limit", "timeout", "network", "error", "cut", "turn object", "schema_enforcement_failed", "sauvegarde refusée", "six appels, message gardé"]);
     expect([...LIMIT_KINDS]).toEqual(["plafond du jour", "workspace_limit", "tier_cap", "credit_out", "clé absente", "auth"]);
   });
   it("never keeps a key in what it records", () => {

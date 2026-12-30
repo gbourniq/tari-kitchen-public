@@ -2,7 +2,7 @@
 // writes that belong together go in one db.batch(), all or nothing; a write repeated under the same id writes nothing.
 
 import { isId, newId, onceId, sha256Hex, toHex } from "./ids";
-import { LIMIT_KINDS, PASSING_KINDS, sqlList } from "./kinds";
+import { LIMIT_KINDS, PASSING_KINDS, SIX_KEPT, sqlList } from "./kinds";
 import type { MessageRow, Parts, Settings } from "./request";
 import { smallPhoto, type SmallPhoto } from "./small";
 import { WELCOME_BEFORE, WELCOME_WITH_MIC, WORDS } from "./words";
@@ -285,6 +285,10 @@ const TAKE = (pile: string) => `SELECT id FROM (SELECT m.id, sum(CASE WHEN ${ANS
       AND p.id NOT IN ${PHOTOS_OUT})) OVER pile AS images
   FROM message m WHERE m.who = 'elle' AND (${pile}) AND NOT ${ANSWERED} WINDOW pile AS (ORDER BY m.at, m.id))
   WHERE n <= ${MAX_TURN_MESSAGES} AND images <= ${MAX_TURN_IMAGES}`;
+/** Whether a message this turn took was already in a turn stopped at its sixth answer. */
+export const stoppedAtSix = async (env: Env, turnId: string): Promise<boolean> =>
+  (await env.DB.prepare(`SELECT 1 FROM turn_input q JOIN turn_input i ON i.message_id = q.message_id JOIN turn t ON t.id = i.turn_id
+    WHERE q.turn_id = ? AND t.id <> q.turn_id AND t.error_kind = '${SIX_KEPT}' LIMIT 1`).bind(turnId).first()) !== null;
 const NONE_RUNNING = "NOT EXISTS (SELECT 1 FROM turn WHERE status = 'en cours')";
 
 export type Opening =

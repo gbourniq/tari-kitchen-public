@@ -4,7 +4,12 @@
 /** A passing failure: `err.chat` with « Réessayer »; only her tap sends her messages again. */
 // ((5)) Two of the loop's own: an output the provider could not hold to a tool's schema, discarded
 // whole; and a save refused twice for what it would drop of hers — nothing was written wrong, a second try often goes through.
-export const PASSING_KINDS = ["overloaded", "server_error", "rate_limit", "timeout", "network", "error", "cut", "turn object", "schema_enforcement_failed", "sauvegarde refusée"] as const;
+/** And a turn stopped at its sixth answer: three corrections in one message take more. The second try is told
+ * what the first one saved, and goes on from there. A name of its own: a turn that ended as « six appels » before this
+ * rule, or a second time with nothing done, keeps that name, is no passing failure, and never brings its message back.
+ */
+export const SIX_KEPT = "six appels, message gardé";
+export const PASSING_KINDS = ["overloaded", "server_error", "rate_limit", "timeout", "network", "error", "cut", "turn object", "schema_enforcement_failed", "sauvegarde refusée", SIX_KEPT] as const;
 /** A cap, a limit, a missing or refused key: her kept message is answered first once the chat works again (§6). */
 export const LIMIT_KINDS = ["plafond du jour", "workspace_limit", "tier_cap", "credit_out", "clé absente", "auth"] as const;
 

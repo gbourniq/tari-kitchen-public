@@ -191,12 +191,12 @@ describe("her pages, by the bucket's list", () => {
     await env.FILES.put(`videos/${other}.mp4`, Uint8Array.from([...BYTES].reverse()));
     await put([], [film(sha, "Du code", "2027-03-01")]);
     const before = await news();
-    expect(before.map(([day]) => day)).toEqual(["2026-12-28", "2026-12-27"]);
+    expect(before.map(([day]) => day)).toEqual(["2026-12-30", "2026-12-28", "2026-12-27"]);
     // One film: its title, and « Voir » to that film.
     await put([entry(sha, { title: "Payer $& plus" })]);
     let after = await news();
     expect(after[0]).toEqual(["2027-01-05", ["Nouveau", "Une nouvelle vidéo : « Payer $&amp; plus ».", `videos#f-${sha.slice(0, 16)} : Payer $&amp; plus`]]);
-    expect(after.slice(1)).toEqual([before[0], [before[1]![0], before[1]![1].slice(0, -1)]]); // ten written lines already: the film's takes the place of the oldest, the last of its day
+    expect(after.slice(1)).toEqual([...before.slice(0, -1), [before.at(-1)![0], before.at(-1)![1].slice(0, -2)]]); // ten written lines already: the film's takes the place of the oldest, alone under its « Mieux »
     expect(await (await call(HERE)).text()).toContain(` id="f-${sha.slice(0, 16)}">`);
     // Two of one day: one line, their number in letters, and « Voir » opens the page.
     await put([entry(sha), entry(other)]);
